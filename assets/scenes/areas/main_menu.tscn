@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://ck815kbi1jm5j"]
+
+[ext_resource type="Script" uid="uid://cxaij1b3eiyk4" path="res://assets/scenes/areas/main_menu.gd" id="1_ntxeb"]
+[ext_resource type="Texture2D" uid="uid://clvx54kqf4sg6" path="res://assets/scenes/areas/menu.png" id="1_vy81e"]
+
+[node name="MainMenu" type="Control" unique_id=1302554408]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ntxeb")
+
+[node name="BackgroundImage" type="TextureRect" parent="." unique_id=109331551]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_vy81e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BackgroundDecoration" type="Control" parent="." unique_id=19569644]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MainContent" type="Control" parent="." unique_id=1462626090]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PlayButton" type="Button" parent="MainContent" unique_id=1528070885]
+layout_mode = 0
+offset_top = 450.0
+offset_right = 310.0
+offset_bottom = 567.0
+
+[node name="SettingsButton" type="Button" parent="MainContent" unique_id=381918489]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 602.0
+offset_right = 306.0
+offset_bottom = 702.0
+
+[node name="WarningIcon" type="TextureRect" parent="." unique_id=829943283]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=666154205]
+
+[connection signal="pressed" from="MainContent/PlayButton" to="." method="_on_play_button_pressed"]

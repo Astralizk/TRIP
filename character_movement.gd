@@ -1,0 +1,1045 @@
+
+extends CharacterBody2D
+
+#Movement SetTungTungTungSahur
+@export var acceleration := 1050.0
+@export var air_acceleration := 650.0
+@export var friction := 1600.0
+@export var air_friction := 180.0
+@export var max_speed := 900.0
+@export var jump_force := -350.0
+@export var gravity := 1450.0
+@export var coyote_time := 0.22
+@export var void_death_y := 2000.0
+@export var jump_buffer_time := 0.15
+
+#DoorDashing Settungs
+@export var dash_speed := 1250.0
+@export var recovery_dash_speed := 2200.0
+@export var dash_min_drag := 28.0
+@export var dash_max_drag := 420.0
+@export var dash_bonus := 0.65
+@export var dash_lock_time := 0.16
+
+#TRIP SETTINGS YO ITS THE GAMES NAME YOOOOO
+@export var trip_speed_keep := 0.42
+@export var trip_speed_3_time := 0.42
+@export var trip_speed_4_time := 0.6
+@export var trip_dash_speed := 3500.00
+@export var trip_slide_speed := 2400.0
+@export var trip_slide_duration := 0.65
+@export var recovery_window := 0.8
+@export var trip_speed_5_time := 0.7
+@export var trip_dash_boost_time := 0.45
+@export var boost_deceleration := 1800.00
+@export var air_slide_gravity_multiplier := 2.8
+@export var slide_friction := 140.0
+@export var slide_acceleration := 300.0
+@export var jump_hold_force := 1500.0
+@export var max_jump_hold_time := 0.25
+@export var speed_jump_bonus := 0.15
+@export var minimum_trip_fall := 120.0
+@export var minimum_trip_speed := 400.0
+@export var dash_aim_time_scale := 0.4
+@export var turn_acceleration := 2600.0
+@export var air_turn_acceleration := 1100.0
+
+#Yesdes
+@onready var visual = $AnimatedSprite2D
+@onready var camera = $Camera2D
+@onready var collision = $CollisionShape2D
+@onready var aim_pivot = $AimPivot
+@onready var aim_arrow : Sprite2D = $AimPivot/AimArrow
+@onready var attack_detector = $AttackDetector
+
+#Wallclimbing and stuff
+@export var wall_jump_force := 480.0
+@export var wall_jump_horizontal_force := 650.0
+@export var wall_climb_force := 700.0
+@export var wall_climb_horizontal_force := 220.0
+@export var wall_momentum_bonus := 0.45
+@export var max_wall_climbs := 2
+
+#combat based stuff
+@export var dash_hit_damage := 20
+@export var fallslide_damage := 45
+@export var ram_stage_3_damage := 10
+@export var ram_stage_4_damage := 20
+@export var ram_stage_5_damage := 35
+
+@export var dash_hit_bounce := 280.0
+@export var fallslide_bounce_x := 700.0
+@export var fallslide_bounce_y := 550.0
+@export var ram_knockback := 450.0
+@export var dash_pull_animation := "dash"
+@export var dash_pull_stretch  := 1.04
+
+
+#Vars
+
+var speed_stage := 1
+var sliding := false
+var tripping := false
+var dead := false
+var slinging := false
+var aiming_dash := false
+var dash_locked := false
+var recovery_ready := false
+var trip_sliding := false
+var trip_slide_timer := 0.0
+var trip_stage := 0
+var boosted := false
+var boost_timer := 0.0
+var boost_direction := 0.0
+var can_dash := true
+var was_sliding := false
+var airborne := false
+var airborne_start_y := 0.0
+var fall_distance := 0.0
+var coyote_timer := 0.0
+var normal_visual_scale: Vector2
+var jump_buffer_timer := 0.0
+
+
+var mouse_start := Vector2.ZERO
+var dash_timer := 0.0
+var trip_timer := 0.0
+var recovery_timer := 0.0
+var shake_time := 0.0
+var shake_strength := 0.0
+
+var normal_height := 36.0
+var slide_height := 22.0
+var jump_hold_timer := 0.0
+var jumping := false
+
+var wall_climb_count := 0
+var wall_side := 0
+
+var enemy_hit_cooldowns := {}
+
+var jump_anim_timer := 0.0
+var landing_anim_timer := 0.0
+var landing_anim_active := false
+
+var facing_sign := 1.0
+var dash_pull_frozen := false
+var dash_anim_state := ""
+var dash_anim_timer := 0.0
+var dash_visual_angle := 0.0
+var special_anim_timer := 0.0
+var special_anim_state := ""
+var death_anim_finished := false
+
+
+#MAIN APPLEDROP (i like calling physics appledrop)
+
+func _physics_process(delta):
+	
+
+	if dead:
+		return
+		
+	
+	if Input.is_action_just_pressed("Jump"):
+		jump_buffer_timer = jump_buffer_time
+	else:
+		jump_buffer_timer = maxf(jump_buffer_timer - delta, 0.0)
+		
+	if global_position.y > void_death_y:
+		die()
+		return
+		
+
+	dash_timer = maxf(0.0, dash_timer - delta)
+	recovery_timer = maxf(0.0, recovery_timer - delta)
+
+	if recovery_timer <= 0:
+		if not tripping:
+			recovery_ready = false
+
+	#Gravity
+	if not is_on_floor() and not tripping:
+		var gravity_multiplier = 1.0
+		
+		if Input.is_action_pressed("Slide"):
+			gravity_multiplier = air_slide_gravity_multiplier
+			
+		velocity.y += gravity * gravity_multiplier * delta
+
+	#Camera Shake
+	update_camera(delta)
+	
+	#TRIPPING OUT ON LOVE
+	if tripping and Input.is_action_just_pressed("Jump"):
+		
+		tripping = false
+		recovery_ready = false
+		recovery_timer = 0
+		velocity.y = jump_force
+		jump_hold_timer = 0.0
+		jumping = true
+		begin_jump_animation()
+		sliding = false
+		update_collision()
+		shake (7, 0.2)
+		
+	#JUMP TRIPPING OUT OF LOVE
+	elif trip_sliding and Input.is_action_just_pressed("Jump"):
+	
+		trip_sliding = false
+		trip_slide_timer = 0
+		boosted = false
+		boost_timer = 0
+		velocity.x = clampf(velocity.x, -max_speed, max_speed)
+		velocity.y = jump_force
+		begin_jump_animation()
+		sliding = false
+		update_collision()
+		shake(7, 0.2)
+		
+	#TRIPPING AND SLIDING
+	elif tripping and Input.is_action_just_pressed("Slide") and is_on_floor():
+		tripping = false
+		recovery_ready = false
+		recovery_timer = 0
+		trip_sliding = true
+		trip_slide_timer = trip_slide_duration
+		var direction = Input.get_axis("Left","Right")
+		if direction == 0:
+			direction = signf(velocity.x)
+			
+		if direction == 0:
+			direction = 1
+			
+		velocity.x = direction * trip_slide_speed
+		velocity.y = 0
+		
+		#BOOSTER
+		boosted = true
+		boost_timer = trip_slide_duration
+		boost_direction = direction 
+		sliding = true
+		update_collision()
+		shake(12, 0.3)
+	
+	#STATES OF MOVEMENT
+	handle_wall_mechanics()
+	if tripping:
+		
+		update_trip(delta)
+	
+	elif trip_sliding:
+		
+		update_trip_slide(delta)
+		
+	elif boosted:
+		update_boost(delta)
+	elif dash_timer > 0:
+		if is_on_floor() and Input.is_action_just_pressed("Slide"):
+			sliding = true
+			update_collision()
+	else:
+		normal_movement(delta)
+	if dead:
+		return
+		
+	update_speed_stage()
+	update_visuals(delta)
+	
+#FALL DISTANCE TRACKER
+	if not is_on_floor():
+		if not airborne:
+			airborne = true
+			airborne_start_y = global_position.y
+			
+		fall_distance = maxf(fall_distance, global_position.y - airborne_start_y)
+	else:
+		airborne = false
+		fall_distance = 0.0
+		
+	var grounded_before_move = is_on_floor()
+
+	move_and_slide()
+	
+	if airborne:
+		fall_distance = maxf(fall_distance, global_position.y - airborne_start_y)
+	
+	if is_on_wall() or is_on_ceiling() or is_on_floor():
+		if dash_anim_state != "":
+			dash_anim_state = ""
+			dash_anim_timer = 0.0
+			
+			visual.rotation = 0.0
+			visual.scale = Vector2.ONE
+			visual.position = Vector2(-18, 0)
+	handle_enemy_hits(delta)
+	if not is_on_wall():
+		wall_climb_count = 0
+		wall_side = 0
+
+	#landing detection
+	if not grounded_before_move and is_on_floor():
+		landing()
+	
+
+	update_hud()
+
+#WALL THINGS
+#WALL MECHANICS
+func handle_wall_mechanics():
+	
+	if not is_on_wall() or is_on_floor():
+		return
+		
+	var wall_normal = get_wall_normal()
+	var side = int(signf(wall_normal.x))
+	
+	if side == 0:
+		return
+		
+	#CLIMB RESET
+	if wall_side != side:
+		wall_side = side
+		wall_climb_count = 0
+		
+	var direction = Input.get_axis("Left", "Right")
+	var momentum_bonus = clampf(absf(velocity.x) / max_speed, 0.0, 1.0)
+	
+	if jump_buffer_timer <= 0.0:
+		return
+		
+	jump_buffer_timer = 0.0
+		
+	#THE WALL CLIMB
+	if direction == -side and wall_climb_count < max_wall_climbs:
+		
+		velocity.y = -wall_climb_force * (1.0 + momentum_bonus * wall_momentum_bonus)
+		velocity.x = side * wall_climb_horizontal_force
+		
+		wall_climb_count += 1
+		
+		#WALL JUMP
+	else:
+		velocity.x = side * wall_jump_horizontal_force
+		velocity.y = -wall_jump_force * (1.0 + momentum_bonus * wall_momentum_bonus)
+		
+		jumping = true
+		begin_jump_animation()
+		jump_hold_timer = 0.0
+		
+#NORMAL MOVEMENT YAY
+func normal_movement(delta):
+
+	var direction = Input.get_axis("Left", "Right")
+	var slide_pressed = Input.is_action_pressed("Slide")
+
+	if is_on_floor():
+		coyote_timer = coyote_time
+	else:
+		coyote_timer = maxf(coyote_timer - delta, 0.0)
+
+	sliding = slide_pressed and is_on_floor()
+	update_collision()
+
+	# SLIDING JUMP
+	if sliding and jump_buffer_timer > 0.0:
+		sliding = false
+		velocity.y = jump_force
+		jump_hold_timer = 0.0
+		jumping = true
+		coyote_timer = 0.0
+		jump_buffer_timer = 0.0
+		begin_jump_animation()
+		update_collision()
+
+	# SLIDING MOVEMENT
+	if sliding:
+
+		if direction != 0:
+			velocity.x += direction * slide_acceleration * delta
+
+		velocity.x = move_toward(
+			velocity.x,
+			0.0,
+			slide_friction * delta
+		)
+
+	# NORMAL MOVEMENT
+	else:
+
+		var on_ground = is_on_floor()
+
+		var accel = acceleration if on_ground else air_acceleration
+		var braking = turn_acceleration if on_ground else air_turn_acceleration
+		var drag = friction if on_ground else air_friction
+
+		if direction != 0:
+
+			# FASTER DIRECTION REVERSAL
+			if signf(velocity.x) != direction and absf(velocity.x) > 10.0:
+				velocity.x = move_toward(
+					velocity.x,
+					direction * max_speed,
+					braking * delta
+				)
+
+			# NORMAL ACCELERATION
+			else:
+				velocity.x = move_toward(
+					velocity.x,
+					direction * max_speed,
+					accel * delta
+				)
+
+		# STOPPING
+		else:
+			velocity.x = move_toward(
+				velocity.x,
+				0.0,
+				drag * delta
+			)
+
+		# JUMP
+		if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
+			velocity.y = jump_force
+			jump_hold_timer = 0.0
+			jumping = true
+			coyote_timer = 0.0
+			jump_buffer_timer = 0.0
+			begin_jump_animation()
+
+		# JUMP HEIGHT CONTROL
+		if jumping and Input.is_action_pressed("Jump") and velocity.y < 0.0:
+
+			if jump_hold_timer < max_jump_hold_time:
+
+				var speed_bonus = clampf(
+					absf(velocity.x) / max_speed,
+					0.0,
+					1.0
+				)
+
+				velocity.y -= jump_hold_force * (
+					1.0 + speed_bonus * speed_jump_bonus
+				) * delta
+
+			jump_hold_timer += delta
+
+		if Input.is_action_just_released("Jump") or velocity.y >= 0.0:
+			jumping = false
+			
+#TRIP SLIDE MOVEMENT
+func update_trip_slide(delta):
+
+	trip_slide_timer -= delta
+
+	if is_on_floor():
+		velocity.y = 0
+
+	update_boost(delta)
+
+	if trip_slide_timer <= 0:
+		trip_sliding = false
+		sliding = false
+		update_collision()
+
+
+#BOOST SYSTEM
+func update_boost(delta):
+
+	if boost_timer > 0:
+		boost_timer -= delta
+		return
+
+	velocity.x = move_toward(
+		velocity.x,
+		boost_direction * max_speed,
+		boost_deceleration * delta
+	)
+
+	if absf(velocity.x) <= max_speed:
+		velocity.x = clampf(velocity.x, -max_speed, max_speed)
+		boosted = false
+		
+
+#SPEED STAGES YAY
+
+func update_speed_stage():
+
+	var speed = absf(velocity.x)
+
+	if speed < 200:
+		speed_stage = 1
+
+	elif speed < 400:
+		speed_stage = 2
+
+	elif speed < 650:
+		speed_stage = 3
+
+	elif speed < max_speed:
+		speed_stage = 4
+
+	else:
+		speed_stage = 5
+
+
+#LANDING AND TRIPPING WOAH
+
+func landing():
+	can_dash = true
+	
+	landing_anim_active = true
+	landing_anim_timer = 0.0
+	jumping = false
+
+	update_speed_stage()
+
+	var landed_fall_distance = fall_distance
+	airborne = false
+	fall_distance = 0.0
+	if landed_fall_distance >= minimum_trip_fall \
+	 and absf(velocity.x) >= minimum_trip_speed:
+		start_trip()
+		
+#STARTING TRIP
+func start_trip():
+	
+	special_anim_state = ""
+	special_anim_timer = 0.0
+	
+	landing_anim_active = false
+
+	tripping = true
+	sliding = false
+
+	recovery_ready = true
+	recovery_timer = recovery_window
+
+	trip_stage = speed_stage
+	
+	velocity.y = 0
+	
+	if trip_stage == 3:
+		velocity.x *= trip_speed_keep
+		trip_timer = trip_speed_3_time
+	
+	elif trip_stage == 4:
+		velocity.x = 0
+		trip_timer = trip_speed_4_time
+		
+	elif trip_stage == 5:
+		velocity.x = 0
+		trip_timer = trip_speed_5_time
+
+	update_collision()
+
+	shake(5, 0.22)
+
+
+func update_trip(delta):
+	trip_timer -= delta
+	
+	if trip_stage == 3:
+		velocity.x = move_toward(velocity.x, 0 , 90 * delta )
+		
+	velocity.y = 0
+	if trip_timer <= 0:
+		tripping = false
+		if trip_stage == 5:
+			die()
+		else:
+			recovery_ready = false
+
+
+#SLINGSHOT DASH
+
+func _input(event):
+
+	if dead:
+		return
+	if event is InputEventMouseButton:
+
+		if event.button_index == MOUSE_BUTTON_LEFT:
+
+			if event.pressed:
+				
+				if not can_dash:
+					return	
+
+				aiming_dash = true
+				dash_pull_frozen = false
+				Engine.time_scale = dash_aim_time_scale
+
+				mouse_start = get_viewport().get_mouse_position()
+			else:
+
+				if aiming_dash:
+
+					aiming_dash = false
+					Engine.time_scale = 1.0
+					var pull = mouse_start - get_viewport().get_mouse_position()
+
+					if pull.length() >= dash_min_drag:
+						launch_dash(pull)
+
+
+#dash exec
+func launch_dash(pull):
+	
+
+	if not can_dash:
+		return
+		
+	dash_anim_state = "launch"
+	dash_anim_timer = 0.0
+
+	var direction = pull.normalized()
+	var strength = clampf(pull.length(), dash_min_drag, dash_max_drag)
+	var bonus = strength * dash_bonus
+
+	#TRIP DASH
+	if tripping:
+		can_dash = false
+
+		velocity = direction * trip_dash_speed
+
+		tripping = false
+		trip_sliding = false
+		sliding = false
+
+		recovery_ready = false
+		recovery_timer = 0
+
+		boosted = true
+		boost_timer = trip_dash_boost_time
+		boost_direction = signf(velocity.x)
+
+		update_collision()
+
+		dash_timer = dash_lock_time
+
+		shake(15, 0.35)
+
+	#NORMAL RECOVERY DASH
+	elif recovery_ready:
+		can_dash = false
+
+		velocity = direction * (recovery_dash_speed + bonus)
+
+		recovery_ready = false
+		recovery_timer = 0
+
+		dash_timer = dash_lock_time
+
+		shake(11, 0.30)
+
+	#NORMAL DASH
+	else:
+		can_dash = false
+
+		velocity = direction * (dash_speed + bonus)
+
+		dash_timer = dash_lock_time
+
+		shake(6, 0.16)
+		
+#collision of slide
+
+func update_collision():
+
+	var capsule = collision.shape as CapsuleShape2D
+
+	if capsule == null:
+		return
+
+	if sliding:
+
+		capsule.height = slide_height
+		collision.position.y = 19.0
+		visual.position.y = 7
+
+	else:
+
+		capsule.height = normal_height
+		collision.position.y = 12.0
+		visual.position.y = 0.0
+#COMBAT SYS
+
+func handle_enemy_hits(delta):
+
+	# REDUCE HIT COOLDOWNS
+	for enemy in enemy_hit_cooldowns.keys():
+		enemy_hit_cooldowns[enemy] -= delta
+
+		if enemy_hit_cooldowns[enemy] <= 0:
+			enemy_hit_cooldowns.erase(enemy)
+
+	# ENEMY CHECKER
+	var areas = attack_detector.get_overlapping_areas()
+	print("OVERLAPPING AREAS: ", areas.size())
+
+	for area in areas:
+
+		print("DETECTED AREA: ", area.name)
+
+		if area.name != "Hurtbox":
+			continue
+
+		var enemy = area.get_parent()
+
+		print("HURTBOX FOUND: ", enemy.name)
+
+		if not enemy.has_method("take_damage"):
+			print("PARENT HAS NO take_damage METHOD")
+			continue
+
+		if enemy_hit_cooldowns.has(enemy):
+			continue
+
+		var damage = 0
+		var knockback = Vector2.ZERO
+		var hit = false
+
+		# FALLSLIDE
+		if Input.is_action_pressed("Slide") and not is_on_floor() and velocity.y > 0:
+
+			damage = fallslide_damage
+
+			var direction = signf(velocity.x)
+
+			if direction == 0:
+				direction = signf(visual.scale.x)
+
+			knockback = Vector2(
+				direction * fallslide_bounce_x,
+				-fallslide_bounce_y
+			)
+
+			velocity = knockback
+			hit = true
+
+			shake(12, 0.3)
+
+		# DASH HIT
+		elif dash_timer > 0:
+
+			damage = dash_hit_damage
+
+			knockback = velocity.normalized() * 500.0
+
+			velocity.y = -dash_hit_bounce
+
+			can_dash = true
+			dash_timer = 0
+
+			hit = true
+
+			shake(8, 0.2)
+
+		# SPEED RAM
+		elif speed_stage >= 3 and not sliding:
+
+			if speed_stage == 3:
+				damage = ram_stage_3_damage
+			elif speed_stage == 4:
+				damage = ram_stage_4_damage
+			elif speed_stage == 5:
+				damage = ram_stage_5_damage
+
+			knockback = Vector2(
+				signf(velocity.x) * ram_knockback,
+				-150.0
+			)
+
+			hit = true
+
+			shake(5, 0.15)
+
+		if hit:
+			print("DEALING DAMAGE: ", damage)
+
+			enemy_hit_cooldowns[enemy] = 0.35
+			enemy.take_damage(damage, knockback)
+
+#AIM ARROW SYS
+
+func update_aim_arrow():
+	if not aiming_dash:
+		aim_arrow.visible = false
+		return
+		
+	var pull = mouse_start - get_viewport().get_mouse_position()
+	
+	aim_arrow.visible = true
+	aim_pivot.global_rotation = pull.angle()
+	
+	#SKETCHY STRECHY
+	var arrow_length = clampf(pull.length(), dash_min_drag, dash_max_drag)
+	
+	var texture_width = aim_arrow.texture.get_width()
+	
+	aim_arrow.scale.x = arrow_length / texture_width
+	
+	#FUNC FOR UPDATE
+func _process(_delta):
+		update_aim_arrow()
+		
+func begin_jump_animation():
+	jump_anim_timer = 0.0
+	landing_anim_active = false
+	landing_anim_timer = 0.0
+	
+#MANUAL FRAMES
+func play_manual_frames(anim_name: String, first_frame : int, last_frame : int, hold_frame : int, delta: float) -> bool:
+		if special_anim_state != anim_name:
+			special_anim_state = anim_name
+			special_anim_timer = 0.0
+			
+		visual.animation = anim_name
+		visual.stop()
+		
+		var fps = visual.sprite_frames.get_animation_speed(anim_name)
+		
+		if fps <= 0.0:
+			fps = 10.0
+			
+		special_anim_timer += delta
+		var frame_count = last_frame - first_frame + 1
+		var frame_index = int(special_anim_timer * fps)
+		
+		if frame_index < frame_count:
+			visual.frame = first_frame + frame_index
+			return false
+			
+		visual.frame = hold_frame
+		return true
+#VISUAL ANIMATE
+func update_visuals(delta):
+
+	# DEATH
+	if dead:
+		return
+
+	# DASH LAUNCH / SETTLE
+	if dash_anim_state == "launch" or dash_anim_state == "settle":
+		visual.animation = dash_pull_animation
+		visual.stop()
+
+		var dash_angle = velocity.angle()
+		var facing_left = absf(dash_angle) > PI / 2.0
+
+		if facing_left:
+			dash_angle = wrapf(dash_angle + PI, -PI, PI)
+
+		visual.flip_h = facing_left
+		visual.scale = Vector2(1.0, 0.92 if dash_anim_state == "launch" else 1.0)
+		visual.rotation = dash_angle
+
+		if dash_anim_state == "launch":
+			visual.frame = 4 if dash_anim_timer < 0.10 else 5
+		else:
+			visual.frame = 6 if dash_anim_timer < 0.10 else 7
+
+		dash_anim_timer += delta
+
+		if dash_anim_timer >= 0.20:
+			if dash_anim_state == "launch":
+				dash_anim_state = "settle"
+				dash_anim_timer = 0.0
+			else:
+				dash_anim_state = ""
+				dash_anim_timer = 0.0
+
+		return
+
+	# DASH AIMING
+	if aiming_dash:
+		visual.animation = dash_pull_animation
+		visual.speed_scale = 1.0
+		visual.stop()
+
+		var pull = mouse_start - get_viewport().get_mouse_position()
+
+		if pull.length() < dash_min_drag:
+			visual.frame = 0
+			visual.rotation = 0.0
+			visual.flip_h = facing_sign < 0
+			visual.scale = Vector2.ONE
+			visual.position = Vector2(-15 if facing_sign > 0 else 15, 0)
+		else:
+			visual.frame = 3
+
+			var target_angle = pull.angle()
+			var facing_left = absf(target_angle) > PI / 2.0
+
+			if facing_left:
+				target_angle = wrapf(target_angle + PI, -PI, PI)
+
+			visual.flip_h = facing_left
+			dash_visual_angle = lerp_angle(dash_visual_angle, target_angle, 12.0 * delta)
+			visual.rotation = dash_visual_angle
+			visual.position = Vector2(-15, -5).rotated(dash_visual_angle)
+			visual.scale = Vector2.ONE
+
+		return
+
+	# NORMAL FACING
+	if absf(velocity.x) > 20.0:
+		facing_sign = signf(velocity.x)
+
+	visual.flip_h = facing_sign < 0
+
+	# TRIPPING ROTATION
+	if tripping:
+		visual.rotation += delta * 17.0 * signf(velocity.x if velocity.x != 0 else 1.0)
+	else:
+		visual.rotation = lerp_angle(visual.rotation, 0.0, 10.0 * delta)
+
+	# TRIP SLIDE: 0-5, HOLD 6
+	if trip_sliding:
+		play_manual_frames("trip_slide", 0, 5, 6, delta)
+		return
+
+	# TRIP: 0-5, HOLD 6
+	if tripping:
+		play_manual_frames("trip", 0, 5, 6, delta)
+		return
+
+	# TRIP RETURN: 7-9
+	if special_anim_state == "trip":
+		var finished = play_manual_frames("trip", 7, 9, 9, delta)
+
+		if finished:
+			special_anim_state = ""
+
+		return
+
+	# SLIDE: 0-3, HOLD 4
+	if sliding:
+		play_manual_frames("slide", 0, 3, 4, delta)
+		return
+
+	# NORMAL ANIMATIONS
+	special_anim_state = ""
+	visual.rotation = lerp_angle(visual.rotation, 0.0, 10.0 * delta)
+	visual.speed_scale = 1.0
+
+	if not is_on_floor():
+		if visual.animation != "jump":
+			visual.play("jump")
+
+		if jump_anim_timer < 0.09:
+			visual.frame = 0
+		elif velocity.y < -120.0:
+			visual.frame = 1
+		elif velocity.y <= 120.0:
+			visual.frame = 2
+		else:
+			visual.frame = 3
+
+		jump_anim_timer += delta
+
+	elif landing_anim_active:
+		visual.animation = "jump"
+		visual.stop()
+		visual.frame = 4 if landing_anim_timer < 0.12 else 5
+
+		landing_anim_timer += delta
+
+		if landing_anim_timer >= 0.28:
+			landing_anim_active = false
+
+	elif absf(velocity.x) > 10.0:
+		if visual.animation != "run":
+			visual.play("run")
+	else:
+		if visual.animation != "idle":
+			visual.play("idle")
+
+	visual.scale = Vector2.ONE
+	visual.position.x = -18
+	visual.position.y = 0.0
+#dash refill
+func refill_dash():
+	can_dash = true
+	print ("DASH REFILLED")
+#CAMERA SHAKE
+
+func shake(strength, duration):
+
+	shake_strength = strength
+	shake_time = duration
+
+
+func update_camera(delta):
+
+	if shake_time > 0:
+
+		shake_time -= delta
+
+		camera.offset = Vector2(
+			randf_range(-shake_strength, shake_strength),
+			randf_range(-shake_strength, shake_strength)
+		)
+
+	else:
+
+		camera.offset = Vector2.ZERO
+
+
+#HUD
+
+func update_hud():
+	
+	var hud = get_node_or_null("HUD/Readout")
+	
+	if hud == null:
+		return
+		
+	var total_speed = velocity.length()
+	
+	hud.text = str(roundi(total_speed))
+	
+	if total_speed >= 3000.0:
+		hud.add_theme_color_override("font_color", Color.RED)
+	elif total_speed >= 1800:
+		hud.add_theme_color_override("font_color", Color.YELLOW)
+	else:
+		hud.add_theme_color_override("font_color", Color("#D8EEFF"))
+
+#death of dying
+
+func die():
+	if dead:
+		return
+		
+	dead = true
+	velocity = Vector2.ZERO
+	
+	Engine.time_scale = 1.0
+	
+	aiming_dash = false
+	tripping = false
+	trip_sliding = false
+	sliding = false
+	boosted = false
+	dash_anim_state = ""
+	
+	visual.rotation = 0.0
+	visual.flip_h = facing_sign < 0
+	visual.scale = Vector2.ONE
+	visual.position = Vector2(-18, 0)
+	
+	visual.sprite_frames.set_animation_loop("death", false)
+	
+	visual.stop()
+	visual.animation = "death"
+	visual.frame = 0
+	visual.play()
+	
+	set_physics_process(false)
+	
+	await visual.animation_finished
+	get_tree().reload_current_scene()

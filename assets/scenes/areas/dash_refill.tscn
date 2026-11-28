@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://birayh6180lxw"]
+
+[ext_resource type="Script" uid="uid://6fuwpwqrdifc" path="res://assets/scenes/areas/area_2d.gd" id="1_f6hcs"]
+[ext_resource type="Texture2D" uid="uid://b7gbcstvlrs82" path="res://assets/sprites/refill.png" id="2_f7tat"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3a550"]
+radius = 11.0
+
+[node name="DashRefill" type="Area2D" unique_id=925440147]
+script = ExtResource("1_f6hcs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=614468284]
+texture = ExtResource("2_f7tat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2036650381]
+shape = SubResource("CircleShape2D_3a550")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
