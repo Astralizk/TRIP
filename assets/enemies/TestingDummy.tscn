@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b6cvvoddmnk8k"]
+
+[ext_resource type="Script" uid="uid://c32i8dy2bg5b3" path="res://assets/scenes/areas/character_body_2d.gd" id="1_3epn5"]
+[ext_resource type="Texture2D" uid="uid://chgvg6rssisbu" path="res://assets/sprites/Sprite-0002.png" id="2_rf5tu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1os7"]
+size = Vector2(27, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_def6j"]
+size = Vector2(27, 39)
+
+[node name="TrainingDummy" type="CharacterBody2D" unique_id=786253632]
+script = ExtResource("1_3epn5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1219746282]
+texture = ExtResource("2_rf5tu")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=840601281]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=242796947]
+position = Vector2(0.5, 2.5)
+shape = SubResource("RectangleShape2D_p1os7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1003111149]
+position = Vector2(0.5, 2.5)
+shape = SubResource("RectangleShape2D_def6j")
+
+[node name="HealthLabel" type="Label" parent="." unique_id=1928647481]
+offset_right = 40.0
+offset_bottom = 23.0

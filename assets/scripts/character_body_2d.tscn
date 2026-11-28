@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://blfpvaq40o2pk"]
+
+[ext_resource type="Script" uid="uid://de3ss26en4yxj" path="res://character_movement.gd" id="1_7vr21"]
+[ext_resource type="Texture2D" uid="uid://chgvg6rssisbu" path="res://assets/sprites/Sprite-0002.png" id="2_i7s5w"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p1os7"]
+radius = 6.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1191364296]
+script = ExtResource("1_7vr21")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1309206156]
+position = Vector2(-1, 1)
+shape = SubResource("CapsuleShape2D_p1os7")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1547294301]
+
+[node name="CharacterAnimator" type="Node2D" parent="." unique_id=1664019657]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterAnimator" unique_id=796510546]
+root_node = NodePath("../..")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterAnimator" unique_id=89540474]
+texture = ExtResource("2_i7s5w")
