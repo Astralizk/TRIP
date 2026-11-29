@@ -15,6 +15,15 @@ extends CharacterBody2D
 @export var slope_gravity_scale := 0.35
 @export var slope_friction := 220.0
 @export var slope_launch_boost := 1200.0
+@export var bhop_window := 0.18
+@export var bhop_min_speed := 300.0
+@export var perfect_bhop_window := 0.06
+@export var perfect_bhop_bonus := 1.18
+@export var good_bhop_bonus := 1.08
+@export var bhop_chain_bonus := 0.025
+@export var bhop_max_chain := 5
+@export var bhop_speed_cap := 1800.0
+
 
 #DoorDashing Settungs
 @export var dash_speed := 1600.0
@@ -105,6 +114,10 @@ var jump_buffer_timer := 0.0
 var was_on_slope := false
 var last_slope_uphill := Vector2.ZERO
 var slope_was_uphill := false
+var bhop_timer := 0.0
+var bhop_landing_time := 0.0
+var bhop_chain := 0
+
 
 var mouse_start := Vector2.ZERO
 var dash_timer := 0.0
@@ -158,6 +171,12 @@ func _physics_process(delta):
 
 	dash_timer = maxf(0.0, dash_timer - delta)
 	recovery_timer = maxf(0.0, recovery_timer - delta)
+	if bhop_timer > 0.0:
+		bhop_timer = maxf(bhop_timer - delta, 0.0)
+		bhop_landing_time += delta
+		
+		if bhop_timer <= 0.0:
+			bhop_chain = 0
 
 	if recovery_timer <= 0:
 		if not tripping:
@@ -323,7 +342,7 @@ func handle_wall_mechanics():
 		return
 		
 	#CLIMB RESET
-		wall_side = side
+	wall_side = side
 		
 	var direction = Input.get_axis("Left", "Right")
 	var momentum_bonus = clampf(absf(velocity.x) / max_speed, 0.0, 1.0)
@@ -429,11 +448,38 @@ func normal_movement(delta):
 
 		# JUMP
 		if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
+			
+			if bhop_timer > 0.0 and is_on_floor():
+				
+				#perfect bhop
+				if bhop_landing_time <= perfect_bhop_window:
+					
+					bhop_chain = mini(bhop_chain + 1, bhop_max_chain)
+					var chain_bonus = float(bhop_chain - 1) * bhop_chain_bonus
+					var multiplier = minf(perfect_bhop_bonus + chain_bonus, 1.35)
+					
+					velocity.x *= multiplier
+					
+				#good bhop
+				else:
+					var chain_bonus = float(maxi(bhop_chain - 1, 0)) * bhop_chain_bonus
+					
+					var multiplier = minf(good_bhop_bonus + chain_bonus, 1.35)
+					
+					velocity.x *= multiplier
+					
+				#speed cap
+				velocity.x = clampf(velocity.x, -bhop_speed_cap, bhop_speed_cap)
+				
+			else:
+				#nomrla jump
+				bhop_chain = 0
 			velocity.y = jump_force
 			jump_hold_timer = 0.0
 			jumping = true
 			coyote_timer = 0.0
 			jump_buffer_timer = 0.0
+			bhop_timer = 0.0
 			begin_jump_animation()
 
 		# JUMP HEIGHT CONTROL
@@ -553,6 +599,14 @@ func landing():
 	landing_anim_active = true
 	landing_anim_timer = 0.0
 	jumping = false
+	
+	#bhop window
+	if absf(velocity.x) >= bhop_min_speed:
+		bhop_timer = bhop_window
+		bhop_landing_time = 0.0
+	else:
+		bhop_timer = 0.0
+		bhop_chain = 0
 
 	update_speed_stage()
 
@@ -565,6 +619,9 @@ func landing():
 		
 #STARTING TRIP
 func start_trip():
+	
+	bhop_timer = 0.0
+	bhop_chain = 0
 	
 	special_anim_state = ""
 	special_anim_timer = 0.0
