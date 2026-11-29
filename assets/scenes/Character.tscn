@@ -591,3 +591,9 @@ offset_right = 4.0
 offset_bottom = 112.0
 max_value = 2.5
 value = 2.5
+
+[node name="ActionPopup" type="Label" parent="HUD/StyleMeter" unique_id=271154146]
+layout_mode = 0
+offset_top = 25.0
+offset_right = 40.0
+offset_bottom = 48.0

@@ -83,6 +83,7 @@ extends CharacterBody2D
 @onready var style_multiplier_label = $HUD/StyleMeter/Multiplier
 @onready var style_rank_label = $HUD/StyleMeter/Rank
 @onready var style_combo_bar = $HUD/StyleMeter/ComboTimer
+@onready var style_popup_label = $HUD/StyleMeter/ActionPopup
 
 
 #Wallclimbing and stuff
@@ -839,8 +840,6 @@ func _input(event):
 					if pull.length() >= dash_min_drag:
 						launch_dash(pull)
 						print("DASH COMPLETE | Can dash: ", can_dash)
-	if event.is_action_pressed("Jump"):
-		add_style("test", 100)
 
 #dash exec
 func launch_dash(pull):
@@ -871,7 +870,7 @@ func launch_dash(pull):
 	#TRIP DASH
 	if tripping:
 		can_dash = false
-
+		add_style("trip_dash", 350, trip_dash_speed)
 		velocity = direction * trip_dash_speed
 
 		tripping = false
@@ -895,6 +894,7 @@ func launch_dash(pull):
 	elif recovery_ready:
 		slingshot_rebound_available = true
 		can_dash = false
+		add_style("recovery_dash", 200, recovery_dash_speed + bonus)
 
 		velocity = direction * (recovery_dash_speed + bonus)
 
@@ -909,6 +909,7 @@ func launch_dash(pull):
 	else:
 		
 		slingshot_rebound_available = true
+		add_style("dash", 100, dash_speed + bonus)
 		can_dash = false
 
 		velocity = direction * (dash_speed + bonus)
@@ -1280,7 +1281,7 @@ func update_hud():
 		hud.add_theme_color_override("font_color", Color("#D8EEFF"))
 #STYLE SYSTEM YIPPI
 
-func add_style(action: String, points: int):
+func add_style(action: String, points: int, move_speed: float = -1.0):
 	
 	if style_combo_timer <= 0.0:
 		style_multiplier = 1.0
@@ -1291,8 +1292,20 @@ func add_style(action: String, points: int):
 		
 	last_style_action = action
 	
-	style_score += roundi(points * style_multiplier)
+	if move_speed < 0.0:
+		move_speed = velocity.length()
+		
+	var speed_factor = lerpf(0.5, 1.5, clampf(move_speed / 1800.0, 0.0, 1.0))
+	
+	var awarded_points = roundi(points * style_multiplier * speed_factor)
+	
+	style_score += awarded_points
+	
+	show_style_popup(get_style_message(action), awarded_points)
+	
 	style_combo_timer = style_combo_duration
+	
+	update_style_display()
 	
 	update_style_display()
 	
@@ -1302,6 +1315,7 @@ func update_style_meter(delta):
 		style_combo_timer -= delta
 		
 		if style_combo_timer <= 0.0:
+			style_combo_timer = 0.0
 			style_multiplier = 1.0
 			last_style_action = ""
 			
@@ -1331,6 +1345,26 @@ func update_style_display():
 		rank = "C - CUCUMBER"
 		
 	style_rank_label.text = rank
+	
+func show_style_popup(message: String, points: int):
+	style_popup_label.text = message + "  +" + str(points)
+
+func get_style_message(action: String) -> String:
+	match action:
+		"dash":
+			return "wind acting up today"
+		"recovery_dash":
+			return "wind: it wasnt me bro"
+		"trip_dash":
+			return "FALL AND RISE"
+		"impact_slide":
+			return "MOPPER"
+		"wall_climb":
+			return "MOUNTAIN CLIMBING"
+		"wall_bounce":
+			return "CANT SEE SHIT"
+		_:
+			return "STYLE POINTS."
 #death of dying
 
 func die():
