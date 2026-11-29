@@ -31,27 +31,3 @@ gravity = 1450.0
 
 [node name="TrainingDummy" parent="." unique_id=786253632 instance=ExtResource("3_gbsxc")]
 position = Vector2(-895, 574)
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1866379148]
-
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=2033912018]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=1821090143]
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="Label2" type="Label" parent="CanvasLayer" unique_id=1438103728]
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="Label3" type="Label" parent="CanvasLayer" unique_id=170870936]
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer" unique_id=762761422]
-offset_right = 4.0
-offset_bottom = 27.0

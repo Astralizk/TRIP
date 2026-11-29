@@ -79,6 +79,11 @@ extends CharacterBody2D
 @onready var aim_pivot = $AimPivot
 @onready var aim_arrow : Sprite2D = $AimPivot/AimArrow
 @onready var attack_detector = $AttackDetector
+@onready var style_score_label = $HUD/StyleMeter/Score
+@onready var style_multiplier_label = $HUD/StyleMeter/Multiplier
+@onready var style_rank_label = $HUD/StyleMeter/Rank
+@onready var style_combo_bar = $HUD/StyleMeter/ComboTimer
+
 
 #Wallclimbing and stuff
 @export var wall_jump_force := 480.0
@@ -171,6 +176,13 @@ var special_anim_timer := 0.0
 var special_anim_state := ""
 var death_anim_finished := false
 var just_rebounded := false
+
+#STYLE SYSTEM
+var style_score := 0
+var style_multiplier := 1.0
+var style_combo_timer := 0.0
+var style_combo_duration := 2.5
+var last_style_action := ""
 
 
 #MAIN APPLEDROP (i like calling physics appledrop)
@@ -350,6 +362,7 @@ func _physics_process(delta):
 	
 
 	update_hud()
+	update_style_meter(delta)
 
 #WALL THINGS
 #WALL MECHANICS
@@ -826,7 +839,8 @@ func _input(event):
 					if pull.length() >= dash_min_drag:
 						launch_dash(pull)
 						print("DASH COMPLETE | Can dash: ", can_dash)
-
+	if event.is_action_pressed("Jump"):
+		add_style("test", 100)
 
 #dash exec
 func launch_dash(pull):
@@ -1264,7 +1278,59 @@ func update_hud():
 		hud.add_theme_color_override("font_color", Color.YELLOW)
 	else:
 		hud.add_theme_color_override("font_color", Color("#D8EEFF"))
+#STYLE SYSTEM YIPPI
 
+func add_style(action: String, points: int):
+	
+	if style_combo_timer <= 0.0:
+		style_multiplier = 1.0
+		last_style_action = ""
+		
+	elif action != last_style_action:
+		style_multiplier = minf(style_multiplier + 0.5, 5.0)
+		
+	last_style_action = action
+	
+	style_score += roundi(points * style_multiplier)
+	style_combo_timer = style_combo_duration
+	
+	update_style_display()
+	
+func update_style_meter(delta):
+	
+	if style_combo_timer > 0.0:
+		style_combo_timer -= delta
+		
+		if style_combo_timer <= 0.0:
+			style_multiplier = 1.0
+			last_style_action = ""
+			
+	update_style_display()
+		
+func update_style_display():
+	
+	style_score_label.text = "%06d" % style_score
+	style_multiplier_label.text = "x%.1f" % style_multiplier
+	
+	style_combo_bar.max_value = style_combo_duration
+	style_combo_bar.value = style_combo_timer
+	
+	var rank = "D - DEPORTED"
+	
+	if style_score >= 50000:
+		rank = "SSS - TRIPWIRE"
+	elif style_score >= 25000:
+		rank = "SS - SUPREME"
+	elif style_score >= 10000:
+		rank = "S - SICK"
+	elif style_score >= 5000:
+		rank = "A - ADMIRAL"
+	elif style_score >= 2000:
+		rank = "B - BEGINNER"
+	elif style_score >= 500:
+		rank = "C - CUCUMBER"
+		
+	style_rank_label.text = rank
 #death of dying
 
 func die():
