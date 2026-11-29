@@ -32,6 +32,19 @@ extends CharacterBody2D
 @export var dash_max_drag := 420.0
 @export var dash_bonus := 0.65
 @export var dash_lock_time := 0.16
+@export var wall_bounce_detection_distance := 45.0
+@export var wall_bounce_force := 1400.0
+@export var wall_bounce_horizontal_force := 350.0
+
+
+#slingshot rebound
+@export var rebound_min_speed := 900.0
+@export var rebound_perfect_window := 0.06
+@export var rebound_good_window := 0.15
+@export var rebound_perfect_force := 850.0
+@export var rebound_good_force := 600.0
+@export var rebound_perfect_momentum := 0.92
+@export var rebound_good_momentum := 0.82
 
 #TRIP SETTINGS YO ITS THE GAMES NAME YOOOOO
 @export var trip_speed_keep := 0.42
@@ -71,6 +84,8 @@ extends CharacterBody2D
 @export var wall_climb_horizontal_force := 220.0
 @export var wall_momentum_bonus := 0.45
 @export var max_wall_climbs := 2
+@export var wall_dash_vertical_force := 1100.0
+@export var wall_dash_horizontal_force := 300.0
 
 #combat based stuff
 @export var dash_hit_damage := 20
@@ -118,6 +133,7 @@ var bhop_timer := 0.0
 var bhop_landing_time := 0.0
 var bhop_chain := 0
 
+var slingshot_rebound_available := false
 
 var mouse_start := Vector2.ZERO
 var dash_timer := 0.0
@@ -148,6 +164,7 @@ var dash_visual_angle := 0.0
 var special_anim_timer := 0.0
 var special_anim_state := ""
 var death_anim_finished := false
+var just_rebounded := false
 
 
 #MAIN APPLEDROP (i like calling physics appledrop)
@@ -332,42 +349,68 @@ func _physics_process(delta):
 #WALL MECHANICS
 func handle_wall_mechanics():
 	
-	if not is_on_wall() or is_on_floor():
+	if is_on_floor():
 		return
-		
-	var wall_normal = get_wall_normal()
-	var side = int(signf(wall_normal.x))
-	
-	if side == 0:
-		return
-		
-	#CLIMB RESET
-	wall_side = side
-		
-	var direction = Input.get_axis("Left", "Right")
 	var momentum_bonus = clampf(absf(velocity.x) / max_speed, 0.0, 1.0)
 	
+	if dash_timer > 0.0 and jump_buffer_timer > 0.0 and absf(velocity.x) > 100.0:
+			var side = int(signf(velocity.x))
+			var space = get_world_2d().direct_space_state
+		
+			var query = PhysicsRayQueryParameters2D.create(global_position, global_position + Vector2(side * wall_bounce_detection_distance, 0.0))
+		
+			query.exclude = [get_rid()]
+		
+			var result = space.intersect_ray(query)
+		
+			if not result.is_empty():
+		
+				velocity.x = -side * wall_bounce_horizontal_force
+				velocity.y = -wall_bounce_force * (1.0 + momentum_bonus * 0.3)
+			
+				dash_timer = 0.0
+				jump_buffer_timer = 0.0
+			
+				jumping = true
+				jump_hold_timer = 0.0
+			
+				dash_anim_state = ""
+				begin_jump_animation()
+				shake(12, 0.25)
+			
+				return
+			
+		#normal wall mechs
+	if not is_on_wall():
+			return
+		
+	var wall_normal = get_wall_normal()
+	var wall_side_direction = int(signf(wall_normal.x))
+		
+	if wall_side_direction == 0:
+		return
+			
+	wall_side = wall_side_direction
+		
 	if jump_buffer_timer <= 0.0:
 		return
-		
+			
 	jump_buffer_timer = 0.0
 		
-	#THE WALL CLIMB
-	if direction == -side and wall_climb_count < max_wall_climbs:
-		
+	if Input.get_axis("Left", "Right") == -wall_side_direction and wall_climb_count < max_wall_climbs:
+			
 		velocity.y = -wall_climb_force * (1.0 + momentum_bonus * wall_momentum_bonus)
-		velocity.x = side * wall_climb_horizontal_force
-		
+		velocity.x = wall_side_direction * wall_climb_horizontal_force
 		wall_climb_count += 1
-		
-		#WALL JUMP
+			
 	else:
-		velocity.x = side * wall_jump_horizontal_force
-		velocity.y = -wall_jump_force * (1.0 + momentum_bonus * wall_momentum_bonus)
-		
-		jumping = true
-		begin_jump_animation()
-		jump_hold_timer = 0.0
+			
+			velocity.x = wall_side_direction * wall_jump_horizontal_force
+			velocity.y = -wall_jump_force * (1.0 + momentum_bonus * wall_momentum_bonus)
+			
+			jumping = true
+			begin_jump_animation()
+			jump_hold_timer = 0.0
 		
 #NORMAL MOVEMENT YAY
 func normal_movement(delta):
@@ -611,8 +654,40 @@ func landing():
 	update_speed_stage()
 
 	var landed_fall_distance = fall_distance
-	airborne = false
-	fall_distance = 0.0
+	
+	if slingshot_rebound_available:
+		slingshot_rebound_available = false
+		
+		if jump_buffer_timer > 0.0 and absf(velocity.x) >= rebound_min_speed:
+			
+			var input_age = jump_buffer_time - jump_buffer_timer
+			var perfect = input_age <= rebound_perfect_window
+			
+			var rebound_force = rebound_perfect_force if perfect else rebound_good_force
+			var momentum_keep = rebound_perfect_momentum if perfect else rebound_good_momentum
+			
+			velocity.x *= momentum_keep
+			velocity.y = -rebound_force
+			
+			jump_buffer_timer = 0.0
+			coyote_timer = 0.0
+			jumping = true
+			jump_hold_timer = max_jump_hold_time
+			
+			bhop_timer = 0.0
+			bhop_chain = 0
+			landing_anim_active = false
+			sliding = false
+			begin_jump_animation()
+			update_collision()
+			shake(12 if perfect else 8, 0.22)
+			
+		airborne = false
+		just_rebounded = true
+		fall_distance = 0.0
+		
+		if jump_buffer_timer == 0.0 and jumping:
+			return
 	if landed_fall_distance >= minimum_trip_fall \
 	 and absf(velocity.x) >= minimum_trip_speed:
 		start_trip()
@@ -741,6 +816,7 @@ func launch_dash(pull):
 
 	#NORMAL RECOVERY DASH
 	elif recovery_ready:
+		slingshot_rebound_available = true
 		can_dash = false
 
 		velocity = direction * (recovery_dash_speed + bonus)
@@ -754,6 +830,8 @@ func launch_dash(pull):
 
 	#NORMAL DASH
 	else:
+		
+		slingshot_rebound_available = true
 		can_dash = false
 
 		velocity = direction * (dash_speed + bonus)
