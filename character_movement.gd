@@ -32,7 +32,7 @@ extends CharacterBody2D
 @export var dash_max_drag := 420.0
 @export var dash_bonus := 0.65
 @export var dash_lock_time := 0.16
-@export var wall_bounce_detection_distance := 45.0
+@export var wall_bounce_detection_distance := 65.0
 @export var wall_bounce_force := 1400.0
 @export var wall_bounce_horizontal_force := 350.0
 
@@ -353,34 +353,50 @@ func handle_wall_mechanics():
 		return
 	var momentum_bonus = clampf(absf(velocity.x) / max_speed, 0.0, 1.0)
 	
-	if dash_timer > 0.0 and jump_buffer_timer > 0.0 and absf(velocity.x) > 100.0:
-			var side = int(signf(velocity.x))
-			var space = get_world_2d().direct_space_state
+	if dash_timer > 0.0 and jump_buffer_timer > 0.0:
 		
-			var query = PhysicsRayQueryParameters2D.create(global_position, global_position + Vector2(side * wall_bounce_detection_distance, 0.0))
+		var space = get_world_2d().direct_space_state
+		var ray_start = global_position + Vector2(0, -5)
 		
-			query.exclude = [get_rid()]
+		var left_query = PhysicsRayQueryParameters2D.create(ray_start, ray_start + Vector2.LEFT * wall_bounce_detection_distance)
+		left_query.exclude = [get_rid()]
+		left_query.collision_mask = collision_mask
 		
-			var result = space.intersect_ray(query)
+		var right_query = PhysicsRayQueryParameters2D.create(ray_start, ray_start + Vector2.RIGHT * wall_bounce_detection_distance)
 		
-			if not result.is_empty():
+		right_query.exclude = [get_rid()]
+		right_query.collision_mask = collision_mask
 		
-				velocity.x = -side * wall_bounce_horizontal_force
-				velocity.y = -wall_bounce_force * (1.0 + momentum_bonus * 0.3)
+		var left_result = space.intersect_ray(left_query)
+		var right_result = space.intersect_ray(right_query)
+		
+		var bounce_normal = Vector2.ZERO
+		
+		if not left_result.is_empty():
+			bounce_normal = left_result.normal
+		elif not right_result.is_empty():
+			bounce_normal = right_result.normal
 			
-				dash_timer = 0.0
-				jump_buffer_timer = 0.0
+		if bounce_normal != Vector2.ZERO:
 			
-				jumping = true
-				jump_hold_timer = 0.0
 			
-				dash_anim_state = ""
-				begin_jump_animation()
-				shake(12, 0.25)
+			var incoming_velocity = velocity
 			
-				return
+			velocity.x = bounce_normal.x * (wall_bounce_horizontal_force + absf(incoming_velocity.x) * 0.25)
+			velocity.y = -wall_bounce_force - absf(incoming_velocity.y) * 0.35
 			
-		#normal wall mechs
+			dash_timer = 0.0
+			jump_buffer_timer = 0.0
+			
+			jumping = true
+			jump_hold_timer = 0.0
+			
+			dash_anim_state = ""
+			begin_jump_animation()
+			shake(12, 0.25)
+			
+			return
+	#normal wall mechs
 	if not is_on_wall():
 			return
 		
