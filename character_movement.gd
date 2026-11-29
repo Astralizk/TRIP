@@ -14,8 +14,7 @@ extends CharacterBody2D
 @export var jump_buffer_time := 0.15
 @export var slope_gravity_scale := 0.35
 @export var slope_friction := 220.0
-@export var slope_launch_boost := 900.0
-
+@export var slope_launch_boost := 1200.0
 
 #DoorDashing Settungs
 @export var dash_speed := 1600.0
@@ -103,7 +102,9 @@ var fall_distance := 0.0
 var coyote_timer := 0.0
 var normal_visual_scale: Vector2
 var jump_buffer_timer := 0.0
-
+var was_on_slope := false
+var last_slope_uphill := Vector2.ZERO
+var slope_was_uphill := false
 
 var mouse_start := Vector2.ZERO
 var dash_timer := 0.0
@@ -263,25 +264,28 @@ func _physics_process(delta):
 		airborne = false
 		fall_distance = 0.0
 		
+	#RAMP LAUNCH DETECTIEON
 	var grounded_before_move = is_on_floor()
-
-	var slope_launch_direction = Vector2.ZERO
 	
-	if is_on_floor():
+	if grounded_before_move:
 		var downhill = get_slope_downhill()
 		
 		if downhill != Vector2.ZERO:
-			var uphill = -downhill
+			was_on_slope = true
+			last_slope_uphill = -downhill
+			slope_was_uphill = velocity.dot(last_slope_uphill) > 0.0
 			
-			if velocity.dot(uphill) > 0:
-				slope_launch_direction = uphill
-				
 	move_and_slide()
 	
-	#RAMP LAUNCH
-	if grounded_before_move and not is_on_floor():
-		if slope_launch_direction != Vector2.ZERO:
-			velocity += slope_launch_direction * slope_launch_boost
+	#ramp edge luanch
+	if was_on_slope and grounded_before_move and not is_on_floor():
+		if slope_was_uphill:
+			velocity += last_slope_uphill * slope_launch_boost
+			jumping = false
+			jump_hold_timer = max_jump_hold_time
+
+		was_on_slope = false
+		slope_was_uphill = false
 	if airborne:
 		fall_distance = maxf(fall_distance, global_position.y - airborne_start_y)
 	
@@ -515,12 +519,10 @@ func apply_slope_physics(delta):
 		
 	var slope_acceleration = gravity * downhill.y * slope_gravity_scale
 
-	var slope_speed_change = downhill * slope_acceleration * delta
-	velocity.x += slope_speed_change * 0.35
-
-	if absf(downhill.x) > 0.1:
-		var target_y = velocity.x * downhill.y / downhill.x
-		velocity.y = target_y
+	velocity.x += downhill.x * slope_acceleration * delta * 0.35
+	
+	if signf(velocity.x) == signf(downhill.x) and absf(velocity.x) > 10.0:
+		velocity.y += 90.0 * delta
 #SPEED STAGES YAY
 
 func update_speed_stage():
