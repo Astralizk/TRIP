@@ -6,16 +6,20 @@ extends CharacterBody2D
 @export var air_acceleration := 650.0
 @export var friction := 1600.0
 @export var air_friction := 180.0
-@export var max_speed := 900.0
+@export var max_speed := 1200.0
 @export var jump_force := -350.0
 @export var gravity := 1450.0
 @export var coyote_time := 0.22
 @export var void_death_y := 2000.0
 @export var jump_buffer_time := 0.15
+@export var slope_gravity_scale := 0.35
+@export var slope_friction := 220.0
+@export var slope_launch_boost := 900.0
+
 
 #DoorDashing Settungs
-@export var dash_speed := 1250.0
-@export var recovery_dash_speed := 2200.0
+@export var dash_speed := 1600.0
+@export var recovery_dash_speed := 2600.0
 @export var dash_min_drag := 28.0
 @export var dash_max_drag := 420.0
 @export var dash_bonus := 0.65
@@ -243,7 +247,8 @@ func _physics_process(delta):
 		normal_movement(delta)
 	if dead:
 		return
-		
+	
+	apply_slope_physics(delta)
 	update_speed_stage()
 	update_visuals(delta)
 	
@@ -260,8 +265,23 @@ func _physics_process(delta):
 		
 	var grounded_before_move = is_on_floor()
 
+	var slope_launch_direction = Vector2.ZERO
+	
+	if is_on_floor():
+		var downhill = get_slope_downhill()
+		
+		if downhill != Vector2.ZERO:
+			var uphill = -downhill
+			
+			if velocity.dot(uphill) > 0:
+				slope_launch_direction = uphill
+				
 	move_and_slide()
 	
+	#RAMP LAUNCH
+	if grounded_before_move and not is_on_floor():
+		if slope_launch_direction != Vector2.ZERO:
+			velocity += slope_launch_direction * slope_launch_boost
 	if airborne:
 		fall_distance = maxf(fall_distance, global_position.y - airborne_start_y)
 	
@@ -274,7 +294,7 @@ func _physics_process(delta):
 			visual.scale = Vector2.ONE
 			visual.position = Vector2(-18, 0)
 	handle_enemy_hits(delta)
-	if not is_on_wall():
+	if is_on_floor():
 		wall_climb_count = 0
 		wall_side = 0
 
@@ -299,9 +319,7 @@ func handle_wall_mechanics():
 		return
 		
 	#CLIMB RESET
-	if wall_side != side:
 		wall_side = side
-		wall_climb_count = 0
 		
 	var direction = Input.get_axis("Left", "Right")
 	var momentum_bonus = clampf(absf(velocity.x) / max_speed, 0.0, 1.0)
@@ -373,6 +391,11 @@ func normal_movement(delta):
 		var accel = acceleration if on_ground else air_acceleration
 		var braking = turn_acceleration if on_ground else air_turn_acceleration
 		var drag = friction if on_ground else air_friction
+		if on_ground:
+			var downhill = get_slope_downhill()
+			if downhill != Vector2.ZERO:
+				if absf(velocity.x) < 10.0 or signf(velocity.x) == signf(downhill.x):
+					drag = slope_friction
 
 		if direction != 0:
 
@@ -462,7 +485,42 @@ func update_boost(delta):
 		velocity.x = clampf(velocity.x, -max_speed, max_speed)
 		boosted = false
 		
+#slopes
 
+func get_slope_downhill() -> Vector2:
+	
+	if not is_on_floor():
+		return Vector2.ZERO
+		
+	var normal = get_floor_normal()
+	var downhill = Vector2(-normal.y, normal.x)
+	
+	if downhill.y < 0.0:
+		downhill = -downhill
+		
+	if downhill.y < 0.05:
+		return Vector2.ZERO
+		
+	return downhill.normalized()
+	
+#SLOPE MOMENTUM
+func apply_slope_physics(delta):
+	if not is_on_floor() or tripping:
+		return
+		
+	var downhill = get_slope_downhill()
+	
+	if downhill == Vector2.ZERO:
+		return
+		
+	var slope_acceleration = gravity * downhill.y * slope_gravity_scale
+
+	var slope_speed_change = downhill * slope_acceleration * delta
+	velocity.x += slope_speed_change * 0.35
+
+	if absf(downhill.x) > 0.1:
+		var target_y = velocity.x * downhill.y / downhill.x
+		velocity.y = target_y
 #SPEED STAGES YAY
 
 func update_speed_stage():
