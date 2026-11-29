@@ -23,6 +23,9 @@ extends CharacterBody2D
 @export var bhop_chain_bonus := 0.025
 @export var bhop_max_chain := 5
 @export var bhop_speed_cap := 1800.0
+@export var wall_bounce_momentum_loss := 0.75
+@export var wall_bounce_vertical_loss := 0.85
+
 
 
 #DoorDashing Settungs
@@ -132,6 +135,8 @@ var slope_was_uphill := false
 var bhop_timer := 0.0
 var bhop_landing_time := 0.0
 var bhop_chain := 0
+var impact_slide_active := false
+var impact_slide_dash_used := false
 
 var slingshot_rebound_available := false
 
@@ -146,6 +151,7 @@ var normal_height := 36.0
 var slide_height := 22.0
 var jump_hold_timer := 0.0
 var jumping := false
+var downward_dash_active := false
 
 var wall_climb_count := 0
 var wall_side := 0
@@ -382,8 +388,8 @@ func handle_wall_mechanics():
 			
 			var incoming_velocity = velocity
 			
-			velocity.x = bounce_normal.x * (wall_bounce_horizontal_force + absf(incoming_velocity.x) * 0.25)
-			velocity.y = -wall_bounce_force - absf(incoming_velocity.y) * 0.35
+			velocity.x = bounce_normal.x * (wall_bounce_horizontal_force + absf(incoming_velocity.x) * 0.25 * wall_bounce_momentum_loss)
+			velocity.y = -wall_bounce_force - absf(incoming_velocity.y) * 0.35 * wall_bounce_vertical_loss
 			
 			dash_timer = 0.0
 			jump_buffer_timer = 0.0
@@ -655,6 +661,30 @@ func update_speed_stage():
 func landing():
 	can_dash = true
 	
+	var should_dash_slide = downward_dash_active and Input.is_action_pressed("Slide")
+	print("LANDING | Downward: ", downward_dash_active, " | Slide held: ", Input.is_action_pressed("Slide"))
+	downward_dash_active = false
+	
+	if should_dash_slide:
+		print("IMPACT SLIDE ACTIVATED")
+		dash_timer = 0.0
+		slingshot_rebound_available = false
+		
+		velocity.y = 0.0
+		
+		sliding = true
+		can_dash = true
+		impact_slide_active = true
+		impact_slide_dash_used = false
+		landing_anim_active = false
+		jumping = false
+		
+		bhop_timer = 0.0
+		bhop_chain = 0
+		
+		update_collision()
+		return
+	
 	landing_anim_active = true
 	landing_anim_timer = 0.0
 	jumping = false
@@ -774,7 +804,11 @@ func _input(event):
 			if event.pressed:
 				
 				if not can_dash:
-					return	
+					return
+					
+					
+				sliding = false
+				update_collision()
 
 				aiming_dash = true
 				dash_pull_frozen = false
@@ -791,6 +825,7 @@ func _input(event):
 
 					if pull.length() >= dash_min_drag:
 						launch_dash(pull)
+						print("DASH COMPLETE | Can dash: ", can_dash)
 
 
 #dash exec
@@ -799,11 +834,23 @@ func launch_dash(pull):
 
 	if not can_dash:
 		return
+	print("DASH USED | Impact active: ", impact_slide_active, " | Already dashed: ", impact_slide_dash_used)
 		
+	var is_second_chain_dash = impact_slide_active and not impact_slide_dash_used
+	var is_third_chain_dash = impact_slide_active and impact_slide_dash_used
+	
+	if is_second_chain_dash:
+		impact_slide_dash_used = true
+		
+	elif is_third_chain_dash:
+		impact_slide_active = false
+		impact_slide_dash_used = false
 	dash_anim_state = "launch"
 	dash_anim_timer = 0.0
 
 	var direction = pull.normalized()
+	downward_dash_active = direction.y >= 0.65
+	print("DIRECTION: ", direction, " | DOWNWARD: ", downward_dash_active)
 	var strength = clampf(pull.length(), dash_min_drag, dash_max_drag)
 	var bonus = strength * dash_bonus
 
@@ -855,7 +902,10 @@ func launch_dash(pull):
 		dash_timer = dash_lock_time
 
 		shake(6, 0.16)
-		
+	
+	if is_second_chain_dash:
+		can_dash = true
+		print("THIRD DASH READY")
 #collision of slide
 
 func update_collision():
@@ -889,21 +939,17 @@ func handle_enemy_hits(delta):
 
 	# ENEMY CHECKER
 	var areas = attack_detector.get_overlapping_areas()
-	print("OVERLAPPING AREAS: ", areas.size())
 
 	for area in areas:
 
-		print("DETECTED AREA: ", area.name)
 
 		if area.name != "Hurtbox":
 			continue
 
 		var enemy = area.get_parent()
 
-		print("HURTBOX FOUND: ", enemy.name)
 
 		if not enemy.has_method("take_damage"):
-			print("PARENT HAS NO take_damage METHOD")
 			continue
 
 		if enemy_hit_cooldowns.has(enemy):
@@ -969,7 +1015,6 @@ func handle_enemy_hits(delta):
 			shake(5, 0.15)
 
 		if hit:
-			print("DEALING DAMAGE: ", damage)
 
 			enemy_hit_cooldowns[enemy] = 0.35
 			enemy.take_damage(damage, knockback)
