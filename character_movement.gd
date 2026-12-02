@@ -25,6 +25,7 @@ extends CharacterBody2D
 @export var bhop_speed_cap := 1800.0
 @export var wall_bounce_momentum_loss := 0.75
 @export var wall_bounce_vertical_loss := 0.85
+@export var rank_bar_fill_speed := 75.0
 
 
 
@@ -79,6 +80,12 @@ extends CharacterBody2D
 @onready var aim_pivot = $AimPivot
 @onready var aim_arrow : Sprite2D = $AimPivot/AimArrow
 @onready var attack_detector = $AttackDetector
+@onready var style_hud = $HUD/StyleMeter
+@onready var rank_image = $HUD/StyleMeter/RankImage
+@onready var rank_name = $HUD/StyleMeter/RankName
+@onready var multiplier_label = $HUD/StyleMeter/Multiplier
+@onready var rank_progress = $HUD/StyleMeter/RankProgress
+@onready var action_history = $HUD/StyleMeter/ActionHistory
 
 
 #Wallclimbing and stuff
@@ -172,6 +179,7 @@ var special_anim_timer := 0.0
 var special_anim_state := ""
 var death_anim_finished := false
 var just_rebounded := false
+var displayed_rank_progress := 0.0
 
 #STYLE SYSTEM
 var style_score := 0
@@ -180,6 +188,19 @@ var style_combo_timer := 0.0
 var style_combo_duration := 2.5
 var last_style_action := ""
 
+#rank textures
+var rank_textures = {
+	"D": preload("res://assets/scoreboardpngs/DRANK.png"),
+	"C": preload("res://assets/scoreboardpngs/CRANK.png"),
+	"B": preload("res://assets/scoreboardpngs/BRANK.png"),
+	"A": preload("res://assets/scoreboardpngs/ARANK.png"),
+	"S": preload("res://assets/scoreboardpngs/SRANK.png"),
+	"SS": preload("res://assets/scoreboardpngs/SSRANK.png"),
+	"T": preload("res://assets/scoreboardpngs/TRANK.png")
+}
+
+var current_rank := ""
+var recent_actions: Array[Dictionary] = []
 
 #MAIN APPLEDROP (i like calling physics appledrop)
 
@@ -1289,12 +1310,55 @@ func add_style(action: String, points: int, move_speed: float = -1.0):
 	
 	style_score += awarded_points
 	
+	recent_actions.push_front({
+		"action": action,
+		"points": awarded_points
+	})
+	
+	if recent_actions.size() > 5:
+		recent_actions.pop_back()
+		
+	update_action_history()
 	style_combo_timer = style_combo_duration
 	
 	update_style_display()
 	
-	update_style_display()
+func update_action_history():
+	var rows = [
+		$HUD/StyleMeter/ActionHistory/Action1,
+		$HUD/StyleMeter/ActionHistory/Action2,
+		$HUD/StyleMeter/ActionHistory/Action3,
+		$HUD/StyleMeter/ActionHistory/Action4,
+		$HUD/StyleMeter/ActionHistory/Action5
+	]
 	
+	
+	for i in range(rows.size()):
+		var name_label = rows[i].get_node("ActionName")
+		var points_label = rows[i].get_node("ActionPoints")
+		
+		
+		if i < recent_actions.size():
+			var entry = recent_actions[i]
+			name_label.text = entry["action"].replace("_", "").to_upper()
+			points_label.text = "+" + str(entry["points"])
+		else:
+			name_label.text = ""
+			points_label.text = ""
+			
+		if recent_actions.size() > 0:
+			var newest_row = rows[0]
+			var newest_points = newest_row.get_node("ActionPoints")
+			
+			newest_row.modulate.a = 0.0
+			
+			var tween = create_tween()
+			tween.tween_property(newest_row, "modulate:a", 1.0, 0.15)
+			
+			newest_points.scale = Vector2.ONE
+			var score_tween = create_tween()
+			score_tween.tween_property(newest_points, "scale", Vector2(1.12, 1.12), 0.08).set_ease(Tween.EASE_OUT)
+			score_tween.tween_property(newest_points, "scale", Vector2.ONE, 0.12)
 func update_style_meter(delta):
 	
 	if style_combo_timer > 0.0:
@@ -1308,40 +1372,57 @@ func update_style_meter(delta):
 	update_style_display()
 		
 func update_style_display():
-	
-	
-	var rank = "D - DEPORTED"
-	
-	if style_score >= 50000:
-		rank = "SSS - TRIPWIRE"
-	elif style_score >= 25000:
-		rank = "SS - SUPREME"
-	elif style_score >= 10000:
-		rank = "S - SICK"
-	elif style_score >= 5000:
-		rank = "A - ADMIRAL"
-	elif style_score >= 2000:
-		rank = "B - BEGINNER"
-	elif style_score >= 500:
-		rank = "C - CUCUMBER"
-		
+	var rank = "D"
+	var rank_title = "DEPORTED"
+	var lower_threshold = 0
+	var upper_threshold = 500
 
-func get_style_message(action: String) -> String:
-	match action:
-		"dash":
-			return "wind acting up today"
-		"recovery_dash":
-			return "wind: it wasnt me bro"
-		"trip_dash":
-			return "FALL AND RISE"
-		"impact_slide":
-			return "MOPPER"
-		"wall_climb":
-			return "MOUNTAIN CLIMBING"
-		"wall_bounce":
-			return "CANT SEE SHIT"
-		_:
-			return "STYLE POINTS."
+	if style_score >= 50000:
+		rank = "T"
+		rank_title = "TRIPWIRE"
+		lower_threshold = 50000
+		upper_threshold = 50000
+	elif style_score >= 25000:
+		rank = "SS"
+		rank_title = "SUPREME"
+		lower_threshold = 25000
+		upper_threshold = 50000
+	elif style_score >= 10000:
+		rank = "S"
+		rank_title = "SICK"
+		lower_threshold = 10000
+		upper_threshold = 25000
+	elif style_score >= 5000:
+		rank = "A"
+		rank_title = "ADMIRAL"
+		lower_threshold = 5000
+		upper_threshold = 10000
+	elif style_score >= 2000:
+		rank = "B"
+		rank_title = "BEGINNER"
+		lower_threshold = 2000
+		upper_threshold = 5000
+	elif style_score >= 500:
+		rank = "C"
+		rank_title = "CUCUMBER"
+		lower_threshold = 500
+		upper_threshold = 2000
+
+	rank_name.text = rank_title
+	multiplier_label.text = "x" + str(snappedf(style_multiplier, 0.1))
+
+	if current_rank != rank:
+		current_rank = rank
+		rank_image.texture = rank_textures[rank]
+
+	if upper_threshold > lower_threshold:
+		var target_progress = (float(style_score - lower_threshold)/ float(upper_threshold - lower_threshold)) * 100.0
+		
+		rank_progress.value = displayed_rank_progress
+		displayed_rank_progress = move_toward(displayed_rank_progress,target_progress, rank_bar_fill_speed * get_process_delta_time() )
+	else:
+		displayed_rank_progress = 100.0
+		rank_progress.value = 100.0
 #death of dying
 
 func die():

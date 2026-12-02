@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://lu45k7ktp3d" path="res://assets/scenes/areas/okokok.png" id="5_g7f4q"]
 [ext_resource type="Texture2D" uid="uid://dv0rxyi5jpo2n" path="res://assets/Sprite-0005-export.png" id="5_p4axp"]
 [ext_resource type="FontFile" uid="uid://dhbhtfs6f45fn" path="res://assets/scenes/Daydream DEMO.otf" id="6_p4axp"]
+[ext_resource type="Texture2D" uid="uid://50nfcjb0q1ws" path="res://assets/score-export.png" id="7_cbjs6"]
+[ext_resource type="Texture2D" uid="uid://dy45wxadktwqk" path="res://assets/scoreboardpngs/DRANK.png" id="8_pwykn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_20xhh"]
 atlas = ExtResource("5_g7f4q")
@@ -503,8 +505,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_p1os7"]
 radius = 21.213203
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p4axp"]
-load_path = "res://.godot/imported/score-export.png-ebb9e46b9c378ad8cdc3773b8152df6b.ctex"
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pwykn"]
 
 [node name="Character" type="CharacterBody2D" unique_id=1191364296]
 script = ExtResource("1_1uebw")
@@ -559,55 +560,115 @@ offset_bottom = 96.0
 offset_transform_position = Vector2(100, 0)
 theme_override_fonts/font = ExtResource("6_p4axp")
 
-[node name="StyleMeter2" type="Control" parent="HUD" unique_id=606496672]
+[node name="StyleMeter" type="Control" parent="HUD" unique_id=606496672]
 layout_mode = 3
 anchors_preset = 0
-size_flags_horizontal = 4
-size_flags_vertical = 4
-size_flags_stretch_ratio = 0.25
-
-[node name="Base" type="TextureRect" parent="HUD/StyleMeter2" unique_id=701000020]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = SubResource("CompressedTexture2D_p4axp")
-
-[node name="RankImage" type="TextureRect" parent="HUD/StyleMeter2" unique_id=2008147240]
-layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="RankName" type="Label" parent="HUD/StyleMeter2" unique_id=986083309]
+[node name="RankProgress" type="ProgressBar" parent="HUD/StyleMeter" unique_id=602395529]
+z_index = 1
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 8.0
+offset_top = 187.0
+offset_right = 386.0
+offset_bottom = 209.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.9959597, 0.7311417, 0.77950925, 1)
+theme_override_colors/font_outline_color = Color(0.55933917, 0.4075964, 0.38936508, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_pwykn")
+value = 75.0
+show_percentage = false
 
-[node name="StylePoints" type="Label" parent="HUD/StyleMeter2" unique_id=1531399649]
+[node name="Base" type="TextureRect" parent="HUD/StyleMeter" unique_id=701000020]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_top = 79.0
+offset_right = 512.0
+offset_bottom = 739.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_cbjs6")
 
-[node name="RankProgress" type="TextureProgressBar" parent="HUD/StyleMeter2" unique_id=972685078]
+[node name="RankImage" type="TextureRect" parent="HUD/StyleMeter" unique_id=2008147240]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 80.0
+offset_right = 256.0
+offset_bottom = 336.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_pwykn")
 
-[node name="ActionHistory" type="VBoxContainer" parent="HUD/StyleMeter2" unique_id=1407324172]
+[node name="RankName" type="Label" parent="HUD/StyleMeter" unique_id=986083309]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 90.0
+offset_top = 107.0
+offset_right = 174.0
+offset_bottom = 130.0
+text = "DEPORTED"
 
-[node name="Action1" type="HBoxContainer" parent="HUD/StyleMeter2/ActionHistory" unique_id=571081201]
+[node name="Multiplier" type="Label" parent="HUD/StyleMeter" unique_id=496115218]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 135.0
+offset_right = 130.0
+offset_bottom = 184.0
+scale = Vector2(0.8, 0.8)
+text = "X 2.0
+"
+
+[node name="ActionHistory" type="VBoxContainer" parent="HUD/StyleMeter" unique_id=1407324172]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 220.0
+offset_right = 60.0
+offset_bottom = 351.0
+scale = Vector2(0.9, 0.9)
+theme_override_constants/separation = 1
+
+[node name="Action1" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=571081201]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action1" unique_id=2054408738]
 layout_mode = 2
 
-[node name="Action2" type="HBoxContainer" parent="HUD/StyleMeter2/ActionHistory" unique_id=585736277]
+[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action1" unique_id=632607558]
 layout_mode = 2
 
-[node name="Action3" type="HBoxContainer" parent="HUD/StyleMeter2/ActionHistory" unique_id=755902527]
+[node name="Action2" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=585736277]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action2" unique_id=1186432712]
 layout_mode = 2
 
-[node name="Action4" type="HBoxContainer" parent="HUD/StyleMeter2/ActionHistory" unique_id=402467535]
+[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action2" unique_id=1355143557]
 layout_mode = 2
 
-[node name="Action5" type="HBoxContainer" parent="HUD/StyleMeter2/ActionHistory" unique_id=1730624476]
+[node name="Action3" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=755902527]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action3" unique_id=1513341929]
+layout_mode = 2
+
+[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action3" unique_id=1241987782]
+layout_mode = 2
+
+[node name="Action4" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=402467535]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action4" unique_id=929685531]
+layout_mode = 2
+
+[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action4" unique_id=1329885747]
+layout_mode = 2
+
+[node name="Action5" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=1730624476]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action5" unique_id=407390829]
+layout_mode = 2
+
+[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action5" unique_id=230348300]
 layout_mode = 2
