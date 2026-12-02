@@ -503,6 +503,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_p1os7"]
 radius = 21.213203
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p4axp"]
+load_path = "res://.godot/imported/score-export.png-ebb9e46b9c378ad8cdc3773b8152df6b.ctex"
+
 [node name="Character" type="CharacterBody2D" unique_id=1191364296]
 script = ExtResource("1_1uebw")
 gravity = 1200.0
@@ -556,44 +559,55 @@ offset_bottom = 96.0
 offset_transform_position = Vector2(100, 0)
 theme_override_fonts/font = ExtResource("6_p4axp")
 
-[node name="StyleMeter" type="Control" parent="HUD" unique_id=1859838417]
+[node name="StyleMeter2" type="Control" parent="HUD" unique_id=606496672]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 30.0
-offset_top = 30.0
-offset_right = 370.0
-offset_bottom = 150.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.25
 
-[node name="Score" type="Label" parent="HUD/StyleMeter" unique_id=1448721973]
+[node name="Base" type="TextureRect" parent="HUD/StyleMeter2" unique_id=701000020]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("CompressedTexture2D_p4axp")
+
+[node name="RankImage" type="TextureRect" parent="HUD/StyleMeter2" unique_id=2008147240]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RankName" type="Label" parent="HUD/StyleMeter2" unique_id=986083309]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
-text = "000000"
 
-[node name="Multiplier" type="Label" parent="HUD/StyleMeter" unique_id=1790035219]
+[node name="StylePoints" type="Label" parent="HUD/StyleMeter2" unique_id=1531399649]
 layout_mode = 0
-offset_left = 220.0
-offset_right = 260.0
-offset_bottom = 23.0
-text = "x1.0"
-
-[node name="Rank" type="Label" parent="HUD/StyleMeter" unique_id=51267163]
-layout_mode = 0
-offset_top = 45.0
-offset_right = 109.0
-offset_bottom = 68.0
-text = "D - DEPORTED"
-
-[node name="ComboTimer" type="ProgressBar" parent="HUD/StyleMeter" unique_id=503691928]
-layout_mode = 0
-offset_top = 85.0
-offset_right = 4.0
-offset_bottom = 112.0
-max_value = 2.5
-value = 2.5
-
-[node name="ActionPopup" type="Label" parent="HUD/StyleMeter" unique_id=271154146]
-layout_mode = 0
-offset_top = 25.0
 offset_right = 40.0
-offset_bottom = 48.0
+offset_bottom = 23.0
+
+[node name="RankProgress" type="TextureProgressBar" parent="HUD/StyleMeter2" unique_id=972685078]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ActionHistory" type="VBoxContainer" parent="HUD/StyleMeter2" unique_id=1407324172]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Action1" type="HBoxContainer" parent="HUD/StyleMeter2/ActionHistory" unique_id=571081201]
+layout_mode = 2
+
+[node name="Action2" type="HBoxContainer" parent="HUD/StyleMeter2/ActionHistory" unique_id=585736277]
+layout_mode = 2
+
+[node name="Action3" type="HBoxContainer" parent="HUD/StyleMeter2/ActionHistory" unique_id=755902527]
+layout_mode = 2
+
+[node name="Action4" type="HBoxContainer" parent="HUD/StyleMeter2/ActionHistory" unique_id=402467535]
+layout_mode = 2
+
+[node name="Action5" type="HBoxContainer" parent="HUD/StyleMeter2/ActionHistory" unique_id=1730624476]
+layout_mode = 2

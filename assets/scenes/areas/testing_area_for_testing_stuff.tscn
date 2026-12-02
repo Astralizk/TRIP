@@ -31,3 +31,5 @@ gravity = 1450.0
 
 [node name="TrainingDummy" parent="." unique_id=786253632 instance=ExtResource("3_gbsxc")]
 position = Vector2(-895, 574)
+
+[node name="StyleBoard" type="CanvasLayer" parent="." unique_id=2109118660]

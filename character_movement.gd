@@ -79,11 +79,6 @@ extends CharacterBody2D
 @onready var aim_pivot = $AimPivot
 @onready var aim_arrow : Sprite2D = $AimPivot/AimArrow
 @onready var attack_detector = $AttackDetector
-@onready var style_score_label = $HUD/StyleMeter/Score
-@onready var style_multiplier_label = $HUD/StyleMeter/Multiplier
-@onready var style_rank_label = $HUD/StyleMeter/Rank
-@onready var style_combo_bar = $HUD/StyleMeter/ComboTimer
-@onready var style_popup_label = $HUD/StyleMeter/ActionPopup
 
 
 #Wallclimbing and stuff
@@ -676,11 +671,9 @@ func landing():
 	can_dash = true
 	
 	var should_dash_slide = downward_dash_active and Input.is_action_pressed("Slide")
-	print("LANDING | Downward: ", downward_dash_active, " | Slide held: ", Input.is_action_pressed("Slide"))
 	downward_dash_active = false
 	
 	if should_dash_slide:
-		print("IMPACT SLIDE ACTIVATED")
 		dash_timer = 0.0
 		slingshot_rebound_available = false
 		
@@ -839,7 +832,6 @@ func _input(event):
 
 					if pull.length() >= dash_min_drag:
 						launch_dash(pull)
-						print("DASH COMPLETE | Can dash: ", can_dash)
 
 #dash exec
 func launch_dash(pull):
@@ -847,7 +839,6 @@ func launch_dash(pull):
 
 	if not can_dash:
 		return
-	print("DASH USED | Impact active: ", impact_slide_active, " | Already dashed: ", impact_slide_dash_used)
 		
 	var is_second_chain_dash = impact_slide_active and not impact_slide_dash_used
 	var is_third_chain_dash = impact_slide_active and impact_slide_dash_used
@@ -863,7 +854,6 @@ func launch_dash(pull):
 
 	var direction = pull.normalized()
 	downward_dash_active = direction.y >= 0.65
-	print("DIRECTION: ", direction, " | DOWNWARD: ", downward_dash_active)
 	var strength = clampf(pull.length(), dash_min_drag, dash_max_drag)
 	var bonus = strength * dash_bonus
 
@@ -920,7 +910,6 @@ func launch_dash(pull):
 	
 	if is_second_chain_dash:
 		can_dash = true
-		print("THIRD DASH READY")
 #collision of slide
 
 func update_collision():
@@ -1235,7 +1224,6 @@ func update_visuals(delta):
 #dash refill
 func refill_dash():
 	can_dash = true
-	print ("DASH REFILLED")
 #CAMERA SHAKE
 
 func shake(strength, duration):
@@ -1301,8 +1289,6 @@ func add_style(action: String, points: int, move_speed: float = -1.0):
 	
 	style_score += awarded_points
 	
-	show_style_popup(get_style_message(action), awarded_points)
-	
 	style_combo_timer = style_combo_duration
 	
 	update_style_display()
@@ -1323,11 +1309,6 @@ func update_style_meter(delta):
 		
 func update_style_display():
 	
-	style_score_label.text = "%06d" % style_score
-	style_multiplier_label.text = "x%.1f" % style_multiplier
-	
-	style_combo_bar.max_value = style_combo_duration
-	style_combo_bar.value = style_combo_timer
 	
 	var rank = "D - DEPORTED"
 	
@@ -1344,10 +1325,6 @@ func update_style_display():
 	elif style_score >= 500:
 		rank = "C - CUCUMBER"
 		
-	style_rank_label.text = rank
-	
-func show_style_popup(message: String, points: int):
-	style_popup_label.text = message + "  +" + str(points)
 
 func get_style_message(action: String) -> String:
 	match action:
