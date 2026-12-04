@@ -26,7 +26,10 @@ extends CharacterBody2D
 @export var wall_bounce_momentum_loss := 0.75
 @export var wall_bounce_vertical_loss := 0.85
 @export var rank_bar_fill_speed := 150.0
-
+@export var style_multiplier_gain := 0.25
+@export var style_multiplier_loss := 0.20
+@export var style_multiplier_max := 3.0
+@export var style_multiplier_min := 1.0
 
 
 #DoorDashing Settungs
@@ -115,6 +118,8 @@ extends CharacterBody2D
 
 #Vars
 
+var style_action_uses: Dictionary = {}
+
 var speed_stage := 1
 var sliding := false
 var tripping := false
@@ -187,7 +192,11 @@ var style_multiplier := 1.0
 var style_combo_timer := 0.0
 var style_combo_duration := 2.5
 var last_style_action := ""
-
+var action_decay := [
+	1.0,
+	0.65,
+	0.25,
+	0.0]
 #rank textures
 var rank_textures = {
 	"D": preload("res://assets/scoreboardpngs/DRANK.png"),
@@ -352,6 +361,7 @@ func _physics_process(delta):
 	if was_on_slope and grounded_before_move and not is_on_floor():
 		if slope_was_uphill:
 			velocity += last_slope_uphill * slope_launch_boost
+			add_style("slope_launch", 50)
 			jumping = false
 			jump_hold_timer = max_jump_hold_time
 
@@ -414,7 +424,7 @@ func handle_wall_mechanics():
 			bounce_normal = right_result.normal
 			
 		if bounce_normal != Vector2.ZERO:
-			add_style("wall_bounce", 250)
+			add_style("wall_bounce", 100)
 			
 			var incoming_velocity = velocity
 			
@@ -555,7 +565,7 @@ func normal_movement(delta):
 					
 					velocity.x *= multiplier
 					
-					add_style("perfect_bhop", 250)
+					add_style("perfect_bhop", 75)
 				#good bhop
 				else:
 					var chain_bonus = float(maxi(bhop_chain - 1, 0)) * bhop_chain_bonus
@@ -571,6 +581,14 @@ func normal_movement(delta):
 				#nomrla jump
 				bhop_chain = 0
 			velocity.y = jump_force
+			if bhop_timer > 0.0 and bhop_landing_time <= perfect_bhop_window:
+				pass
+				
+			elif bhop_timer > 0.0:
+				pass
+			if not (bhop_timer > 0.0 and bhop_landing_time <= perfect_bhop_window):
+				if absf(velocity.x) >= 1600.0:
+					add_style("extreme_speed_jump", 150)
 			jump_hold_timer = 0.0
 			jumping = true
 			coyote_timer = 0.0
@@ -744,9 +762,9 @@ func landing():
 			velocity.x *= momentum_keep
 			velocity.y = -rebound_force
 			if perfect:
-				add_style("perfect_rebound", 300)
+				add_style("perfect_rebound", 150)
 			else:
-				add_style("good_rebound", 150)
+				add_style("good_rebound", 50)
 			jump_buffer_timer = 0.0
 			coyote_timer = 0.0
 			jumping = true
@@ -881,11 +899,15 @@ func launch_dash(pull):
 	downward_dash_active = direction.y >= 0.65
 	var strength = clampf(pull.length(), dash_min_drag, dash_max_drag)
 	var bonus = strength * dash_bonus
+	if strength >= dash_max_drag * 0.9:
+		add_style("max_pull_dash", 75)
+	elif pull.length() >= 300.0:
+		add_style("long_dash", 30)
 
 	#TRIP DASH
 	if tripping:
 		can_dash = false
-		add_style("trip_dash", 350, trip_dash_speed)
+		add_style("trip_dash", 200, trip_dash_speed)
 		velocity = direction * trip_dash_speed
 
 		tripping = false
@@ -909,7 +931,7 @@ func launch_dash(pull):
 	elif recovery_ready:
 		slingshot_rebound_available = true
 		can_dash = false
-		add_style("recovery_dash", 200, recovery_dash_speed + bonus)
+		add_style("recovery_dash", 225, recovery_dash_speed + bonus)
 
 		velocity = direction * (recovery_dash_speed + bonus)
 
@@ -989,7 +1011,7 @@ func handle_enemy_hits(delta):
 
 		# FALLSLIDE
 		if Input.is_action_pressed("Slide") and not is_on_floor() and velocity.y > 0:
-			add_style("fallslide_hit", 200)
+			add_style("fallslide_hit", 150)
 			damage = fallslide_damage
 
 			var direction = signf(velocity.x)
@@ -1009,7 +1031,7 @@ func handle_enemy_hits(delta):
 
 		# DASH HIT
 		elif dash_timer > 0:
-			add_style("dash_hit", 250)
+			add_style("dash_hit", 75)
 
 			damage = dash_hit_damage
 
@@ -1028,10 +1050,13 @@ func handle_enemy_hits(delta):
 		elif speed_stage >= 3 and not sliding:
 
 			if speed_stage == 3:
+				add_style("ram_stage_3", 25)
 				damage = ram_stage_3_damage
 			elif speed_stage == 4:
+				add_style("ram_stage_4", 50)
 				damage = ram_stage_4_damage
 			elif speed_stage == 5:
+				add_style("ram_stage_5", 75)
 				damage = ram_stage_5_damage
 
 			knockback = Vector2(
@@ -1300,17 +1325,29 @@ func add_style(action: String, points: int, move_speed: float = -1.0):
 		style_multiplier = 1.0
 		last_style_action = ""
 		
-	elif action != last_style_action:
-		style_multiplier = minf(style_multiplier + 0.5, 5.0)
+	if last_style_action == "":
+		pass
+	elif action == last_style_action:
+		style_multiplier -= style_multiplier_loss
+	else:
+		style_multiplier += style_multiplier_gain
 		
+	style_multiplier = clampf( style_multiplier, style_multiplier_min, style_multiplier_max)
 	last_style_action = action
 	
+	#SPEEDBONUS
 	if move_speed < 0.0:
 		move_speed = velocity.length()
 		
 	var speed_factor = lerpf(0.5, 1.5, clampf(move_speed / 1800.0, 0.0, 1.0))
 	
-	var awarded_points = roundi(points * style_multiplier * speed_factor)
+	var uses = style_action_uses.get(action, 0)
+	var decay_index = mini(uses, action_decay.size() - 1)
+	var decay = action_decay[decay_index]
+	
+	style_action_uses[action] = uses + 1
+	
+	var awarded_points = roundi(points * style_multiplier * speed_factor * decay)
 	
 	style_score += awarded_points
 	
@@ -1329,15 +1366,15 @@ func add_style(action: String, points: int, move_speed: float = -1.0):
 			"points": awarded_points,
 			"count": 1
 		})
-	
+		
 	if recent_actions.size() > 5:
 		recent_actions.pop_back()
 		
 	update_action_history()
+	
 	style_combo_timer = style_combo_duration
 	
 	update_style_display()
-	
 func update_action_history():
 	var rows = [
 		$HUD/StyleMeter/ActionHistory/Action1,
@@ -1355,7 +1392,7 @@ func update_action_history():
 		
 		if i < recent_actions.size():
 			var entry = recent_actions[i]
-			var action_text = entry["action"].replace("_", "").to_upper()
+			var action_text = entry["action"].replace("_", " ").to_upper()
 			
 			if entry["count"] > 1:
 				action_text += " x" + str(entry["count"])
@@ -1402,6 +1439,7 @@ func update_style_meter(delta):
 			elif style_score >= 500:
 				style_score = 499 # C -> D
 				
+	style_score = maxi(0, style_score - roundi(15.0 * delta))
 	update_style_display()
 		
 func update_style_display():

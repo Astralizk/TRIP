@@ -625,50 +625,58 @@ theme_override_constants/separation = 1
 
 [node name="Action1" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=571081201]
 layout_mode = 2
-theme_override_constants/separation = 100
+theme_override_constants/separation = 4
 
 [node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action1" unique_id=2054408738]
 layout_mode = 2
 
-[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action1" unique_id=632607558]
+[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action1" unique_id=627491823]
 layout_mode = 2
 
-[node name="Action2" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=585736277]
+[node name="Action2" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=592236452]
 layout_mode = 2
-theme_override_constants/separation = 100
+theme_override_constants/separation = 4
 
-[node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action2" unique_id=1186432712]
-layout_mode = 2
-
-[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action2" unique_id=1355143557]
+[node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action2" unique_id=1531292054]
 layout_mode = 2
 
-[node name="Action3" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=755902527]
-layout_mode = 2
-theme_override_constants/separation = 100
-
-[node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action3" unique_id=1513341929]
+[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action2" unique_id=50787620]
 layout_mode = 2
 
-[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action3" unique_id=1241987782]
+[node name="Action3" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=937976673]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action3" unique_id=793484297]
 layout_mode = 2
 
-[node name="Action4" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=402467535]
-layout_mode = 2
-theme_override_constants/separation = 100
-
-[node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action4" unique_id=929685531]
+[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action3" unique_id=445379534]
 layout_mode = 2
 
-[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action4" unique_id=1329885747]
+[node name="Action4" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=1675057901]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action4" unique_id=702429829]
 layout_mode = 2
 
-[node name="Action5" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=1730624476]
-layout_mode = 2
-theme_override_constants/separation = 100
-
-[node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action5" unique_id=407390829]
+[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action4" unique_id=1355864548]
 layout_mode = 2
 
-[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action5" unique_id=230348300]
+[node name="Action5" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=1766096409]
 layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action5" unique_id=595833763]
+layout_mode = 2
+
+[node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action5" unique_id=1410255855]
+layout_mode = 2
+
+[node name="ActionPoints" type="Label" parent="." unique_id=632607558]
+custom_minimum_size = Vector2(-600, 0)
+offset_left = 110.899994
+offset_top = 220.0
+offset_right = 111.899994
+offset_bottom = 243.0
+horizontal_alignment = 2
