@@ -25,7 +25,7 @@ extends CharacterBody2D
 @export var bhop_speed_cap := 1800.0
 @export var wall_bounce_momentum_loss := 0.75
 @export var wall_bounce_vertical_loss := 0.85
-@export var rank_bar_fill_speed := 75.0
+@export var rank_bar_fill_speed := 150.0
 
 
 
@@ -414,7 +414,7 @@ func handle_wall_mechanics():
 			bounce_normal = right_result.normal
 			
 		if bounce_normal != Vector2.ZERO:
-			
+			add_style("wall_bounce", 250)
 			
 			var incoming_velocity = velocity
 			
@@ -555,6 +555,7 @@ func normal_movement(delta):
 					
 					velocity.x *= multiplier
 					
+					add_style("perfect_bhop", 250)
 				#good bhop
 				else:
 					var chain_bonus = float(maxi(bhop_chain - 1, 0)) * bhop_chain_bonus
@@ -742,7 +743,10 @@ func landing():
 			
 			velocity.x *= momentum_keep
 			velocity.y = -rebound_force
-			
+			if perfect:
+				add_style("perfect_rebound", 300)
+			else:
+				add_style("good_rebound", 150)
 			jump_buffer_timer = 0.0
 			coyote_timer = 0.0
 			jumping = true
@@ -920,7 +924,6 @@ func launch_dash(pull):
 	else:
 		
 		slingshot_rebound_available = true
-		add_style("dash", 100, dash_speed + bonus)
 		can_dash = false
 
 		velocity = direction * (dash_speed + bonus)
@@ -986,7 +989,7 @@ func handle_enemy_hits(delta):
 
 		# FALLSLIDE
 		if Input.is_action_pressed("Slide") and not is_on_floor() and velocity.y > 0:
-
+			add_style("fallslide_hit", 200)
 			damage = fallslide_damage
 
 			var direction = signf(velocity.x)
@@ -1006,6 +1009,7 @@ func handle_enemy_hits(delta):
 
 		# DASH HIT
 		elif dash_timer > 0:
+			add_style("dash_hit", 250)
 
 			damage = dash_hit_damage
 
@@ -1310,10 +1314,21 @@ func add_style(action: String, points: int, move_speed: float = -1.0):
 	
 	style_score += awarded_points
 	
-	recent_actions.push_front({
-		"action": action,
-		"points": awarded_points
-	})
+	var found_action = false
+	
+	for entry in recent_actions:
+		if entry["action"] == action:
+			entry["count"] += 1
+			entry["points"] += awarded_points
+			found_action = true
+			break
+			
+	if not found_action:
+		recent_actions.push_front({
+			"action": action,
+			"points": awarded_points,
+			"count": 1
+		})
 	
 	if recent_actions.size() > 5:
 		recent_actions.pop_back()
@@ -1340,7 +1355,12 @@ func update_action_history():
 		
 		if i < recent_actions.size():
 			var entry = recent_actions[i]
-			name_label.text = entry["action"].replace("_", "").to_upper()
+			var action_text = entry["action"].replace("_", "").to_upper()
+			
+			if entry["count"] > 1:
+				action_text += " x" + str(entry["count"])
+				
+			name_label.text = action_text
 			points_label.text = "+" + str(entry["points"])
 		else:
 			name_label.text = ""
@@ -1369,6 +1389,19 @@ func update_style_meter(delta):
 			style_multiplier = 1.0
 			last_style_action = ""
 			
+			if style_score >= 50000:
+				style_score = 49999 # T -> SS
+			elif style_score >= 25000:
+				style_score = 24999 # SS -> S
+			elif style_score >= 10000:
+				style_score = 9999 # S -> A
+			elif style_score >= 5000:
+				style_score = 4999 # A -> B
+			elif style_score >= 2000:
+				style_score = 1999 # B -> C
+			elif style_score >= 500:
+				style_score = 499 # C -> D
+				
 	update_style_display()
 		
 func update_style_display():
@@ -1415,14 +1448,7 @@ func update_style_display():
 		current_rank = rank
 		rank_image.texture = rank_textures[rank]
 
-	if upper_threshold > lower_threshold:
-		var target_progress = (float(style_score - lower_threshold)/ float(upper_threshold - lower_threshold)) * 100.0
-		
-		rank_progress.value = displayed_rank_progress
-		displayed_rank_progress = move_toward(displayed_rank_progress,target_progress, rank_bar_fill_speed * get_process_delta_time() )
-	else:
-		displayed_rank_progress = 100.0
-		rank_progress.value = 100.0
+	rank_progress.value = (style_combo_timer / style_combo_duration) * 100.0
 #death of dying
 
 func die():
