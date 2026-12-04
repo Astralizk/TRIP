@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://bbd8ewu1f6qvc" path="res://assets/tileset/darkwoodsts.png" id="1_eyrgn"]
 [ext_resource type="PackedScene" uid="uid://bm57d4wkljf7e" path="res://assets/scenes/Character.tscn" id="2_menyt"]
 [ext_resource type="PackedScene" uid="uid://b6cvvoddmnk8k" path="res://assets/enemies/TestingDummy.tscn" id="3_gbsxc"]
+[ext_resource type="PackedScene" uid="uid://b0sjxtgdi66de" path="res://assets/scenes/functionablestuff/cannon.tscn" id="4_bjb5x"]
+[ext_resource type="PackedScene" uid="uid://du6tggtvyunc0" path="res://assets/scenes/functionablestuff/rotating_cannon.tscn" id="5_l5apq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_menyt"]
 texture = ExtResource("1_eyrgn")
@@ -32,4 +34,28 @@ gravity = 1450.0
 [node name="TrainingDummy" parent="." unique_id=786253632 instance=ExtResource("3_gbsxc")]
 position = Vector2(-895, 574)
 
-[node name="StyleBoard" type="CanvasLayer" parent="." unique_id=2109118660]
+[node name="Cannon" parent="." unique_id=1907330115 instance=ExtResource("4_bjb5x")]
+position = Vector2(-344, 457)
+scale = Vector2(0.5, 0.5)
+
+[node name="Cannon2" parent="." unique_id=1421969963 instance=ExtResource("4_bjb5x")]
+position = Vector2(-23.5, 451.5)
+rotation = -1.5707964
+scale = Vector2(0.5, 0.5)
+
+[node name="Cannon3" parent="." unique_id=1161621061 instance=ExtResource("4_bjb5x")]
+position = Vector2(-10.5, 181.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Cannon4" parent="." unique_id=1957450000 instance=ExtResource("4_bjb5x")]
+position = Vector2(311, 175.5)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+
+[node name="Cannon5" parent="." unique_id=1309556770 instance=ExtResource("4_bjb5x")]
+position = Vector2(320, 445.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="RotatingCannon" parent="." unique_id=841123291 instance=ExtResource("5_l5apq")]
+position = Vector2(-732.5, 440)
+scale = Vector2(2, 2)

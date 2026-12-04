@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://du6tggtvyunc0"]
+
+[ext_resource type="Script" uid="uid://bees11f42oeev" path="res://rotating_cannon.gd" id="1_ae1il"]
+[ext_resource type="Texture2D" uid="uid://cd18o35l4opl3" path="res://assets/scoreboardpngs/TRANK.png" id="2_ae7nq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1os7"]
+size = Vector2(44, 47)
+
+[node name="RotatingCannon" type="Area2D" unique_id=841123291]
+script = ExtResource("1_ae1il")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1867202956]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_p1os7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1857962025]
+scale = Vector2(0.1796875, 0.171875)
+texture = ExtResource("2_ae7nq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

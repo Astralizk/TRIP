@@ -30,6 +30,7 @@ extends CharacterBody2D
 @export var style_multiplier_loss := 0.20
 @export var style_multiplier_max := 3.0
 @export var style_multiplier_min := 1.0
+@export var cannon_travel_speed := 2400.0
 
 
 #DoorDashing Settungs
@@ -185,6 +186,12 @@ var special_anim_state := ""
 var death_anim_finished := false
 var just_rebounded := false
 var displayed_rank_progress := 0.0
+var cannon_launching := false
+var cannon_direction := Vector2.ZERO
+var cannon_distance_remaining := 0.0
+var cannon_saved_velocity := Vector2.ZERO
+
+var cannon_captured := false
 
 #STYLE SYSTEM
 var style_score := 0
@@ -251,7 +258,27 @@ func _physics_process(delta):
 			gravity_multiplier = air_slide_gravity_multiplier
 			
 		velocity.y += gravity * gravity_multiplier * delta
-
+	#cannon.
+	
+	if cannon_captured:
+		velocity = Vector2.ZERO
+		return
+	if cannon_distance_remaining > 0.0:
+		var step = minf(cannon_travel_speed * delta, cannon_distance_remaining)
+		
+		var collision = move_and_collide(cannon_direction * step)
+		
+		if collision:
+			cannon_distance_remaining = 0.0
+		else:
+			cannon_distance_remaining -= step
+			
+		if cannon_distance_remaining <= 0.0:
+			velocity = cannon_saved_velocity
+		
+		update_visuals(delta)
+		update_hud()
+		return
 	#Camera Shake
 	update_camera(delta)
 	
@@ -307,7 +334,11 @@ func _physics_process(delta):
 		sliding = true
 		update_collision()
 		shake(12, 0.3)
-	
+	if cannon_launching:
+		move_and_slide()
+		update_visuals(delta)
+		update_hud()
+		return
 	#STATES OF MOVEMENT
 	handle_wall_mechanics()
 	if tripping:
@@ -616,6 +647,18 @@ func normal_movement(delta):
 		if Input.is_action_just_released("Jump") or velocity.y >= 0.0:
 			jumping = false
 			
+			
+#cannon.
+func start_canon_launch(direction: Vector2, distance: float) -> void:
+	cannon_saved_velocity = velocity
+	cannon_direction = direction.normalized()
+	cannon_distance_remaining = distance
+	cannon_captured = false
+#capture cannon
+func capture_in_cannon() -> void:
+	cannon_saved_velocity = velocity
+	cannon_captured = true
+	velocity = Vector2.ZERO
 #TRIP SLIDE MOVEMENT
 func update_trip_slide(delta):
 
