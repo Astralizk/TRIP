@@ -1,10 +1,37 @@
 [gd_scene format=3 uid="uid://c37vjm62duh4v"]
 
 [ext_resource type="Script" uid="uid://lyyogfllam8d" path="res://throw_switch.gd" id="1_ssa8t"]
-[ext_resource type="Texture2D" uid="uid://dy45wxadktwqk" path="res://assets/scoreboardpngs/DRANK.png" id="2_n0pts"]
+[ext_resource type="Texture2D" uid="uid://cdabagsbf62v6" path="res://assets/scenes/areas/button switch.png" id="2_n0pts"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p1os7"]
 radius = 25.179358
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74784"]
+atlas = ExtResource("2_n0pts")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0pts"]
+atlas = ExtResource("2_n0pts")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p1os7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74784")
+}],
+"loop": 1,
+"name": &"pressed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0pts")
+}],
+"loop": 1,
+"name": &"unpressed",
+"speed": 5.0
+}]
 
 [node name="ThrowSwitch" type="Area2D" unique_id=1413388243]
 collision_layer = 8
@@ -14,7 +41,6 @@ script = ExtResource("1_ssa8t")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=567636067]
 shape = SubResource("CircleShape2D_p1os7")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2123904919]
-position = Vector2(5.9999924, -2)
-scale = Vector2(0.23828125, 0.34374997)
-texture = ExtResource("2_n0pts")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=312940519]
+sprite_frames = SubResource("SpriteFrames_p1os7")
+animation = &"unpressed"

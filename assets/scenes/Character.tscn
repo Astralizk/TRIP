@@ -508,7 +508,7 @@ radius = 21.213203
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pwykn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3a550"]
-radius = 21.023796
+radius = 18.110771
 
 [node name="Character" type="CharacterBody2D" unique_id=1191364296]
 script = ExtResource("1_1uebw")
@@ -529,11 +529,10 @@ root_node = NodePath("../..")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1205040819]
 position = Vector2(-16, -21)
 sprite_frames = SubResource("SpriteFrames_p1os7")
-animation = &"death"
+animation = &"dash"
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=639128107]
-position = Vector2(-1, -3)
 shape = SubResource("CapsuleShape2D_3a550")
 
 [node name="AttackDetector" type="Area2D" parent="." unique_id=351652662]
@@ -541,7 +540,6 @@ collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackDetector" unique_id=828114781]
-position = Vector2(-1, -3)
 shape = SubResource("CircleShape2D_p1os7")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=397072112]

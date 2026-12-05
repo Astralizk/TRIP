@@ -1,15 +1,20 @@
 extends Area2D
 
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 @export var aim_time := 0.5
 @export var rotation_speed := 120.0
 @export var launch_distance_multiplier := 1.0
+
 
 var captured_player: CharacterBody2D = null
 var aiming := false
 var aim_timer := 0.0
 
+
 func _process(delta: float) -> void:
 	if not aiming:
+		sprite.play("normal")
 		return
 		
 	var rotation_input := Input.get_axis("Left", "Right")
@@ -21,6 +26,7 @@ func _process(delta: float) -> void:
 		fire_player()
 		
 func _on_body_entered(body: Node2D) -> void:
+	sprite.play("player_in")
 	if not body is CharacterBody2D:
 		return
 		

@@ -1,8 +1,11 @@
 extends Area2D
 
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 signal activated
 var is_activated := false
 func _ready():
+	sprite.play("unpressed")
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_area_entered)
 	
@@ -20,4 +23,6 @@ func activate():
 		return
 		
 	is_activated = true
+	sprite.play("pressed")
 	activated.emit()
+	

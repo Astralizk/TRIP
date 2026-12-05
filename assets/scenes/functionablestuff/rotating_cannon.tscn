@@ -1,10 +1,37 @@
 [gd_scene format=3 uid="uid://du6tggtvyunc0"]
 
 [ext_resource type="Script" uid="uid://bees11f42oeev" path="res://rotating_cannon.gd" id="1_ae1il"]
-[ext_resource type="Texture2D" uid="uid://cd18o35l4opl3" path="res://assets/scoreboardpngs/TRANK.png" id="2_ae7nq"]
+[ext_resource type="Texture2D" uid="uid://bnninrqvube4n" path="res://assets/scenes/areas/Cannons.png" id="2_ae1il"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p1os7"]
 size = Vector2(44, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pa2pi"]
+atlas = ExtResource("2_ae1il")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_111gn"]
+atlas = ExtResource("2_ae1il")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ae7nq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pa2pi")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_111gn")
+}],
+"loop": 1,
+"name": &"player_in",
+"speed": 5.0
+}]
 
 [node name="RotatingCannon" type="Area2D" unique_id=841123291]
 script = ExtResource("1_ae1il")
@@ -13,8 +40,8 @@ script = ExtResource("1_ae1il")
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_p1os7")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1857962025]
-scale = Vector2(0.1796875, 0.171875)
-texture = ExtResource("2_ae7nq")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1680123259]
+sprite_frames = SubResource("SpriteFrames_ae7nq")
+animation = &"normal"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

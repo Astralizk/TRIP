@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b0sjxtgdi66de"]
 
 [ext_resource type="Script" uid="uid://cycm57ksn4x32" path="res://cannon.gd" id="1_lt848"]
-[ext_resource type="Texture2D" uid="uid://bvpyr2o6uc1j4" path="res://assets/scoreboardpngs/CRANK.png" id="2_q70jd"]
+[ext_resource type="Texture2D" uid="uid://dxuxxc7pks4k0" path="res://assets/scenes/areas/iron cannon.png" id="2_lt848"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l5apq"]
 size = Vector2(186, 195)
@@ -10,10 +10,12 @@ size = Vector2(186, 195)
 script = ExtResource("1_lt848")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=378936076]
-position = Vector2(-7, 1)
+position = Vector2(1, 4)
 shape = SubResource("RectangleShape2D_l5apq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1137761110]
-texture = ExtResource("2_q70jd")
+position = Vector2(1.0000029, 6.500003)
+scale = Vector2(5.75, 5.40625)
+texture = ExtResource("2_lt848")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
