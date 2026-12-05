@@ -90,6 +90,7 @@ extends CharacterBody2D
 @onready var multiplier_label = $HUD/StyleMeter/Multiplier
 @onready var rank_progress = $HUD/StyleMeter/RankProgress
 @onready var action_history = $HUD/StyleMeter/ActionHistory
+@onready var pickup_range: Area2D = $PickupRange
 
 
 #Wallclimbing and stuff
@@ -191,6 +192,8 @@ var cannon_direction := Vector2.ZERO
 var cannon_distance_remaining := 0.0
 var cannon_saved_velocity := Vector2.ZERO
 
+var held_object: Area2D = null
+
 var cannon_captured := false
 
 #STYLE SYSTEM
@@ -266,6 +269,7 @@ func _physics_process(delta):
 	if cannon_distance_remaining > 0.0:
 		var step = minf(cannon_travel_speed * delta, cannon_distance_remaining)
 		
+		@warning_ignore("shadowed_variable")
 		var collision = move_and_collide(cannon_direction * step)
 		
 		if collision:
@@ -363,7 +367,8 @@ func _physics_process(delta):
 	apply_slope_physics(delta)
 	update_speed_stage()
 	update_visuals(delta)
-	
+#funncation call
+	handle_throwable_input()
 #FALL DISTANCE TRACKER
 	if not is_on_floor():
 		if not airborne:
@@ -1317,6 +1322,48 @@ func update_visuals(delta):
 #dash refill
 func refill_dash():
 	can_dash = true
+	
+#throw objects
+func handle_throwable_input():
+	#PICK UP
+	if Input.is_action_just_pressed("Interact") and held_object == null:
+		for area in pickup_range.get_overlapping_areas():
+			if area.is_in_group("throwable_objects"):
+				held_object = area
+				held_object.set_held(true)
+				break
+				
+	#keeps object bei=sidesp layer
+	if held_object != null:
+		held_object.global_position = global_position + Vector2(0, -35)
+		
+	#throw actually
+	if Input.is_action_just_pressed("Throw Object") and held_object != null:
+		var direction = (get_global_mouse_position() - global_position).normalized()
+		var end_position = global_position + direction * 2000.0
+		
+		var query = PhysicsRayQueryParameters2D.create(global_position, end_position)
+		query.exclude = [get_rid()]
+		query.collide_with_areas = true
+		query.collide_with_bodies = true
+		
+		var result = get_world_2d().direct_space_state.intersect_ray(query)
+		
+		var hit_position = end_position
+		var target: Object = null
+		
+		if not result.is_empty():
+			hit_position = result.position
+			target = result.collider
+			
+		var thrown = held_object
+		held_object = null
+		
+		if target != null:
+			thrown.on_thrown_hit(target, hit_position, direction)
+		else:
+			thrown.global_position = hit_position
+			thrown.set_held(false)
 #CAMERA SHAKE
 
 func shake(strength, duration):

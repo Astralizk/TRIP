@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://s2syv6i7404c"]
+
+[ext_resource type="Script" uid="uid://ckdgi7bj6jc66" path="res://throwable_object.gd" id="1_mgbub"]
+[ext_resource type="Texture2D" uid="uid://dhjxbuc6ppdfs" path="res://icon.svg" id="2_wggki"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p1os7"]
+
+[node name="ThrowableObject" type="Area2D" unique_id=1667224575]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_mgbub")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=886868455]
+shape = SubResource("CircleShape2D_p1os7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=521080146]
+texture = ExtResource("2_wggki")

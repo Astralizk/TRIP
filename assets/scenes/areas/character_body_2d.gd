@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
-@export var max_health := 100.0
+@export var max_health := 10000.0
 
-var health := 100.0
+var health := 10000.0
 var dead := false
 
 @onready var health_label = $HealthLabel
