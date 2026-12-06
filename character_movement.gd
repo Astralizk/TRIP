@@ -91,7 +91,10 @@ extends CharacterBody2D
 @onready var rank_progress = $HUD/StyleMeter/RankProgress
 @onready var action_history = $HUD/StyleMeter/ActionHistory
 @onready var pickup_range: Area2D = $PickupRange
-
+@onready var footstep_sound: AudioStreamPlayer2D = $FootstepSound
+@onready var jump_sound: AudioStreamPlayer2D = $JumpSound
+@onready var land_sound: AudioStreamPlayer2D = $LandSound
+@onready var dash_sound: AudioStreamPlayer2D = $DashSound
 
 #Wallclimbing and stuff
 @export var wall_jump_force := 480.0
@@ -102,6 +105,9 @@ extends CharacterBody2D
 @export var max_wall_climbs := 2
 @export var wall_dash_vertical_force := 1100.0
 @export var wall_dash_horizontal_force := 300.0
+@export var footstep_interval_fast := 0.22
+@export var footstep_interval_slow := 0.38
+
 
 #combat based stuff
 @export var dash_hit_damage := 20
@@ -191,6 +197,10 @@ var cannon_launching := false
 var cannon_direction := Vector2.ZERO
 var cannon_distance_remaining := 0.0
 var cannon_saved_velocity := Vector2.ZERO
+
+var footstep_timer := 0.0
+var was_on_floor := false
+
 
 var held_object: Area2D = null
 
@@ -296,6 +306,7 @@ func _physics_process(delta):
 		jump_hold_timer = 0.0
 		jumping = true
 		begin_jump_animation()
+		jump_sound.play()
 		sliding = false
 		update_collision()
 		shake (7, 0.2)
@@ -310,6 +321,7 @@ func _physics_process(delta):
 		velocity.x = clampf(velocity.x, -max_speed, max_speed)
 		velocity.y = jump_force
 		begin_jump_animation()
+		jump_sound.play()
 		sliding = false
 		update_collision()
 		shake(7, 0.2)
@@ -367,7 +379,6 @@ func _physics_process(delta):
 	apply_slope_physics(delta)
 	update_speed_stage()
 	update_visuals(delta)
-#funncation call
 	handle_throwable_input()
 #FALL DISTANCE TRACKER
 	if not is_on_floor():
@@ -422,8 +433,9 @@ func _physics_process(delta):
 	#landing detection
 	if not grounded_before_move and is_on_floor():
 		landing()
+		
 	
-
+	update_movement_sounds(delta)
 	update_hud()
 	update_style_meter(delta)
 
@@ -475,6 +487,7 @@ func handle_wall_mechanics():
 			
 			dash_anim_state = ""
 			begin_jump_animation()
+			jump_sound.play()
 			shake(12, 0.25)
 			
 			return
@@ -508,6 +521,7 @@ func handle_wall_mechanics():
 			
 			jumping = true
 			begin_jump_animation()
+			jump_sound.play()
 			jump_hold_timer = 0.0
 		
 #NORMAL MOVEMENT YAY
@@ -533,6 +547,7 @@ func normal_movement(delta):
 		coyote_timer = 0.0
 		jump_buffer_timer = 0.0
 		begin_jump_animation()
+		jump_sound.play()
 		update_collision()
 
 	# SLIDING MOVEMENT
@@ -631,6 +646,7 @@ func normal_movement(delta):
 			jump_buffer_timer = 0.0
 			bhop_timer = 0.0
 			begin_jump_animation()
+			jump_sound.play()
 
 		# JUMP HEIGHT CONTROL
 		if jumping and Input.is_action_pressed("Jump") and velocity.y < 0.0:
@@ -823,6 +839,7 @@ func landing():
 			landing_anim_active = false
 			sliding = false
 			begin_jump_animation()
+			jump_sound.play()
 			update_collision()
 			shake(12 if perfect else 8, 0.22)
 			
@@ -951,6 +968,7 @@ func launch_dash(pull):
 		add_style("max_pull_dash", 75)
 	elif pull.length() >= 300.0:
 		add_style("long_dash", 30)
+	dash_sound.play()
 
 	#TRIP DASH
 	if tripping:
@@ -1506,6 +1524,32 @@ func update_action_history():
 			var score_tween = create_tween()
 			score_tween.tween_property(newest_points, "scale", Vector2(1.12, 1.12), 0.08).set_ease(Tween.EASE_OUT)
 			score_tween.tween_property(newest_points, "scale", Vector2.ONE, 0.12)
+			
+func update_movement_sounds(delta: float) -> void:
+	var grounded := is_on_floor()
+	var moving := absf(velocity.x) > 80.0
+	
+	#landing
+	if grounded and not was_on_floor:
+		land_sound.play()
+		
+	was_on_floor = grounded
+	
+	var can_step := grounded and moving and not sliding and not tripping and not trip_sliding and not cannon_launching
+	
+	if can_step:
+		var speed_ratio := clampf(absf(velocity.x) / max_speed, 0.0, 1.0)
+		var interval := lerpf(footstep_interval_slow, footstep_interval_fast, speed_ratio)
+		
+		footstep_timer -= delta
+		
+		if footstep_timer <= 0.0:
+			footstep_sound.pitch_scale = randf_range(0.92, 1.08)
+			footstep_sound.play()
+			footstep_timer = interval
+		else:
+			footstep_timer = 0.0
+		
 func update_style_meter(delta):
 	
 	if style_combo_timer > 0.0:
@@ -1594,7 +1638,6 @@ func die():
 	sliding = false
 	boosted = false
 	dash_anim_state = ""
-	
 	visual.rotation = 0.0
 	visual.flip_h = facing_sign < 0
 	visual.scale = Vector2.ONE

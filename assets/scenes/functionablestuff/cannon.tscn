@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cycm57ksn4x32" path="res://cannon.gd" id="1_lt848"]
 [ext_resource type="Texture2D" uid="uid://dxuxxc7pks4k0" path="res://assets/scenes/areas/iron cannon.png" id="2_lt848"]
+[ext_resource type="AudioStream" uid="uid://edfhxd88oenh" path="res://assets/sounds/functionales/explosion.mp3" id="3_q70jd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l5apq"]
 size = Vector2(186, 195)
@@ -17,5 +18,8 @@ shape = SubResource("RectangleShape2D_l5apq")
 position = Vector2(1.0000029, 6.500003)
 scale = Vector2(5.75, 5.40625)
 texture = ExtResource("2_lt848")
+
+[node name="FireSound" type="AudioStreamPlayer2D" parent="." unique_id=1304406105]
+stream = ExtResource("3_q70jd")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
