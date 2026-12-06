@@ -43,6 +43,10 @@ extends CharacterBody2D
 @export var wall_bounce_detection_distance := 65.0
 @export var wall_bounce_force := 1400.0
 @export var wall_bounce_horizontal_force := 350.0
+@export var landing_squash_amount := 0.18
+@export var landing_squash_recovery := 8.0
+@export var jump_stretch_amount := 0.10
+@export var jump_stretch_recovery := 10.0
 
 
 #slingshot rebound
@@ -76,6 +80,8 @@ extends CharacterBody2D
 @export var dash_aim_time_scale := 0.4
 @export var turn_acceleration := 2600.0
 @export var air_turn_acceleration := 1100.0
+@export var afterimage_min_speed := 900.0
+@export var afterimage_interval := 0.075
 
 #Yesdes
 @onready var visual = $AnimatedSprite2D
@@ -160,6 +166,10 @@ var bhop_chain := 0
 var impact_slide_active := false
 var impact_slide_dash_used := false
 var afterimage_timer := 0.0
+var afterimage_cooldown := 0.0
+var afterimage_active := false
+var afterimage_alpha := 0.55
+var afterimage_was_airborne := false
 
 var slingshot_rebound_available := false
 
@@ -202,6 +212,7 @@ var cannon_saved_velocity := Vector2.ZERO
 
 var footstep_timer := 0.0
 var was_on_floor := false
+var visual_base_scale: Vector2
 
 
 var held_object: Area2D = null
@@ -253,15 +264,23 @@ func _physics_process(delta):
 		
 
 	dash_timer = maxf(0.0, dash_timer - delta)
-	if dash_timer > 0.0:
-		afterimage_timer -= delta
-		
-		if afterimage_timer <= 0.0:
-			spawn_afterimage()
-			afterimage_timer = 0.045
-	else:
-		afterimage_timer = 0.0
-	recovery_timer = maxf(0.0, recovery_timer - delta)
+	if afterimage_active:
+		if afterimage_was_airborne and is_on_floor():
+			afterimage_active = false
+			afterimage_timer = 0.0
+		else:
+			if not is_on_floor():
+				afterimage_was_airborne = true
+			
+			if velocity.length() < afterimage_min_speed:
+				afterimage_active = false
+				afterimage_timer = 0.0
+			else:
+				afterimage_timer -= delta
+				if afterimage_timer <= 0.0:
+					spawn_afterimage()
+					afterimage_timer = afterimage_interval
+				
 	if bhop_timer > 0.0:
 		bhop_timer = maxf(bhop_timer - delta, 0.0)
 		bhop_landing_time += delta
@@ -929,8 +948,6 @@ func _input(event):
 				
 				if not can_dash:
 					return
-					
-					
 				sliding = false
 				update_collision()
 
@@ -952,10 +969,13 @@ func _input(event):
 
 #dash exec
 func launch_dash(pull):
-	
-
 	if not can_dash:
 		return
+		
+	afterimage_active = true
+	afterimage_timer = 0.0
+	afterimage_alpha = 0.55
+	afterimage_was_airborne = not is_on_floor()
 		
 	var is_second_chain_dash = impact_slide_active and not impact_slide_dash_used
 	var is_third_chain_dash = impact_slide_active and impact_slide_dash_used
@@ -968,7 +988,7 @@ func launch_dash(pull):
 		impact_slide_dash_used = false
 	dash_anim_state = "launch"
 	dash_anim_timer = 0.0
-
+	
 	var direction = pull.normalized()
 	downward_dash_active = direction.y >= 0.65
 	var strength = clampf(pull.length(), dash_min_drag, dash_max_drag)
@@ -1200,14 +1220,40 @@ func play_manual_frames(anim_name: String, first_frame : int, last_frame : int, 
 			
 		visual.frame = hold_frame
 		return true
-#VISUAL ANIMATE
+#to squash and to stretch
+func update_movement_squash(delta: float) -> void:
+	var target_scale := Vector2.ONE
+		
+	#to land and squish
+	if landing_anim_active and landing_anim_timer < 0.10:
+		target_scale = Vector2(
+			1.0 + landing_squash_amount,
+			1.0 - landing_squash_amount
+		)
+		
+	#to jump and stretch
+	elif not is_on_floor() and velocity.y < -100.0:
+		target_scale = Vector2(
+			1.0 - jump_stretch_amount,
+			1.0 + jump_stretch_amount
+		)
+	var recovery_speed := landing_squash_recovery
+	
+	if not is_on_floor() and velocity.y < -100.0:
+		recovery_speed = jump_stretch_recovery
+		
+	visual.scale = visual.scale.lerp(
+		target_scale,
+		clampf(delta * landing_squash_recovery, 0.0, 1.0)
+	)
+#animates visuality
 func update_visuals(delta):
 
-	# DEATH
+	#DEAD
 	if dead:
 		return
 
-	# DASH LAUNCH / SETTLE
+	# dashlunch
 	if dash_anim_state == "launch" or dash_anim_state == "settle":
 		visual.animation = dash_pull_animation
 		visual.stop()
@@ -1343,9 +1389,9 @@ func update_visuals(delta):
 		if visual.animation != "idle":
 			visual.play("idle")
 
-	visual.scale = Vector2.ONE
 	visual.position.x = -18
 	visual.position.y = 0.0
+	update_movement_squash(delta)
 #dash refill
 func refill_dash():
 	can_dash = true
@@ -1419,13 +1465,14 @@ func spawn_afterimage():
 	var ghost = Sprite2D.new()
 	get_tree().current_scene.add_child(ghost)
 	
-	ghost.texture = $AnimatedSprite2D.sprite_frames.get_frame_texture($AnimatedSprite2D.animation, $AnimatedSprite2D.frame)
-	ghost.global_position = $AnimatedSprite2D.global_position
-	ghost.flip_h = $AnimatedSprite2D.flip_h
-	ghost.modulate = Color(0.3, 0.9, 1.0, 0.55)
+	ghost.texture = visual.sprite_frames.get_frame_texture(visual.animation, visual.frame)
+	ghost.global_transform = visual.global_transform
+	ghost.flip_h = visual.flip_h
+	ghost.modulate = Color(0.3, 0.9, 1.0, afterimage_alpha)
 	ghost.z_index = visual.z_index - 1
+	
 	var tween = ghost.create_tween()
-	tween.tween_property(ghost, "modulate:a", 0.0, 0.2)
+	tween.tween_property(ghost, "modulate:a", 0.0, 0.55)
 	tween.tween_callback(ghost.queue_free)
 #HUD
 
