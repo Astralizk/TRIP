@@ -95,6 +95,7 @@ extends CharacterBody2D
 @onready var jump_sound: AudioStreamPlayer2D = $JumpSound
 @onready var land_sound: AudioStreamPlayer2D = $LandSound
 @onready var dash_sound: AudioStreamPlayer2D = $DashSound
+@onready var die_sound: AudioStreamPlayer2D = $DieSound
 
 #Wallclimbing and stuff
 @export var wall_jump_force := 480.0
@@ -158,6 +159,7 @@ var bhop_landing_time := 0.0
 var bhop_chain := 0
 var impact_slide_active := false
 var impact_slide_dash_used := false
+var afterimage_timer := 0.0
 
 var slingshot_rebound_available := false
 
@@ -251,6 +253,14 @@ func _physics_process(delta):
 		
 
 	dash_timer = maxf(0.0, dash_timer - delta)
+	if dash_timer > 0.0:
+		afterimage_timer -= delta
+		
+		if afterimage_timer <= 0.0:
+			spawn_afterimage()
+			afterimage_timer = 0.045
+	else:
+		afterimage_timer = 0.0
 	recovery_timer = maxf(0.0, recovery_timer - delta)
 	if bhop_timer > 0.0:
 		bhop_timer = maxf(bhop_timer - delta, 0.0)
@@ -310,7 +320,6 @@ func _physics_process(delta):
 		sliding = false
 		update_collision()
 		shake (7, 0.2)
-		
 	#JUMP TRIPPING OUT OF LOVE
 	elif trip_sliding and Input.is_action_just_pressed("Jump"):
 	
@@ -1405,7 +1414,19 @@ func update_camera(delta):
 
 		camera.offset = Vector2.ZERO
 
-
+#dash afterimages
+func spawn_afterimage():
+	var ghost = Sprite2D.new()
+	get_tree().current_scene.add_child(ghost)
+	
+	ghost.texture = $AnimatedSprite2D.sprite_frames.get_frame_texture($AnimatedSprite2D.animation, $AnimatedSprite2D.frame)
+	ghost.global_position = $AnimatedSprite2D.global_position
+	ghost.flip_h = $AnimatedSprite2D.flip_h
+	ghost.modulate = Color(0.3, 0.9, 1.0, 0.55)
+	ghost.z_index = visual.z_index - 1
+	var tween = ghost.create_tween()
+	tween.tween_property(ghost, "modulate:a", 0.0, 0.2)
+	tween.tween_callback(ghost.queue_free)
 #HUD
 
 func update_hud():
@@ -1629,6 +1650,7 @@ func die():
 		
 	dead = true
 	velocity = Vector2.ZERO
+	die_sound.play()
 	
 	Engine.time_scale = 1.0
 	
@@ -1653,20 +1675,17 @@ func die():
 	set_physics_process(false)
 	
 	await visual.animation_finished
-	get_tree().reload_current_scene()
+	get_tree().current_scene.get_node("DeathTransition").play_death_transition()
 
 
 func _on_timer_manager_timer_expired() -> void:
 	die()
 
 
-func _on_timer_trigger_area_entered(area: Area2D) -> void:
-	pass # Replace with function body.
-
 
 func _on_timer_trigger_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.
+	pass
 
 
 func _on_timer_canceller_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.
+	pass

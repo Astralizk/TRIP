@@ -12,6 +12,8 @@
 [ext_resource type="AudioStream" uid="uid://w1knqrhvvebl" path="res://assets/sounds/functionales/jump.wav" id="9_m7bav"]
 [ext_resource type="AudioStream" uid="uid://bqdtnpdnb5yrh" path="res://assets/sounds/functionales/landing.wav" id="10_x73ik"]
 [ext_resource type="AudioStream" uid="uid://bce5mnb6gkbow" path="res://assets/sounds/functionales/DASH.wav" id="12_x73ik"]
+[ext_resource type="AudioStream" uid="uid://edfhxd88oenh" path="res://assets/sounds/functionales/explosion.mp3" id="13_pc1lf"]
+[ext_resource type="Script" uid="uid://ywuspcssn01e" path="res://assets/scenes/sprite_2d.gd" id="14_n48yd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_20xhh"]
 atlas = ExtResource("5_g7f4q")
@@ -104,6 +106,10 @@ region = Rect2(416, 224, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_yj7ug"]
 atlas = ExtResource("5_g7f4q")
 region = Rect2(448, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j1dwq"]
+atlas = ExtResource("5_g7f4q")
+region = Rect2(480, 224, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pwykn"]
 atlas = ExtResource("3_fayl5")
@@ -345,6 +351,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_yj7ug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j1dwq")
 }],
 "loop": 0,
 "name": &"death",
@@ -525,15 +534,10 @@ texture = ExtResource("2_fayl5")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1547294301]
 
-[node name="CharacterAnimator" type="Node2D" parent="." unique_id=1664019657]
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterAnimator" unique_id=796510546]
-root_node = NodePath("../..")
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1205040819]
 position = Vector2(-16, -21)
 sprite_frames = SubResource("SpriteFrames_p1os7")
-animation = &"dash"
+animation = &"death"
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=639128107]
@@ -706,3 +710,9 @@ volume_db = 6.903
 
 [node name="DashSound" type="AudioStreamPlayer2D" parent="." unique_id=1023585579]
 stream = ExtResource("12_x73ik")
+
+[node name="DieSound" type="AudioStreamPlayer2D" parent="." unique_id=971338718]
+stream = ExtResource("13_pc1lf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1188880002]
+script = ExtResource("14_n48yd")
