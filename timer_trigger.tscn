@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://mrybw54om1ct"]
+
+[ext_resource type="Script" uid="uid://xh4iydfgnatt" path="res://timer_trigger.gd" id="1_6wq2c"]
+[ext_resource type="Texture2D" uid="uid://bgrpk2mhvh12v" path="res://assets/scenes/areas/Sprite-0002.png" id="2_6yipv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p1os7"]
+
+[node name="TimerTrigger" type="Area2D" unique_id=1546464767]
+script = ExtResource("1_6wq2c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1135435468]
+shape = SubResource("CircleShape2D_p1os7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=455247935]
+texture = ExtResource("2_6yipv")

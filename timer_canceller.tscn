@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cebf7quqjn0ga"]
+
+[ext_resource type="Script" uid="uid://b1oe61ao2uk35" path="res://timer_canceller.gd" id="1_fh3cw"]
+[ext_resource type="Texture2D" uid="uid://c3s63i7y5vnlg" path="res://assets/scoreboardpngs/ARANK.png" id="2_jj0m0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p1os7"]
+
+[node name="TimerCanceller" type="Area2D" unique_id=1307748472]
+script = ExtResource("1_fh3cw")
+metadata/_edit_vertical_guides_ = [-34.0]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2079891123]
+shape = SubResource("CircleShape2D_p1os7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=645189480]
+scale = Vector2(0.13281249, 0.058593746)
+texture = ExtResource("2_jj0m0")

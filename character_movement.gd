@@ -1654,3 +1654,19 @@ func die():
 	
 	await visual.animation_finished
 	get_tree().reload_current_scene()
+
+
+func _on_timer_manager_timer_expired() -> void:
+	die()
+
+
+func _on_timer_trigger_area_entered(area: Area2D) -> void:
+	pass # Replace with function body.
+
+
+func _on_timer_trigger_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
+
+
+func _on_timer_canceller_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
