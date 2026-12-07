@@ -1,11 +1,17 @@
 extends Node2D
 
+@onready var animation = $AnimatedSprite2D
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func setup(stage: int, direction: float):
+	if stage <= 3:
+		animation.play("slow_dust")
+	else:
+		animation.play("fast_dust")
+		
+	animation.flip_h = direction < 0
+	
+func _ready():
+	animation.animation_finished.connect(_on_animation_finished)
+	
+func _on_animation_finished():
+	queue_free()

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://doe0oa1bf1joh" path="res://assets/scenes/camera_controller.gd" id="3_683le"]
 [ext_resource type="Texture2D" uid="uid://ctjfc1dkxhpi0" path="res://assets/sprites/Sprite-0001-Sheet.png" id="3_fayl5"]
 [ext_resource type="PackedScene" uid="uid://bnwejpi4kmv4o" path="res://jump_dust.tscn" id="3_wri7u"]
+[ext_resource type="PackedScene" uid="uid://c8c4drvir5hdr" path="res://walk_dust.tscn" id="4_xr4oi"]
 [ext_resource type="Texture2D" uid="uid://lu45k7ktp3d" path="res://assets/scenes/areas/okokok.png" id="5_g7f4q"]
 [ext_resource type="Texture2D" uid="uid://dv0rxyi5jpo2n" path="res://assets/Sprite-0005-export.png" id="5_p4axp"]
 [ext_resource type="FontFile" uid="uid://dhbhtfs6f45fn" path="res://assets/scenes/Daydream DEMO.otf" id="6_p4axp"]
@@ -532,6 +533,7 @@ script = ExtResource("1_1uebw")
 gravity = 1200.0
 landing_dust_scene = ExtResource("17_mh243")
 jump_dust_scene = ExtResource("3_wri7u")
+walk_dust_scene = ExtResource("4_xr4oi")
 
 [node name="AimPivot" type="Node2D" parent="." unique_id=444036504]
 
