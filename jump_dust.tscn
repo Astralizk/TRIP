@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bnwejpi4kmv4o"]
+
+[ext_resource type="Script" uid="uid://dfkkhniq5ja3v" path="res://jump_dust.gd" id="1_hlyn1"]
+[ext_resource type="Texture2D" uid="uid://cp4x4sppo1p45" path="res://assets/scenes/areas/jumpdustvfx..png" id="1_mcmmc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hlyn1"]
+atlas = ExtResource("1_mcmmc")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fkim"]
+atlas = ExtResource("1_mcmmc")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikm1r"]
+atlas = ExtResource("1_mcmmc")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4q102"]
+atlas = ExtResource("1_mcmmc")
+region = Rect2(192, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aow4p"]
+atlas = ExtResource("1_mcmmc")
+region = Rect2(256, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bavh5"]
+atlas = ExtResource("1_mcmmc")
+region = Rect2(320, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v18us"]
+atlas = ExtResource("1_mcmmc")
+region = Rect2(384, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2ejy"]
+atlas = ExtResource("1_mcmmc")
+region = Rect2(448, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p1os7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hlyn1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6fkim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikm1r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4q102")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aow4p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bavh5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v18us")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2ejy")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 16.0
+}]
+
+[node name="JumpDust" type="Node2D" unique_id=373891778]
+script = ExtResource("1_hlyn1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1078077896]
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_p1os7")
+autoplay = "default"

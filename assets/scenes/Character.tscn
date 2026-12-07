@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://de3ss26en4yxj" path="res://character_movement.gd" id="1_1uebw"]
 [ext_resource type="Texture2D" uid="uid://dtwwo0aht0amg" path="res://assets/sprites/ta-export.png" id="2_fayl5"]
+[ext_resource type="Script" uid="uid://doe0oa1bf1joh" path="res://assets/scenes/camera_controller.gd" id="3_683le"]
 [ext_resource type="Texture2D" uid="uid://ctjfc1dkxhpi0" path="res://assets/sprites/Sprite-0001-Sheet.png" id="3_fayl5"]
+[ext_resource type="PackedScene" uid="uid://bnwejpi4kmv4o" path="res://jump_dust.tscn" id="3_wri7u"]
 [ext_resource type="Texture2D" uid="uid://lu45k7ktp3d" path="res://assets/scenes/areas/okokok.png" id="5_g7f4q"]
 [ext_resource type="Texture2D" uid="uid://dv0rxyi5jpo2n" path="res://assets/Sprite-0005-export.png" id="5_p4axp"]
 [ext_resource type="FontFile" uid="uid://dhbhtfs6f45fn" path="res://assets/scenes/Daydream DEMO.otf" id="6_p4axp"]
@@ -14,6 +16,8 @@
 [ext_resource type="AudioStream" uid="uid://bce5mnb6gkbow" path="res://assets/sounds/functionales/DASH.wav" id="12_x73ik"]
 [ext_resource type="AudioStream" uid="uid://edfhxd88oenh" path="res://assets/sounds/functionales/explosion.mp3" id="13_pc1lf"]
 [ext_resource type="Script" uid="uid://ywuspcssn01e" path="res://assets/scenes/sprite_2d.gd" id="14_n48yd"]
+[ext_resource type="PackedScene" uid="uid://dnh2xfdxfmjko" path="res://hitstop_effect.tscn" id="16_twxfg"]
+[ext_resource type="PackedScene" uid="uid://cqqwije67ngpj" path="res://landing_dust.tscn" id="17_mh243"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_20xhh"]
 atlas = ExtResource("5_g7f4q")
@@ -526,6 +530,8 @@ radius = 18.110771
 [node name="Character" type="CharacterBody2D" unique_id=1191364296 groups=["player"]]
 script = ExtResource("1_1uebw")
 gravity = 1200.0
+landing_dust_scene = ExtResource("17_mh243")
+jump_dust_scene = ExtResource("3_wri7u")
 
 [node name="AimPivot" type="Node2D" parent="." unique_id=444036504]
 
@@ -533,6 +539,7 @@ gravity = 1200.0
 texture = ExtResource("2_fayl5")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1547294301]
+script = ExtResource("3_683le")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1205040819]
 position = Vector2(-16, -21)
@@ -716,3 +723,5 @@ stream = ExtResource("13_pc1lf")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1188880002]
 script = ExtResource("14_n48yd")
+
+[node name="HitstopEffect" parent="." unique_id=992244989 instance=ExtResource("16_twxfg")]

@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cqqwije67ngpj"]
+
+[ext_resource type="Script" uid="uid://cttbdik0ewxr7" path="res://landing_dust.gd" id="1_yp7vh"]
+[ext_resource type="Texture2D" uid="uid://dyrkbmg36vy54" path="res://assets/scenes/areas/landingvfx.png" id="2_ljh1w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_guuxa"]
+atlas = ExtResource("2_ljh1w")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjqx1"]
+atlas = ExtResource("2_ljh1w")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fn0a"]
+atlas = ExtResource("2_ljh1w")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pge0o"]
+atlas = ExtResource("2_ljh1w")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tei5c"]
+atlas = ExtResource("2_ljh1w")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndyfn"]
+atlas = ExtResource("2_ljh1w")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsmar"]
+atlas = ExtResource("2_ljh1w")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dcujy"]
+atlas = ExtResource("2_ljh1w")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11j4q"]
+atlas = ExtResource("2_ljh1w")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p1os7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_guuxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjqx1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8fn0a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pge0o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tei5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndyfn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jsmar")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dcujy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11j4q")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 24.0
+}]
+
+[node name="LandingDust" type="Node2D" unique_id=1045173956]
+script = ExtResource("1_yp7vh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1751491003]
+sprite_frames = SubResource("SpriteFrames_p1os7")
+frame = 8
+frame_progress = 1.0
