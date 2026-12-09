@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://ywuspcssn01e" path="res://assets/scenes/sprite_2d.gd" id="14_n48yd"]
 [ext_resource type="PackedScene" uid="uid://dnh2xfdxfmjko" path="res://hitstop_effect.tscn" id="16_twxfg"]
 [ext_resource type="PackedScene" uid="uid://cqqwije67ngpj" path="res://landing_dust.tscn" id="17_mh243"]
+[ext_resource type="AudioStream" uid="uid://cgmoqbdjin7dt" path="res://assets/scenes/areas/to slide.wav" id="20_54ljm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_20xhh"]
 atlas = ExtResource("5_g7f4q")
@@ -727,3 +728,8 @@ stream = ExtResource("13_pc1lf")
 script = ExtResource("14_n48yd")
 
 [node name="HitstopEffect" parent="." unique_id=992244989 instance=ExtResource("16_twxfg")]
+
+[node name="TripSlideSound" type="AudioStreamPlayer2D" parent="." unique_id=1881278926]
+
+[node name="SlideSound" type="AudioStreamPlayer2D" parent="." unique_id=980374385]
+stream = ExtResource("20_54ljm")

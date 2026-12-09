@@ -87,6 +87,8 @@ extends CharacterBody2D
 @export var air_turn_acceleration := 1100.0
 @export var afterimage_min_speed := 900.0
 @export var afterimage_interval := 0.075
+@export var slide_particle_interval := 0.035
+@export var slide_particle_min_speed := 500.0
 
 #Yesdes
 @onready var visual = $AnimatedSprite2D
@@ -108,6 +110,8 @@ extends CharacterBody2D
 @onready var land_sound: AudioStreamPlayer2D = $LandSound
 @onready var dash_sound: AudioStreamPlayer2D = $DashSound
 @onready var die_sound: AudioStreamPlayer2D = $DieSound
+@onready var slide_sound: AudioStreamPlayer2D = $SlideSound
+@onready var trip_slide_sound: AudioStreamPlayer2D = $TripSlideSound
 
 #Wallclimbing and stuff
 @export var wall_jump_force := 480.0
@@ -157,6 +161,7 @@ var boost_timer := 0.0
 var boost_direction := 0.0
 var can_dash := true
 var was_sliding := false
+var was_reversing := false
 var airborne := false
 var airborne_start_y := 0.0
 var fall_distance := 0.0
@@ -217,6 +222,8 @@ var cannon_direction := Vector2.ZERO
 var cannon_distance_remaining := 0.0
 var cannon_saved_velocity := Vector2.ZERO
 var walk_dust_timer := 0.0
+var slide_particle_timer := 0.0
+var wall_climb_dash_ready := false
 
 var footstep_timer := 0.0
 var visual_base_scale: Vector2
@@ -336,6 +343,7 @@ func _physics_process(delta):
 		
 		tripping = false
 		recovery_ready = false
+		add_style("trip_recovery_jump", 100)
 		recovery_timer = 0
 		velocity.y = jump_force
 		jump_hold_timer = 0.0
@@ -352,6 +360,7 @@ func _physics_process(delta):
 		trip_slide_timer = 0
 		boosted = false
 		boost_timer = 0
+		add_style("trippy_boing_boing", 75)
 		velocity.x = clampf(velocity.x, -max_speed, max_speed)
 		velocity.y = jump_force
 		begin_jump_animation()
@@ -361,11 +370,13 @@ func _physics_process(delta):
 		shake(7, 0.2)
 		
 	#TRIPPING AND SLIDING
-	elif tripping and Input.is_action_just_pressed("Slide") and is_on_floor():
+	elif tripping and Input.is_action_just_pressed("Slide"):
+		print("TRIP SLIDE ACTVIQATED")
 		tripping = false
 		recovery_ready = false
 		recovery_timer = 0
 		trip_sliding = true
+		add_style("trip_slide", 125)
 		hitstop_effect.play_trip_hitstop()
 		trip_slide_timer = trip_slide_duration
 		var direction = Input.get_axis("Left","Right")
@@ -374,7 +385,9 @@ func _physics_process(delta):
 			
 		if direction == 0:
 			direction = 1
-			
+		
+		if absf(velocity.x) >= 1200.0:
+			add_style("fasty_trip_slip", 100)
 		velocity.x = direction * trip_slide_speed
 		velocity.y = 0
 		
@@ -439,8 +452,19 @@ func _physics_process(delta):
 			slope_was_uphill = velocity.dot(last_slope_uphill) > 0.0
 			
 	move_and_slide()
+	update_slide_sounds()
 	
-	#WALKING DUST
+	#slide friction paritjclesad aidajidjawdoa;jdoasdawjd i hate this 
+	if sliding:
+		slide_particle_timer -= delta
+		
+		if slide_particle_timer <= 0.0:
+			spawn_slide_particle()
+			slide_particle_timer = slide_particle_interval
+	else:
+		slide_particle_timer = 0.0
+
+	#a dusty walk
 	var can_spawn_walk_dust := (is_on_floor() and absf(velocity.x) > 80.0 and not sliding and not tripping and not trip_sliding and dash_timer <= 0.0 and not aiming_dash)
 	if can_spawn_walk_dust:
 		walk_dust_timer -= delta
@@ -476,10 +500,10 @@ func _physics_process(delta):
 		wall_climb_count = 0
 		wall_side = 0
 		update_movement_sounds(delta)
-		update_style_meter(delta)
+	update_style_meter(delta)
 		
 	update_hud()
-	#landing detection
+	#landing detection i got a taste of the glamorous life!!
 	if not grounded_before_move and is_on_floor() and fall_speed_before_move > 50.0:
 		landing_impact = fall_speed_before_move
 		landing()
@@ -487,7 +511,34 @@ func _physics_process(delta):
 		spawn_landing_dust()
 		update_movement_sounds(delta)
 		
+#slide sounds
+func update_slide_sounds() -> void:
+	
+	if trip_sliding:
+		if slide_sound.playing:
+			slide_sound.stop()
+		if not trip_slide_sound.playing:
+			trip_slide_sound.play()
 		
+		var speed_ratio := clampf(absf(velocity.x) / trip_slide_speed, 0.0, 1.0)
+		trip_slide_sound.pitch_scale = lerpf(0.9, 1.25, speed_ratio)
+		
+	elif sliding:
+		if trip_slide_sound.playing:
+			trip_slide_sound.stop()
+		if not slide_sound.playing:
+			slide_sound.play()
+			
+		var speed_ratio := clampf(absf(velocity.x) / max_speed, 0.0, 1.0)
+		slide_sound.pitch_scale = lerpf(0.85, 1.15, speed_ratio)
+		
+	else:
+		if slide_sound.playing:
+			slide_sound.stop()
+			
+		if trip_slide_sound.playing:
+			trip_slide_sound.stop()
+#movement sounds
 func update_movement_sounds(delta: float) -> void:
 		var grounded := is_on_floor()
 		var moving := absf(velocity.x) > 80.0
@@ -576,6 +627,7 @@ func handle_wall_mechanics():
 		velocity.y = -wall_climb_force * (1.0 + momentum_bonus * wall_momentum_bonus)
 		velocity.x = wall_side_direction * wall_climb_horizontal_force
 		wall_climb_count += 1
+		wall_climb_dash_ready = true
 			
 	else:
 			
@@ -603,6 +655,11 @@ func normal_movement(delta):
 
 	# SLIDING JUMP
 	if sliding and jump_buffer_timer > 0.0:
+		if absf(velocity.x) >= 1000.0:
+			add_style("speed_slide_jump", 100)
+		else:
+			add_style("slidy boing boing", 40)
+		
 		sliding = false
 		spawn_jump_dust()
 		velocity.y = jump_force
@@ -643,7 +700,8 @@ func normal_movement(delta):
 		if direction != 0:
 
 			# FASTER DIRECTION REVERSAL
-			if signf(velocity.x) != direction and absf(velocity.x) > 10.0:
+			var reversing := signf(velocity.x) != direction and absf(velocity.x) > 10.0
+			if reversing and not was_reversing:
 				velocity.x = move_toward(
 					velocity.x,
 					direction * max_speed,
@@ -651,7 +709,7 @@ func normal_movement(delta):
 				)
 
 			# NORMAL ACCELERATION
-			else:
+			elif absf(velocity.x) < max_speed:
 				velocity.x = move_toward(
 					velocity.x,
 					direction * max_speed,
@@ -660,6 +718,7 @@ func normal_movement(delta):
 
 		# STOPPING
 		else:
+			was_reversing = false
 			velocity.x = move_toward(
 				velocity.x,
 				0.0,
@@ -675,6 +734,8 @@ func normal_movement(delta):
 				if bhop_landing_time <= perfect_bhop_window:
 					
 					bhop_chain = mini(bhop_chain + 1, bhop_max_chain)
+					if bhop_chain == 3:
+						add_style("bhop_chain", 50)
 					var chain_bonus = float(bhop_chain - 1) * bhop_chain_bonus
 					var multiplier = minf(perfect_bhop_bonus + chain_bonus, 1.35)
 					
@@ -738,6 +799,7 @@ func normal_movement(delta):
 			
 #cannon.
 func start_canon_launch(direction: Vector2, distance: float) -> void:
+	add_style("cannonball", 35)
 	cannon_saved_velocity = velocity
 	cannon_direction = direction.normalized()
 	cannon_distance_remaining = distance
@@ -840,11 +902,14 @@ func update_speed_stage():
 
 func landing():
 	can_dash = true
+	if landing_impact >= 700.0:
+		add_style("hard_landing", 50)
 	
 	var should_dash_slide = downward_dash_active and Input.is_action_pressed("Slide")
 	downward_dash_active = false
 	
 	if should_dash_slide:
+		add_style("impact_slide", 100)
 		dash_timer = 0.0
 		slingshot_rebound_available = false
 		
@@ -856,6 +921,7 @@ func landing():
 		impact_slide_dash_used = false
 		landing_anim_active = false
 		jumping = false
+		wall_climb_dash_ready = false
 		
 		bhop_timer = 0.0
 		bhop_chain = 0
@@ -878,6 +944,8 @@ func landing():
 	update_speed_stage()
 
 	var landed_fall_distance = fall_distance
+	if landed_fall_distance >= 500.0:
+		add_style("long_fall", 75)
 	
 	if slingshot_rebound_available:
 		slingshot_rebound_available = false
@@ -1011,6 +1079,10 @@ func launch_dash(pull):
 	if not can_dash:
 		return
 		
+	if wall_climb_dash_ready:
+		add_style("wall_climb_dash", 125)
+		wall_climb_dash_ready = false
+		
 	afterimage_active = true
 	afterimage_timer = 0.0
 	afterimage_alpha = 0.55
@@ -1021,10 +1093,11 @@ func launch_dash(pull):
 	
 	if is_second_chain_dash:
 		impact_slide_dash_used = true
-		
+		add_style("GOING ONCE", 50)
 	elif is_third_chain_dash:
 		impact_slide_active = false
 		impact_slide_dash_used = false
+		add_style("GOING TWICE", 100)
 	dash_anim_state = "launch"
 	dash_anim_timer = 0.0
 	
@@ -1143,10 +1216,18 @@ func handle_enemy_hits(delta):
 		var damage = 0
 		var knockback = Vector2.ZERO
 		var hit = false
-
-		# FALLSLIDE
-		if Input.is_action_pressed("Slide") and not is_on_floor() and velocity.y > 0:
-			add_style("fallslide_hit", 150)
+		#hi lol trip slide hit
+		if trip_sliding:
+			add_style("trip_slide_hit", 125)
+			damage = fallslide_damage
+			knockback = velocity.normalized() * 500.0
+			hit = true
+			shake(12, 0.3)
+		# maced
+		elif Input.is_action_pressed("Slide") and not is_on_floor() and velocity.y > 0:
+			add_style("MACE ATTACK", 150)
+		if velocity.length() >= 1600.0:
+			add_style("TOTEM POPPER", 125)
 			damage = fallslide_damage
 
 			var direction = signf(velocity.x)
@@ -1536,7 +1617,29 @@ func spawn_walk_dust():
 	dust.global_position = global_position + Vector2(behind_offset, 42)
 	
 	dust.setup(speed_stage, direction)
+#slide particleYIPPIE
+func spawn_slide_particle() -> void:
+	var particle := Polygon2D.new()
+	var size := randf_range(3.0, 7.0)
+	particle.polygon = PackedVector2Array([Vector2(-size, - size * 0.5), Vector2(size, 0), Vector2(-size * 0.5, size * 0.5)])
+	particle.color = [Color("#ffe34d"), Color("#ffbd32"), Color("#fff18a")].pick_random()
+	var direction := signf(velocity.x)
+	if direction == 0:
+		direction = 1
 		
+	get_tree().current_scene.add_child(particle)
+	particle.global_position = global_position + Vector2(-direction * 20.0, 60.0)
+	var particle_velocity := Vector2(-direction * randf_range(80.0, 220.0), randf_range(-150.0, -40.0))
+	
+	var tween := create_tween()
+	tween.set_parallel(true)
+	
+	tween.tween_property(particle, "position", particle.position + particle_velocity * 0.18, 0.18)
+	
+	tween.tween_property(particle, "modulate:a", 0.0, 0.18)
+	tween.tween_property(particle, "scale", Vector2.ZERO, 0.18)
+	tween.chain().tween_callback(particle.queue_free)
+	
 #dash afterimages
 func spawn_afterimage():
 	var ghost = Sprite2D.new()
@@ -1681,6 +1784,7 @@ func update_style_meter(delta):
 			style_combo_timer = 0.0
 			style_multiplier = 1.0
 			last_style_action = ""
+			style_action_uses.clear()
 			
 			if style_score >= 50000:
 				style_score = 49999 # T -> SS
@@ -1750,9 +1854,10 @@ func die():
 		return
 		
 	dead = true
+	slide_sound.stop()
+	trip_slide_sound.stop()
 	velocity = Vector2.ZERO
 	die_sound.play()
-	
 	Engine.time_scale = 1.0
 	
 	aiming_dash = false
