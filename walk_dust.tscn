@@ -126,5 +126,6 @@ animations = [{
 script = ExtResource("1_8qlmf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1983252613]
+scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_4fbpk")
 animation = &"slow_dust"

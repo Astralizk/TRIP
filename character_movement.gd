@@ -34,8 +34,8 @@ extends CharacterBody2D
 @export var landing_dust_scene: PackedScene
 @export var jump_dust_scene: PackedScene
 @export var walk_dust_scene: PackedScene
-@export var walk_dust_interval_slow := 0.18
-@export var walk_dust_intervaL_fast := 0.055
+@export var walk_dust_interval_slow := 0.15
+@export var walk_dust_intervaL_fast := 0.10
 
 
 #DoorDashing Settungs
@@ -440,6 +440,16 @@ func _physics_process(delta):
 			
 	move_and_slide()
 	
+	#WALKING DUST
+	var can_spawn_walk_dust := (is_on_floor() and absf(velocity.x) > 80.0 and not sliding and not tripping and not trip_sliding and dash_timer <= 0.0 and not aiming_dash)
+	if can_spawn_walk_dust:
+		walk_dust_timer -= delta
+		if walk_dust_timer <= 0.0:
+			spawn_walk_dust()
+			walk_dust_timer = (walk_dust_intervaL_fast if speed_stage >= 4 else walk_dust_interval_slow)
+	else:
+		walk_dust_timer = 0.0
+	
 	#ramp edge luanch
 	if was_on_slope and grounded_before_move and not is_on_floor():
 		if slope_was_uphill:
@@ -469,14 +479,6 @@ func _physics_process(delta):
 		update_style_meter(delta)
 		
 	update_hud()
-	var can_spawn_walk_dust := (is_on_floor() and absf(velocity.x) > 80.0 and not sliding and not tripping and not trip_sliding and dash_timer <= 0.0 and not aiming_dash)
-	if can_spawn_walk_dust:
-		walk_dust_timer -= delta
-		if walk_dust_timer <= 0.0:
-			spawn_walk_dust()
-			walk_dust_timer = (walk_dust_intervaL_fast if speed_stage >= 4 else walk_dust_interval_slow)
-	else:
-		walk_dust_timer = 0.0
 	#landing detection
 	if not grounded_before_move and is_on_floor() and fall_speed_before_move > 50.0:
 		landing_impact = fall_speed_before_move
@@ -1504,8 +1506,9 @@ func update_camera(delta):
 #dust
 func spawn_landing_dust():
 	var dust = landing_dust_scene.instantiate()
+	var direction := signf(velocity.x)
 	get_tree().current_scene.add_child(dust)
-	dust.global_position = global_position + Vector2(0, 43)
+	dust.global_position = global_position + Vector2(-10 - (direction * 12), 42)
 	dust.scale = Vector2(0.1, 0.1)
 	
 	var size := remap(landing_impact, 150.0, 1000.0, 0.65, 1.5)
@@ -1525,9 +1528,15 @@ func spawn_walk_dust():
 		
 	var dust = walk_dust_scene.instantiate()
 	get_tree().current_scene.add_child(dust)
-	dust.global_position = global_position + Vector2(-10, 42)
-	var direction := signf(velocity.x)
+	
+	var direction := facing_sign
+	
+	var behind_offset := -50 * direction
+	
+	dust.global_position = global_position + Vector2(behind_offset, 42)
+	
 	dust.setup(speed_stage, direction)
+		
 #dash afterimages
 func spawn_afterimage():
 	var ghost = Sprite2D.new()
