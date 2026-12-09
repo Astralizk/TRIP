@@ -37,6 +37,16 @@ extends CharacterBody2D
 @export var walk_dust_interval_slow := 0.15
 @export var walk_dust_intervaL_fast := 0.10
 
+#diving orb
+@export var dive_start_speed := 100.0
+@export var dive_max_speed := 1100.0
+@export var dive_acceleration := 650.0
+
+@export var dive_horizontal_control := 0.35
+@export var dive_bounce_base := 450.0
+@export var dive_bounce_speed_bonus := 0.65
+@export var dive_horizontal_nudge := 35.0
+
 
 #DoorDashing Settungs
 @export var dash_speed := 1600.0
@@ -224,6 +234,8 @@ var cannon_saved_velocity := Vector2.ZERO
 var walk_dust_timer := 0.0
 var slide_particle_timer := 0.0
 var wall_climb_dash_ready := false
+var is_diving := false
+var dive_vertical_speed := 0.0
 
 var footstep_timer := 0.0
 var visual_base_scale: Vector2
@@ -261,6 +273,8 @@ var recent_actions: Array[Dictionary] = []
 #MAIN APPLEDROP (i like calling physics appledrop)
 
 func _physics_process(delta):
+	
+	print("Player:", visible, " Sprite:", visual.visible, " Modulate:", visual.modulate)
 	
 
 	if dead:
@@ -305,9 +319,8 @@ func _physics_process(delta):
 	if recovery_timer <= 0:
 		if not tripping:
 			recovery_ready = false
-
 	#Gravity
-	if not is_on_floor() and not tripping:
+	if not is_on_floor() and not tripping and not is_diving:
 		var gravity_multiplier = 1.0
 		
 		if Input.is_action_pressed("Slide"):
@@ -353,6 +366,7 @@ func _physics_process(delta):
 		sliding = false
 		update_collision()
 		shake (7, 0.2)
+		
 	#JUMP TRIPPING OUT OF LOVE
 	elif trip_sliding and Input.is_action_just_pressed("Jump"):
 	
@@ -404,8 +418,13 @@ func _physics_process(delta):
 		update_hud()
 		return
 	#STATES OF MOVEMENT
+	if is_diving and dash_timer > 0.0:
+		stop_diving()
+	
 	handle_wall_mechanics()
-	if tripping:
+	if is_diving:
+		update_diving(delta)
+	elif tripping:
 		
 		update_trip(delta)
 	
@@ -419,6 +438,7 @@ func _physics_process(delta):
 		if is_on_floor() and Input.is_action_just_pressed("Slide"):
 			sliding = true
 			update_collision()
+			
 	else:
 		normal_movement(delta)
 	if dead:
@@ -707,6 +727,7 @@ func normal_movement(delta):
 					direction * max_speed,
 					braking * delta
 				)
+			
 
 			# NORMAL ACCELERATION
 			elif absf(velocity.x) < max_speed:
@@ -824,7 +845,37 @@ func update_trip_slide(delta):
 		sliding = false
 		update_collision()
 
-
+#diving sys the best sys
+func start_diving() -> void:
+	if is_diving:
+		return
+		
+	is_diving = true
+	dive_vertical_speed = dive_start_speed
+	
+	#this stops vertical movents
+	velocity.y = dive_start_speed
+	
+func stop_diving() -> void:
+	is_diving = false
+	dive_vertical_speed = 0.0
+	
+func update_diving(delta: float) -> void:
+	if not is_diving:
+		return
+		
+	dive_vertical_speed = move_toward(dive_vertical_speed, dive_max_speed, dive_acceleration * delta)
+	velocity.y = dive_vertical_speed
+	
+	var direction := Input.get_axis("Left", "Right")
+	if direction != 0:
+		velocity.x = move_toward(velocity.x, direction * max_speed, acceleration * dive_horizontal_control * delta)
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
+		
+	if is_on_floor():
+		stop_diving()
+	
 #BOOST SYSTEM
 func update_boost(delta):
 
@@ -1216,8 +1267,13 @@ func handle_enemy_hits(delta):
 		var damage = 0
 		var knockback = Vector2.ZERO
 		var hit = false
+		if is_diving:
+			damage = fallslide_damage
+			dive_enemy_bounce()
+			hit = true
+			shake(8, 0.18)
 		#hi lol trip slide hit
-		if trip_sliding:
+		if not hit and trip_sliding:
 			add_style("trip_slide_hit", 125)
 			damage = fallslide_damage
 			knockback = velocity.normalized() * 500.0
@@ -1226,7 +1282,7 @@ func handle_enemy_hits(delta):
 		# maced
 		elif Input.is_action_pressed("Slide") and not is_on_floor() and velocity.y > 0:
 			add_style("MACE ATTACK", 150)
-		if velocity.length() >= 1600.0:
+		if not hit and velocity.length() >= 1600.0:
 			add_style("TOTEM POPPER", 125)
 			damage = fallslide_damage
 
@@ -1288,7 +1344,19 @@ func handle_enemy_hits(delta):
 
 			enemy_hit_cooldowns[enemy] = 0.35
 			enemy.take_damage(damage, knockback)
-
+#tung tung enemy bounce
+func dive_enemy_bounce() -> void:
+	if not is_diving:
+		return
+		
+	var bounce_strength := dive_bounce_base + (dive_vertical_speed * dive_bounce_speed_bonus)
+	velocity.y = -bounce_strength
+	var nudge_direction := signf(velocity.x)
+	if nudge_direction == 0.0:
+		nudge_direction = facing_sign
+	velocity.x += nudge_direction * dive_horizontal_nudge
+	
+	dive_vertical_speed = dive_start_speed
 #AIM ARROW SYS
 
 func update_aim_arrow():
@@ -1895,3 +1963,7 @@ func _on_timer_trigger_body_entered(body: Node2D) -> void:
 
 func _on_timer_canceller_body_entered(body: Node2D) -> void:
 	pass
+
+
+func _on_diving_orb_body_entered(body: Node2D) -> void:
+	pass 

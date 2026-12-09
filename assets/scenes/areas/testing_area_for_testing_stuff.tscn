@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://mrybw54om1ct" path="res://timer_trigger.tscn" id="11_apiod"]
 [ext_resource type="PackedScene" uid="uid://cebf7quqjn0ga" path="res://timer_canceller.tscn" id="12_xegsj"]
 [ext_resource type="Script" uid="uid://b8qj4qmli3clc" path="res://assets/scenes/areas/death_transition.gd" id="13_xegsj"]
+[ext_resource type="PackedScene" uid="uid://dy3ipku1kobuk" path="res://diving_orb.tscn" id="14_u10r8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p1os7"]
 size = Vector2(20, 35)
@@ -191,7 +192,10 @@ script = ExtResource("13_xegsj")
 
 [node name="Wipe" type="Polygon2D" parent="DeathTransition" unique_id=59810099]
 
+[node name="DivingOrb" parent="." unique_id=520681661 instance=ExtResource("14_u10r8")]
+
 [connection signal="activated" from="ThrowSwitch" to="." method="_on_throw_switch_activated"]
 [connection signal="timer_expired" from="TimerManager" to="Character" method="_on_timer_manager_timer_expired"]
 [connection signal="body_entered" from="TimerTrigger" to="Character" method="_on_timer_trigger_body_entered"]
 [connection signal="body_entered" from="TimerCanceller" to="Character" method="_on_timer_canceller_body_entered"]
+[connection signal="body_entered" from="DivingOrb" to="Character" method="_on_diving_orb_body_entered"]
