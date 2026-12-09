@@ -41,12 +41,17 @@ extends CharacterBody2D
 @export var dive_start_speed := 100.0
 @export var dive_max_speed := 1100.0
 @export var dive_acceleration := 650.0
+@export var dive_down_acceleration := 2600.0
 
-@export var dive_horizontal_control := 0.35
+@export var dive_horizontal_acceleration := 350.0
+@export var dive_min_control := 0.15
+@export var dive_control_speed := 3500.0
+@export var dive_horizontal_drag := 100.0
+
 @export var dive_bounce_base := 450.0
 @export var dive_bounce_speed_bonus := 0.65
 @export var dive_horizontal_nudge := 35.0
-
+@export var dive_bounce_duration := 0.18
 
 #DoorDashing Settungs
 @export var dash_speed := 1600.0
@@ -200,6 +205,7 @@ var trip_timer := 0.0
 var recovery_timer := 0.0
 var shake_time := 0.0
 var shake_strength := 0.0
+var dive_bouncing := false
 
 var normal_height := 36.0
 var slide_height := 22.0
@@ -236,6 +242,7 @@ var slide_particle_timer := 0.0
 var wall_climb_dash_ready := false
 var is_diving := false
 var dive_vertical_speed := 0.0
+var dive_bounce_timer := 0.0
 
 var footstep_timer := 0.0
 var visual_base_scale: Vector2
@@ -274,7 +281,6 @@ var recent_actions: Array[Dictionary] = []
 
 func _physics_process(delta):
 	
-	print("Player:", visible, " Sprite:", visual.visible, " Modulate:", visual.modulate)
 	
 
 	if dead:
@@ -862,20 +868,35 @@ func stop_diving() -> void:
 	
 func update_diving(delta: float) -> void:
 	if not is_diving:
+		if dive_bounce_timer > 0.0:
+			dive_bounce_timer = maxf(dive_bounce_timer - delta, 0.0)
 		return
 		
-	dive_vertical_speed = move_toward(dive_vertical_speed, dive_max_speed, dive_acceleration * delta)
+
+	var vertical_accel := dive_acceleration
+	
+	if Input.is_action_pressed("Down"):
+		if not dive_bouncing:
+			vertical_accel += dive_down_acceleration
+			velocity.y = dive_vertical_speed
+			
+	dive_vertical_speed = move_toward(dive_vertical_speed, dive_max_speed, vertical_accel * delta)
 	velocity.y = dive_vertical_speed
 	
+	var total_speed := velocity.length()
+	var control := lerpf(1.0, dive_min_control, clampf(total_speed / dive_control_speed, 0.0, 1.0))
+	
 	var direction := Input.get_axis("Left", "Right")
-	if direction != 0:
-		velocity.x = move_toward(velocity.x, direction * max_speed, acceleration * dive_horizontal_control * delta)
+	if direction != 0.0:
+		velocity.x = clampf(velocity.x + direction * dive_horizontal_acceleration * control * delta, -2200.0, 2200.0)
 	else:
-		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
-		
+		velocity.x = move_toward(
+			velocity.x,
+			0.0,
+			dive_horizontal_drag * control * delta
+		)
 	if is_on_floor():
 		stop_diving()
-	
 #BOOST SYSTEM
 func update_boost(delta):
 
@@ -1349,14 +1370,17 @@ func dive_enemy_bounce() -> void:
 	if not is_diving:
 		return
 		
-	var bounce_strength := dive_bounce_base + (dive_vertical_speed * dive_bounce_speed_bonus)
-	velocity.y = -bounce_strength
+		
+	var bounce_strength := dive_bounce_base + (maxf(dive_vertical_speed, 0.0) * dive_bounce_speed_bonus)
+	dive_bounce_timer = dive_bounce_duration
+	dive_vertical_speed = -bounce_strength
+	velocity.y = dive_vertical_speed
+	
 	var nudge_direction := signf(velocity.x)
 	if nudge_direction == 0.0:
 		nudge_direction = facing_sign
+		
 	velocity.x += nudge_direction * dive_horizontal_nudge
-	
-	dive_vertical_speed = dive_start_speed
 #AIM ARROW SYS
 
 func update_aim_arrow():

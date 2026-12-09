@@ -10,6 +10,8 @@ size = Vector2(27, 39)
 size = Vector2(27, 39)
 
 [node name="TrainingDummy" type="CharacterBody2D" unique_id=786253632]
+collision_layer = 2
+collision_mask = 8
 script = ExtResource("1_3epn5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1219746282]
