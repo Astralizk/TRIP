@@ -52,6 +52,8 @@ extends CharacterBody2D
 @export var dive_bounce_speed_bonus := 0.65
 @export var dive_horizontal_nudge := 35.0
 @export var dive_bounce_duration := 0.18
+@export var dive_rocket_speed := 2200.0
+@export var dive_rocket_cooldown := 0.5
 
 #DoorDashing Settungs
 @export var dash_speed := 1600.0
@@ -234,6 +236,7 @@ var death_anim_finished := false
 var just_rebounded := false
 var displayed_rank_progress := 0.0
 var cannon_launching := false
+var dive_rocket_ready := true
 var cannon_direction := Vector2.ZERO
 var cannon_distance_remaining := 0.0
 var cannon_saved_velocity := Vector2.ZERO
@@ -423,7 +426,11 @@ func _physics_process(delta):
 		update_visuals(delta)
 		update_hud()
 		return
+		
+	if Input.is_action_just_pressed("DiveRocket"):
+		dive_rocket()
 	#STATES OF MOVEMENT
+	
 	if is_diving and dash_timer > 0.0:
 		stop_diving()
 	
@@ -897,6 +904,23 @@ func update_diving(delta: float) -> void:
 		)
 	if is_on_floor():
 		stop_diving()
+		
+#ROCKET SYS
+func dive_rocket() -> void:
+	if not is_diving or not dive_rocket_ready:
+		return
+		
+	var direction := (get_global_mouse_position() - global_position).normalized()
+	
+	if direction == Vector2.ZERO:
+		return
+		
+	velocity += direction * dive_rocket_speed
+	dive_vertical_speed = velocity.y
+	
+	dive_rocket_ready = false
+	await get_tree().create_timer(dive_rocket_cooldown).timeout
+	dive_rocket_ready = true
 #BOOST SYSTEM
 func update_boost(delta):
 
