@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cxcme6cpcf1a7"]
+
+[ext_resource type="Script" uid="uid://dgocsynrkiwg" path="res://stage_end.gd" id="1_scatw"]
+
+[node name="StageEnd" type="Area2D" unique_id=330264923]
+script = ExtResource("1_scatw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1012627028]

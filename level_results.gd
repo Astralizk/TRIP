@@ -37,8 +37,6 @@ func _ready() -> void:
 
 	rank_letter.pivot_offset = rank_letter.size / 2
 	rank_name.pivot_offset = rank_name.size / 2
-	
-	show_results(12500, 92.5, 3, 4000, 2000, 1500, "S", "SICK")
 
 
 func show_results(

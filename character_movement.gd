@@ -285,7 +285,9 @@ var recent_actions: Array[Dictionary] = []
 func _physics_process(delta):
 	
 	
-
+	if not RunStats.timer_started:
+		if Input.is_anything_pressed():
+			RunStats.start_timer()
 	if dead:
 		return
 		
