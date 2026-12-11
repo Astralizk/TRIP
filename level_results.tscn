@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://ch786myxj7job"]
+
+[ext_resource type="Texture2D" uid="uid://c7h4yf2u3xyt4" path="res://assets/scenes/areas/veryimporatntlastscore.png" id="1_1xp68"]
+[ext_resource type="Script" uid="uid://86jsa2scxigr" path="res://level_results.gd" id="1_ee645"]
+[ext_resource type="FontFile" uid="uid://b5fm3iymuwvua" path="res://assets/scenes/areas/VCR_OSD_MONO_1.001.ttf" id="3_wqqjf"]
+
+[node name="LevelResults" type="Control" unique_id=959780231]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ee645")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1124230527]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_1xp68")
+
+[node name="ResultsUI" type="Control" parent="." unique_id=375657755]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="FinalScore" type="Label" parent="ResultsUI" unique_id=1158202484]
+layout_mode = 1
+offset_left = 562.0
+offset_top = 283.0
+offset_right = 778.0
+offset_bottom = 327.0
+theme_override_colors/font_color = Color(1, 0.14509805, 0.3372549, 1)
+theme_override_fonts/font = ExtResource("3_wqqjf")
+theme_override_font_sizes/font_size = 28
+
+[node name="Time" type="Label" parent="ResultsUI" unique_id=1589992410]
+layout_mode = 0
+offset_left = 562.0
+offset_top = 329.0
+offset_right = 781.0
+offset_bottom = 362.0
+theme_override_fonts/font = ExtResource("3_wqqjf")
+theme_override_font_sizes/font_size = 28
+
+[node name="Deaths" type="Label" parent="ResultsUI" unique_id=1788106210]
+layout_mode = 0
+offset_left = 562.0
+offset_top = 366.0
+offset_right = 886.0
+offset_bottom = 401.0
+theme_override_font_sizes/font_size = 28
+
+[node name="StyleBonus" type="Label" parent="ResultsUI" unique_id=612465073]
+layout_mode = 0
+offset_left = 574.0
+offset_top = 507.0
+offset_right = 614.0
+offset_bottom = 530.0
+theme_override_colors/font_color = Color(1, 0.56078434, 0.7019608, 1)
+theme_override_fonts/font = ExtResource("3_wqqjf")
+theme_override_font_sizes/font_size = 20
+
+[node name="TimeBonus" type="Label" parent="ResultsUI" unique_id=14563300]
+layout_mode = 0
+offset_left = 574.0
+offset_top = 540.0
+offset_right = 614.0
+offset_bottom = 561.0
+theme_override_colors/font_color = Color(1, 0.56078434, 0.7019608, 1)
+theme_override_fonts/font = ExtResource("3_wqqjf")
+theme_override_font_sizes/font_size = 20
+
+[node name="DeathPenalty" type="Label" parent="ResultsUI" unique_id=873042996]
+layout_mode = 0
+offset_left = 574.0
+offset_top = 572.0
+offset_right = 614.0
+offset_bottom = 595.0
+theme_override_colors/font_color = Color(0.8509804, 0.2901961, 0.39607844, 1)
+theme_override_fonts/font = ExtResource("3_wqqjf")
+theme_override_font_sizes/font_size = 20
+
+[node name="RankLetter" type="Label" parent="ResultsUI" unique_id=253391055]
+layout_mode = 0
+offset_left = 997.0
+offset_top = 277.0
+offset_right = 1189.0
+offset_bottom = 481.0
+theme_override_colors/font_color = Color(1, 0.14509805, 0.3372549, 1)
+theme_override_fonts/font = ExtResource("3_wqqjf")
+theme_override_font_sizes/font_size = 220
+
+[node name="RankName" type="Label" parent="ResultsUI" unique_id=100403333]
+layout_mode = 0
+offset_left = 1016.0
+offset_top = 532.0
+offset_right = 1235.0
+offset_bottom = 564.0
+theme_override_colors/font_color = Color(1, 0.56078434, 0.7019608, 1)
+theme_override_fonts/font = ExtResource("3_wqqjf")
+theme_override_font_sizes/font_size = 36
+
+[node name="Flash" type="ColorRect" parent="." unique_id=48826002]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
