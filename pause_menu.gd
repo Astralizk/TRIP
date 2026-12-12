@@ -26,9 +26,16 @@ extends CanvasLayer
 
 @onready var display_option = $Background/Menu/Panel/VideoContent/DisplayMode/DisplayOption
 @onready var resolution_option = $Background/Menu/Panel/VideoContent/Resolution/ResolutionButton
+@onready var vsync_toggle = $Background/Menu/Panel/VideoContent/VSync/VSyncToggle
 
+@onready var fps_toggle = $Background/Menu/Panel/VideoContent/FPSCoounter/FPSToggle
+@onready var fps_display = $FPSDisplay
+
+@onready var shake_toggle = $Background/Menu/Panel/VideoContent/ScreenShake/ShakeToggle
 
 var paused := false
+var fps_enabled := false
+var screen_shake_enabled := true
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -44,6 +51,15 @@ func _ready() -> void:
 	video_content.hide()
 	video_button.pressed.connect(open_video)
 	video_back_button.pressed.connect(close_video)
+	
+	fps_display.hide()
+	
+	fps_toggle.button_pressed = false
+	fps_toggle.toggled.connect(change_fps)
+	
+	shake_toggle.button_pressed = true
+	shake_toggle.toggled.connect(change_screen_shake)
+	
 	
 	display_option.add_item("Windowed")
 	display_option.add_item("Fullscreen")
@@ -65,6 +81,9 @@ func _ready() -> void:
 	master_slider.value = 100
 	music_slider.value = 100
 	sfx_slider.value = 100
+	
+	vsync_toggle.button_pressed = true
+	vsync_toggle.toggled.connect(change_vsync)
 	
 	master_slider.value_changed.connect(change_master_volume)
 	music_slider.value_changed.connect(change_music_volume)
@@ -162,3 +181,20 @@ func change_resolution(index: int) -> void:
 			DisplayServer.window_set_size(Vector2i(1600, 900))
 		2:
 			DisplayServer.window_set_size(Vector2i(1920, 1080))
+			
+func change_vsync(enabled: bool) -> void:
+	if enabled:
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+	else:
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+		
+func change_fps(enabled: bool) -> void:
+	fps_enabled = enabled
+	fps_display.visible = enabled
+	
+func change_screen_shake(enabled: bool) -> void:
+	screen_shake_enabled = enabled
+
+func _process(_delta: float) -> void:
+	if fps_enabled:
+		fps_display.text = "FPS: " + str(Engine.get_frames_per_second())

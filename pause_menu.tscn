@@ -368,3 +368,7 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_yx0aj")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_0cee4")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_jpy7o")
 text = "BACK"
+
+[node name="FPSDisplay" type="Label" parent="." unique_id=27581601]
+offset_right = 40.0
+offset_bottom = 23.0
