@@ -47,6 +47,7 @@ offset_left = 562.0
 offset_top = 366.0
 offset_right = 886.0
 offset_bottom = 401.0
+theme_override_fonts/font = ExtResource("3_wqqjf")
 theme_override_font_sizes/font_size = 28
 
 [node name="StyleBonus" type="Label" parent="ResultsUI" unique_id=612465073]
@@ -91,13 +92,14 @@ theme_override_font_sizes/font_size = 220
 
 [node name="RankName" type="Label" parent="ResultsUI" unique_id=100403333]
 layout_mode = 0
-offset_left = 1016.0
-offset_top = 532.0
-offset_right = 1235.0
-offset_bottom = 564.0
+offset_left = 953.0
+offset_top = 535.0
+offset_right = 1172.0
+offset_bottom = 567.0
 theme_override_colors/font_color = Color(1, 0.56078434, 0.7019608, 1)
 theme_override_fonts/font = ExtResource("3_wqqjf")
 theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
 
 [node name="Flash" type="ColorRect" parent="." unique_id=48826002]
 layout_mode = 0

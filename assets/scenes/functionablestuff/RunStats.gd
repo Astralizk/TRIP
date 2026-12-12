@@ -8,6 +8,11 @@ var deaths: int = 0
 var final_score: int = 0
 var final_time: float = 0.0
 var final_deaths: int = 0
+
+var final_style_bonus: int = 0
+var final_time_bonus: int = 0
+var final_death_penalty: int = 0
+
 var final_rank: String = ""
 var final_rank_title: String = ""
 

@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cebf7quqjn0ga" path="res://timer_canceller.tscn" id="12_xegsj"]
 [ext_resource type="Script" uid="uid://b8qj4qmli3clc" path="res://assets/scenes/areas/death_transition.gd" id="13_xegsj"]
 [ext_resource type="PackedScene" uid="uid://dy3ipku1kobuk" path="res://diving_orb.tscn" id="14_u10r8"]
+[ext_resource type="PackedScene" uid="uid://cxcme6cpcf1a7" path="res://stage_end.tscn" id="15_n0a1v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p1os7"]
 size = Vector2(20, 35)
@@ -204,6 +205,9 @@ position = Vector2(-3716.5, -155.5)
 
 [node name="TrainingDummy3" parent="." unique_id=1892867880 instance=ExtResource("3_gbsxc")]
 position = Vector2(-4062.5, 659.5)
+
+[node name="StageEnd" parent="." unique_id=330264923 instance=ExtResource("15_n0a1v")]
+position = Vector2(-410.5, 628.5)
 
 [connection signal="activated" from="ThrowSwitch" to="." method="_on_throw_switch_activated"]
 [connection signal="timer_expired" from="TimerManager" to="Character" method="_on_timer_manager_timer_expired"]

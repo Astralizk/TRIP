@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dgocsynrkiwg" path="res://stage_end.gd" id="1_scatw"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o2ek1"]
+size = Vector2(35, 41)
+
 [node name="StageEnd" type="Area2D" unique_id=330264923]
 script = ExtResource("1_scatw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1012627028]
+shape = SubResource("RectangleShape2D_o2ek1")

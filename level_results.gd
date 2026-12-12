@@ -37,6 +37,16 @@ func _ready() -> void:
 
 	rank_letter.pivot_offset = rank_letter.size / 2
 	rank_name.pivot_offset = rank_name.size / 2
+	show_results(
+	RunStats.final_score,
+	RunStats.final_time,
+	RunStats.final_deaths,
+	RunStats.final_style_bonus,
+	RunStats.final_time_bonus,
+	RunStats.final_death_penalty,
+	RunStats.final_rank,
+	RunStats.final_rank_title
+	)
 
 
 func show_results(
