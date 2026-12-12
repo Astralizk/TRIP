@@ -3,6 +3,15 @@ extends Area2D
 
 var finished := false
 
+@export_group("final rank thresholds")
+
+@export var t_rank_score := 50000
+@export var ss_rank_score := 25000
+@export var s_rank_score := 10000
+@export var a_rank_score := 5000
+@export var b_rank_score := 2000
+@export var c_rank_score := 500
+
 @export_group("time bonus setitngs")
 
 @export var t_time := 45.0
@@ -50,6 +59,7 @@ func finish_stage(player: Node2D) -> void:
 	var time_bonus: int = calculate_time_bonus(completion_time)
 	var death_penalty: int = deaths * penalty_per_death
 	var final_score: int = max(0, style_bonus + time_bonus - death_penalty)
+	var final_rank_data := calculate_final_rank(final_score)
 	
 	RunStats.final_score = final_score
 	RunStats.final_time = completion_time
@@ -57,11 +67,25 @@ func finish_stage(player: Node2D) -> void:
 	RunStats.final_style_bonus = style_bonus
 	RunStats.final_time_bonus = time_bonus
 	RunStats.final_death_penalty = death_penalty
-	RunStats.final_rank = player.current_rank
-	RunStats.final_rank_title = player.rank_name.text
+	RunStats.final_rank = final_rank_data[0]
+	RunStats.final_rank_title = final_rank_data[1]
 	
 	get_tree().change_scene_to_file(results_scene_path)
-	
+func calculate_final_rank(score: int) -> Array:
+	if score >= t_rank_score:
+		return ["T", "TRIPWIRE"]
+	elif score >= ss_rank_score:
+		return ["SS", "SUPREME"]
+	elif score >= s_rank_score:
+		return ["S", "SICK"]
+	elif score >= a_rank_score:
+		return ["A", "ADMIRAL"]
+	elif score >= b_rank_score:
+		return ["B", "BEGINNER"]
+	elif score >= c_rank_score:
+		return ["C", "CUCUMBER"]
+
+	return ["D", "DESTRUCTIVE"]
 func calculate_time_bonus(time: float) -> int:
 	if time <= t_time:
 		return t_bonus
