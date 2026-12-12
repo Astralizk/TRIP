@@ -12,14 +12,21 @@ extends CanvasLayer
 @onready var settings_content = $Background/Menu/Panel/SettingsContent
 @onready var back_button = $Background/Menu/Panel/SettingsContent/BackButton
 
-@onready var audio_content = $Background/Menu/Panel/SettingsContent/AudioContent
+@onready var audio_content = $Background/Menu/Panel/AudioContent
+@onready var video_content = $Background/Menu/Panel/VideoContent
 
 @onready var audio_button = $Background/Menu/Panel/SettingsContent/AudioButton
-@onready var audio_back_button = $Background/Menu/Panel/SettingsContent/AudioContent/BackButton
+@onready var audio_back_button = $Background/Menu/Panel/AudioContent/BackButton
+@onready var video_button = $Background/Menu/Panel/SettingsContent/VideoButton
+@onready var video_back_button = $Background/Menu/Panel/VideoContent/BackButton
 
-@onready var master_slider = $Background/Menu/Panel/SettingsContent/AudioContent/MasterSlider
-@onready var music_slider = $Background/Menu/Panel/SettingsContent/AudioContent/MusicSlider
-@onready var sfx_slider = $Background/Menu/Panel/SettingsContent/AudioContent/SFXSlider
+@onready var master_slider = $Background/Menu/Panel/AudioContent/MasterSlider
+@onready var music_slider = $Background/Menu/Panel/AudioContent/MusicSlider
+@onready var sfx_slider = $Background/Menu/Panel/AudioContent/SFXSlider
+
+@onready var display_option = $Background/Menu/Panel/VideoContent/DisplayMode/DisplayOption
+@onready var resolution_option = $Background/Menu/Panel/VideoContent/Resolution/ResolutionButton
+
 
 var paused := false
 
@@ -34,11 +41,26 @@ func _ready() -> void:
 	back_button.pressed.connect(close_settings)
 	audio_button.pressed.connect(open_audio)
 	audio_back_button.pressed.connect(close_audio)
+	video_content.hide()
+	video_button.pressed.connect(open_video)
+	video_back_button.pressed.connect(close_video)
+	
+	display_option.add_item("Windowed")
+	display_option.add_item("Fullscreen")
+	display_option.add_item("Borderless")
+	resolution_option.add_item("1280 x 720")
+	resolution_option.add_item("1600 x 900")
+	resolution_option.add_item("1920 x 1080")
 	
 	resume_button.pressed.connect(resume_game)
 	restart_button.pressed.connect(restart_level)
 	main_menu_button.pressed.connect(go_to_main_menu)
 	quit_button.pressed.connect(quit_game)
+	
+	resolution_option.item_selected.connect(change_resolution)
+	resolution_option.select(2)
+	display_option.item_selected.connect(change_display_mode)
+	display_option.select(0)
 	
 	master_slider.value = 100
 	music_slider.value = 100
@@ -62,6 +84,15 @@ func open_audio() -> void:
 	
 func close_audio() -> void:
 	audio_content.hide()
+	settings_content.show()
+	
+func open_video() -> void:
+	settings_content.hide()
+	audio_content.hide()
+	video_content.show()
+	
+func close_video() -> void:
+	video_content.hide()
 	settings_content.show()
 	
 func _unhandled_input(event: InputEvent) -> void:
@@ -110,3 +141,24 @@ func change_music_volume(value: float) -> void:
 
 func change_sfx_volume(value: float) -> void:
 		AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db(value/ 100.0))
+
+func change_display_mode(index: int) -> void:
+	match index:
+		0:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
+			
+		1:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+			
+		2:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
+func change_resolution(index: int) -> void:
+	match index:
+		0:
+			DisplayServer.window_set_size(Vector2i(1280, 720))
+		1:
+			DisplayServer.window_set_size(Vector2i(1600, 900))
+		2:
+			DisplayServer.window_set_size(Vector2i(1920, 1080))

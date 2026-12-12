@@ -41,6 +41,30 @@ bg_color = Color(0.6039216, 0.5529412, 0.84705883, 0)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mxa3g"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1meuf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_udgxo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fijrc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7qvy3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gxrhd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y0te6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oawai"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wumbf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_do3q5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yx0aj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0cee4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jpy7o"]
+
 [node name="PauseMenu" type="CanvasLayer" unique_id=481823705]
 script = ExtResource("1_hdmo1")
 main_menu_path = "uid://ck815kbi1jm5j"
@@ -151,51 +175,196 @@ text = "QUIT"
 script = ExtResource("7_a32ks")
 
 [node name="SettingsContent" type="VBoxContainer" parent="Background/Menu/Panel" unique_id=2112251637]
-visible = false
 layout_mode = 2
+theme_override_constants/separation = 28
 
 [node name="SettingsTitle" type="Label" parent="Background/Menu/Panel/SettingsContent" unique_id=1850759286]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 72
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1meuf")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_udgxo")
+text = "S E T T I N G S"
 
 [node name="AudioButton" type="Button" parent="Background/Menu/Panel/SettingsContent" unique_id=1043208739]
 layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.67058825, 0.64705884, 0.8784314, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1meuf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_fijrc")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7qvy3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_udgxo")
+text = "AUDIO "
 
 [node name="VideoButton" type="Button" parent="Background/Menu/Panel/SettingsContent" unique_id=1988061331]
 layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.67058825, 0.64705884, 0.8784314, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1meuf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_fijrc")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7qvy3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_udgxo")
+text = "VIDEO"
 
 [node name="GameplayButton" type="Button" parent="Background/Menu/Panel/SettingsContent" unique_id=317865068]
 layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.67058825, 0.64705884, 0.8784314, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1meuf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_fijrc")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7qvy3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_udgxo")
+text = "GAMEPLAY"
 
 [node name="ControlsButton" type="Button" parent="Background/Menu/Panel/SettingsContent" unique_id=1836942248]
 layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.67058825, 0.64705884, 0.8784314, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1meuf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_fijrc")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7qvy3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_udgxo")
+text = "CONTROLS"
 
 [node name="BackButton" type="Button" parent="Background/Menu/Panel/SettingsContent" unique_id=356627715]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.7196774, 0.7033978, 0.70747906, 1)
+theme_override_colors/font_hover_color = Color(0.67058825, 0.64705884, 0.8784314, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1meuf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_fijrc")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7qvy3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_udgxo")
+text = "BACK"
 
-[node name="AudioContent" type="VBoxContainer" parent="Background/Menu/Panel/SettingsContent" unique_id=508076975]
-visible = false
+[node name="AudioContent" type="VBoxContainer" parent="Background/Menu/Panel" unique_id=508076975]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="AudioTitle" type="Label" parent="Background/Menu/Panel/AudioContent" unique_id=710440313]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "A U D I O"
+horizontal_alignment = 1
+
+[node name="MasterLabel" type="Label" parent="Background/Menu/Panel/AudioContent" unique_id=1629828141]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+text = "MASTER"
+
+[node name="MasterSlider" type="HSlider" parent="Background/Menu/Panel/AudioContent" unique_id=1034382698]
 layout_mode = 2
 
-[node name="AudioTitle" type="Label" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=710440313]
+[node name="MusicLabel" type="Label" parent="Background/Menu/Panel/AudioContent" unique_id=797522072]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+text = "MUSIC"
+
+[node name="MusicSlider" type="HSlider" parent="Background/Menu/Panel/AudioContent" unique_id=1180021557]
 layout_mode = 2
 
-[node name="MasterLabel" type="Label" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=1629828141]
+[node name="SFXLabel" type="Label" parent="Background/Menu/Panel/AudioContent" unique_id=1361028667]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="Background/Menu/Panel/AudioContent" unique_id=1292606689]
 layout_mode = 2
 
-[node name="MasterSlider" type="HSlider" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=1034382698]
+[node name="BackButton" type="Button" parent="Background/Menu/Panel/AudioContent" unique_id=31366594]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gxrhd")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_y0te6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_oawai")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wumbf")
+text = "BACK"
+
+[node name="VideoContent" type="VBoxContainer" parent="Background/Menu/Panel" unique_id=1691104264]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Title" type="Label" parent="Background/Menu/Panel/VideoContent" unique_id=1082146221]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 72
+text = "V I D E O"
+
+[node name="DisplayMode" type="HBoxContainer" parent="Background/Menu/Panel/VideoContent" unique_id=1142156265]
 layout_mode = 2
 
-[node name="MusicLabel" type="Label" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=797522072]
+[node name="DisplayLabel" type="Label" parent="Background/Menu/Panel/VideoContent/DisplayMode" unique_id=839487465]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+text = "DISPLAY                                   "
+
+[node name="DisplayOption" type="OptionButton" parent="Background/Menu/Panel/VideoContent/DisplayMode" unique_id=584975031]
 layout_mode = 2
 
-[node name="MusicSlider" type="HSlider" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=1180021557]
+[node name="Resolution" type="HBoxContainer" parent="Background/Menu/Panel/VideoContent" unique_id=910609613]
 layout_mode = 2
 
-[node name="SFXLabel" type="Label" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=1361028667]
+[node name="ResolutionLabel" type="Label" parent="Background/Menu/Panel/VideoContent/Resolution" unique_id=2147185979]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+text = "RESOLUTION                           "
+
+[node name="ResolutionButton" type="OptionButton" parent="Background/Menu/Panel/VideoContent/Resolution" unique_id=979521955]
 layout_mode = 2
 
-[node name="SFXSlider" type="HSlider" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=1292606689]
+[node name="VSync" type="HBoxContainer" parent="Background/Menu/Panel/VideoContent" unique_id=1427216152]
 layout_mode = 2
 
-[node name="BackButton" type="Button" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=31366594]
+[node name="VSyncLabel" type="Label" parent="Background/Menu/Panel/VideoContent/VSync" unique_id=269659445]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+text = "VSYNC                                      "
+
+[node name="VSyncToggle" type="CheckButton" parent="Background/Menu/Panel/VideoContent/VSync" unique_id=543046516]
+layout_mode = 2
+
+[node name="FPSCoounter" type="HBoxContainer" parent="Background/Menu/Panel/VideoContent" unique_id=1547123043]
+layout_mode = 2
+
+[node name="FPSLabel" type="Label" parent="Background/Menu/Panel/VideoContent/FPSCoounter" unique_id=1118168032]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+text = "FPS COUNTER                         "
+
+[node name="FPSToggle" type="CheckButton" parent="Background/Menu/Panel/VideoContent/FPSCoounter" unique_id=1631555107]
+layout_mode = 2
+
+[node name="ScreenShake" type="HBoxContainer" parent="Background/Menu/Panel/VideoContent" unique_id=197275670]
+layout_mode = 2
+
+[node name="ShakeLabel" type="Label" parent="Background/Menu/Panel/VideoContent/ScreenShake" unique_id=1708553605]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+text = "SCREENSHAKE                       "
+
+[node name="ShakeToggle" type="CheckButton" parent="Background/Menu/Panel/VideoContent/ScreenShake" unique_id=1389827052]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Background/Menu/Panel/VideoContent" unique_id=1672913794]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_do3q5")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_yx0aj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0cee4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jpy7o")
+text = "BACK"
