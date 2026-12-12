@@ -71,12 +71,12 @@ custom_minimum_size = Vector2(580, 470)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_p81d2")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Background/Menu/Panel" unique_id=1034138231]
+[node name="PauseContent" type="VBoxContainer" parent="Background/Menu/Panel" unique_id=1034138231]
 layout_mode = 2
 theme_override_constants/separation = 28
 alignment = 1
 
-[node name="Title" type="Label" parent="Background/Menu/Panel/VBoxContainer" unique_id=1573944596]
+[node name="Title" type="Label" parent="Background/Menu/Panel/PauseContent" unique_id=1573944596]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.66245234, 0.66245234, 0.6624523, 1)
 theme_override_fonts/font = ExtResource("2_nwcfo")
@@ -84,7 +84,7 @@ theme_override_font_sizes/font_size = 72
 text = "P A U S E D"
 horizontal_alignment = 1
 
-[node name="ResumeButton" type="Button" parent="Background/Menu/Panel/VBoxContainer" unique_id=1320046312]
+[node name="ResumeButton" type="Button" parent="Background/Menu/Panel/PauseContent" unique_id=1320046312]
 layout_mode = 2
 offset_transform_position = Vector2(280, 55)
 theme_override_colors/font_hover_color = Color(0.6699189, 0.6468844, 0.87972707, 1)
@@ -98,7 +98,7 @@ text = "RESUME
 "
 script = ExtResource("3_05uyy")
 
-[node name="RestartButton" type="Button" parent="Background/Menu/Panel/VBoxContainer" unique_id=551943833]
+[node name="RestartButton" type="Button" parent="Background/Menu/Panel/PauseContent" unique_id=551943833]
 layout_mode = 2
 offset_transform_position = Vector2(280, 55)
 theme_override_colors/font_hover_color = Color(0.6699189, 0.6468844, 0.87972707, 1)
@@ -111,7 +111,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_oasv2")
 text = "RESTART"
 script = ExtResource("4_mxa3g")
 
-[node name="SettingsButton" type="Button" parent="Background/Menu/Panel/VBoxContainer" unique_id=1550952657]
+[node name="SettingsButton" type="Button" parent="Background/Menu/Panel/PauseContent" unique_id=1550952657]
 layout_mode = 2
 offset_transform_position = Vector2(280, 55)
 theme_override_colors/font_hover_color = Color(0.6699189, 0.6468844, 0.87972707, 1)
@@ -124,7 +124,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_oasv2")
 text = "SETTINGS"
 script = ExtResource("5_e8sti")
 
-[node name="MainMenuButton" type="Button" parent="Background/Menu/Panel/VBoxContainer" unique_id=667167369]
+[node name="MainMenuButton" type="Button" parent="Background/Menu/Panel/PauseContent" unique_id=667167369]
 layout_mode = 2
 offset_transform_position = Vector2(280, 55)
 theme_override_colors/font_hover_color = Color(0.6699189, 0.6468844, 0.87972707, 1)
@@ -137,7 +137,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_oasv2")
 text = "MAIN MENU"
 script = ExtResource("6_q2yj1")
 
-[node name="QuitButton" type="Button" parent="Background/Menu/Panel/VBoxContainer" unique_id=1837532005]
+[node name="QuitButton" type="Button" parent="Background/Menu/Panel/PauseContent" unique_id=1837532005]
 layout_mode = 2
 offset_transform_position = Vector2(280, 55)
 theme_override_colors/font_hover_color = Color(0.6699189, 0.6468844, 0.87972707, 1)
@@ -149,3 +149,53 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_mxa3g")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_oasv2")
 text = "QUIT"
 script = ExtResource("7_a32ks")
+
+[node name="SettingsContent" type="VBoxContainer" parent="Background/Menu/Panel" unique_id=2112251637]
+visible = false
+layout_mode = 2
+
+[node name="SettingsTitle" type="Label" parent="Background/Menu/Panel/SettingsContent" unique_id=1850759286]
+layout_mode = 2
+
+[node name="AudioButton" type="Button" parent="Background/Menu/Panel/SettingsContent" unique_id=1043208739]
+layout_mode = 2
+
+[node name="VideoButton" type="Button" parent="Background/Menu/Panel/SettingsContent" unique_id=1988061331]
+layout_mode = 2
+
+[node name="GameplayButton" type="Button" parent="Background/Menu/Panel/SettingsContent" unique_id=317865068]
+layout_mode = 2
+
+[node name="ControlsButton" type="Button" parent="Background/Menu/Panel/SettingsContent" unique_id=1836942248]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Background/Menu/Panel/SettingsContent" unique_id=356627715]
+layout_mode = 2
+
+[node name="AudioContent" type="VBoxContainer" parent="Background/Menu/Panel/SettingsContent" unique_id=508076975]
+visible = false
+layout_mode = 2
+
+[node name="AudioTitle" type="Label" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=710440313]
+layout_mode = 2
+
+[node name="MasterLabel" type="Label" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=1629828141]
+layout_mode = 2
+
+[node name="MasterSlider" type="HSlider" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=1034382698]
+layout_mode = 2
+
+[node name="MusicLabel" type="Label" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=797522072]
+layout_mode = 2
+
+[node name="MusicSlider" type="HSlider" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=1180021557]
+layout_mode = 2
+
+[node name="SFXLabel" type="Label" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=1361028667]
+layout_mode = 2
+
+[node name="SFXSlider" type="HSlider" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=1292606689]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Background/Menu/Panel/SettingsContent/AudioContent" unique_id=31366594]
+layout_mode = 2
