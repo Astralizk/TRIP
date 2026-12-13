@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://657gy8cxynbh"]
+
+[ext_resource type="Script" uid="uid://bm4ool4p7otwh" path="res://spikes.gd" id="1_hgo0o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1os7"]
+
+[node name="spikes" type="Area2D" unique_id=1491446839]
+script = ExtResource("1_hgo0o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=818965831]
+shape = SubResource("RectangleShape2D_p1os7")

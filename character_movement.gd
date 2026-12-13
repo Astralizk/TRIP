@@ -474,10 +474,18 @@ func _physics_process(delta):
 			was_on_slope = true
 			last_slope_uphill = -downhill
 			slope_was_uphill = velocity.dot(last_slope_uphill) > 0.0
-			
-	move_and_slide()
-	update_slide_sounds()
 	
+	var impact_speed := absf(velocity.x)
+	move_and_slide()
+	
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		var collider = collision.get_collider()
+		
+		if is_instance_valid(collider) and collider.has_method("try_break"):
+			collider.try_break(self, impact_speed)
+	update_slide_sounds()
+
 	#slide friction paritjclesad aidajidjawdoa;jdoasdawjd i hate this 
 	if sliding:
 		slide_particle_timer -= delta
@@ -2021,3 +2029,7 @@ func _on_timer_canceller_body_entered(body: Node2D) -> void:
 
 func _on_diving_orb_body_entered(body: Node2D) -> void:
 	pass 
+
+
+func _on_spikes_body_entered(body: Node2D) -> void:
+	pass

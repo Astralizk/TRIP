@@ -146,14 +146,14 @@ func play_reveal(final_score: int) -> void:
 
 
 	var rank_flash := create_tween()
-	rank_flash.tween_property(
+	rank_flash.tween_property( 
 		flash,
 		"modulate:a",
 		0.85,
 		0.035
 	)
 	rank_flash.tween_property(
-		flash,
+		flash, 
 		"modulate:a",
 		0.0,
 		0.16
@@ -179,7 +179,7 @@ func play_reveal(final_score: int) -> void:
 	rank_stomp.play()
 
 	await rank_tween.finished
-	await reveal_label(rank_name)
+	await reveal_label(rank_name) 
 
 
 func reveal_label(label: Label) -> void:
@@ -188,11 +188,11 @@ func reveal_label(label: Label) -> void:
 	label.modulate.a = 0.0
 	label.position = original_position + Vector2(0, 10)
 	label.scale = Vector2(0.9, 0.9)
-	rank_tiny.play()
+	rank_tiny.play() 
 
 	var tween := create_tween()
 	tween.set_parallel(true)
-	tween.set_trans(Tween.TRANS_BACK)
+	tween.set_trans(Tween.TRANS_BACK) 
 	tween.set_ease(Tween.EASE_OUT)
 
 	tween.tween_property(label, "modulate:a", 1.0, 0.13)

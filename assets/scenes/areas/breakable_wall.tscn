@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ds3e4pay4uoro"]
+
+[ext_resource type="Script" uid="uid://cfb80bfvnfj34" path="res://breakable_wall.gd" id="1_nrc2e"]
+[ext_resource type="Texture2D" uid="uid://chgvg6rssisbu" path="res://assets/sprites/Sprite-0002.png" id="2_waqk4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1os7"]
+
+[node name="BreakableWall" type="StaticBody2D" unique_id=2002551071]
+script = ExtResource("1_nrc2e")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=292597741]
+texture = ExtResource("2_waqk4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1801198833]
+shape = SubResource("RectangleShape2D_p1os7")
