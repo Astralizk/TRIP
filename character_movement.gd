@@ -115,7 +115,7 @@ extends CharacterBody2D
 @onready var aim_arrow : Sprite2D = $AimPivot/AimArrow
 @onready var attack_detector = $AttackDetector
 @onready var style_hud = $HUD/StyleMeter
-@onready var rank_image = $HUD/StyleMeter/RankLabel
+@onready var rank_image: Label = $HUD/StyleMeter/RankText
 @onready var rank_name = $HUD/StyleMeter/RankName
 @onready var multiplier_label = $HUD/StyleMeter/Multiplier
 @onready var rank_progress = $HUD/StyleMeter/RankProgress
@@ -266,17 +266,6 @@ var action_decay := [
 	0.65,
 	0.25,
 	0.0]
-#rank textures
-var rank_textures = {
-	"D": preload("res://assets/scoreboardpngs/DRANK.png"),
-	"C": preload("res://assets/scoreboardpngs/CRANK.png"),
-	"B": preload("res://assets/scoreboardpngs/BRANK.png"),
-	"A": preload("res://assets/scoreboardpngs/ARANK.png"),
-	"S": preload("res://assets/scoreboardpngs/SRANK.png"),
-	"SS": preload("res://assets/scoreboardpngs/SSRANK.png"),
-	"T": preload("res://assets/scoreboardpngs/TRANK.png")
-}
-
 var current_rank := ""
 var recent_actions: Array[Dictionary] = []
 
@@ -1956,13 +1945,28 @@ func update_style_display():
 		rank_title = "CUCUMBER"
 		lower_threshold = 500
 		upper_threshold = 2000
-
+	
+	match current_rank:
+		"D":
+			rank_image.add_theme_color_override("font_color", Color("#999999"))
+		"C":
+			rank_image.add_theme_color_override("font_color", Color("#55D66B"))
+		"B":
+			rank_image.add_theme_color_override("font_color", Color("#FFE04B")) 
+		"A":
+			rank_image.add_theme_color_override("font_color", Color("#FF9638"))
+		"S":
+			rank_image.add_theme_color_override("font_color", Color("#45A9FF"))
+		"SS":
+			rank_image.add_theme_color_override("font_color", Color("#B56BFF"))
+		"T":
+			rank_image.add_theme_color_override("font_color", Color("#FF386B"))
 	rank_name.text = rank_title
 	multiplier_label.text = "x" + str(snappedf(style_multiplier, 0.1))
 
 	if current_rank != rank:
 		current_rank = rank
-		rank_image.texture = rank_textures[rank]
+		rank_image.text = rank
 
 	rank_progress.value = (style_combo_timer / style_combo_duration) * 100.0
 #death of dying

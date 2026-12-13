@@ -11,6 +11,10 @@ extends Control
 @onready var time_bonus_label: Label = $ResultsUI/TimeBonus
 @onready var death_penalty_label: Label = $ResultsUI/DeathPenalty
 
+@onready var rank_stomp: AudioStreamPlayer2D = $RankStomp
+@onready var numbers_up: AudioStreamPlayer2D = $GoingUpNumber
+@onready var rank_tiny: AudioStreamPlayer2D = $RankTinyStomp
+
 @onready var rank_letter: Label = $ResultsUI/RankLetter
 @onready var rank_name: Label = $ResultsUI/RankName
 
@@ -83,8 +87,6 @@ func format_time(seconds: float) -> String:
 
 func play_reveal(final_score: int) -> void:
 
-	# BACKGROUND APPEARANCE
-
 	var bg_tween := create_tween()
 	bg_tween.tween_property(
 		background,
@@ -92,8 +94,6 @@ func play_reveal(final_score: int) -> void:
 		1.0,
 		0.12
 	)
-
-	# INITIAL FLASH
 
 	var flash_tween := create_tween()
 	flash_tween.tween_property(
@@ -111,8 +111,6 @@ func play_reveal(final_score: int) -> void:
 
 	await get_tree().create_timer(0.16).timeout
 
-	# STATISTICS
-
 	await reveal_label(final_score_label)
 
 	var score_tween := create_tween()
@@ -120,17 +118,19 @@ func play_reveal(final_score: int) -> void:
 		func(value: float):
 			final_score_label.text = str(roundi(value)),
 		0.0,
-		float(final_score),
-		0.55
+		float(final_score), 
+		0.55 
 	)
+	numbers_up.play()
+		
 	await score_tween.finished
+	numbers_up.stop()
 	await get_tree().create_timer(0.12).timeout
 	await reveal_label(time_label)
 
 	await get_tree().create_timer(0.10).timeout
 	await reveal_label(deaths_label)
-
-	# PERFORMANCE BREAKDOWN
+	
 
 	await get_tree().create_timer(0.18).timeout
 
@@ -138,14 +138,12 @@ func play_reveal(final_score: int) -> void:
 	await reveal_label(time_bonus_label)
 	await reveal_label(death_penalty_label)
 
-	# RANK REVEAL
 
 	await get_tree().create_timer(0.25).timeout
 
 	rank_letter.modulate.a = 1.0
 	rank_letter.scale = Vector2(0.35, 0.35)
 
-	# White impact flash
 
 	var rank_flash := create_tween()
 	rank_flash.tween_property(
@@ -160,8 +158,6 @@ func play_reveal(final_score: int) -> void:
 		0.0,
 		0.16
 	)
-
-	# Rank slams into place
 
 	var rank_tween := create_tween()
 	rank_tween.set_trans(Tween.TRANS_BACK)
@@ -180,8 +176,7 @@ func play_reveal(final_score: int) -> void:
 		Vector2.ONE,
 		0.12
 	)
-
-	# Rank name appears
+	rank_stomp.play()
 
 	await rank_tween.finished
 	await reveal_label(rank_name)
@@ -193,6 +188,7 @@ func reveal_label(label: Label) -> void:
 	label.modulate.a = 0.0
 	label.position = original_position + Vector2(0, 10)
 	label.scale = Vector2(0.9, 0.9)
+	rank_tiny.play()
 
 	var tween := create_tween()
 	tween.set_parallel(true)

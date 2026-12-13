@@ -583,8 +583,11 @@ theme_override_fonts/font = ExtResource("6_p4axp")
 [node name="StyleMeter" type="Control" parent="HUD" unique_id=606496672]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -55.0
+offset_top = 5.0
+offset_right = -15.0
+offset_bottom = 45.0
+scale = Vector2(0.45, 0.45)
 
 [node name="Base" type="TextureRect" parent="HUD/StyleMeter" unique_id=1112668456]
 layout_mode = 0
@@ -594,11 +597,12 @@ texture = ExtResource("11_54ljm")
 
 [node name="RankText" type="Label" parent="HUD/StyleMeter" unique_id=474344922]
 layout_mode = 0
-offset_left = 23.0
-offset_top = 7.0
-offset_right = 63.0
-offset_bottom = 30.0
+offset_left = 212.0
+offset_top = 51.0
+offset_right = 355.0
+offset_bottom = 210.0
 theme_override_fonts/font = ExtResource("12_54ljm")
+theme_override_font_sizes/font_size = 180
 
 [node name="RankProgress" type="ProgressBar" parent="HUD/StyleMeter" unique_id=602395529]
 z_index = 1
@@ -616,21 +620,22 @@ show_percentage = false
 
 [node name="RankName" type="Label" parent="HUD/StyleMeter" unique_id=986083309]
 layout_mode = 0
-offset_left = 387.0
-offset_top = 99.0
-offset_right = 655.0
-offset_bottom = 149.0
+offset_left = 349.0
+offset_top = 98.0
+offset_right = 617.0
+offset_bottom = 148.0
 theme_override_fonts/font = ExtResource("12_54ljm")
 theme_override_font_sizes/font_size = 32
 text = "DEPORTED"
 
 [node name="Multiplier" type="Label" parent="HUD/StyleMeter" unique_id=496115218]
 layout_mode = 0
-offset_left = 388.99997
-offset_top = 142.0
-offset_right = 531.49994
-offset_bottom = 203.0
+offset_left = 352.0
+offset_top = 141.0
+offset_right = 494.49997
+offset_bottom = 202.0
 scale = Vector2(0.8, 0.8)
+theme_override_colors/font_color = Color(0.44291076, 0.44291076, 0.44291073, 1)
 theme_override_fonts/font = ExtResource("12_54ljm")
 theme_override_font_sizes/font_size = 32
 text = "X 2.0
@@ -638,16 +643,16 @@ text = "X 2.0
 
 [node name="ActionHistory" type="VBoxContainer" parent="HUD/StyleMeter" unique_id=1407324172]
 layout_mode = 0
-offset_left = 207.00002
-offset_top = 353.0
-offset_right = 624.7778
-offset_bottom = 759.6666
-scale = Vector2(0.9, 0.9)
+offset_left = 235.55554
+offset_top = 355.55554
+offset_right = 653.3334
+offset_bottom = 762.22217
+scale = Vector2(0.7, 0.8)
 theme_override_constants/separation = 32
 
 [node name="Action1" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=571081201]
 layout_mode = 2
-theme_override_constants/separation = 256
+theme_override_constants/separation = 16
 
 [node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action1" unique_id=2054408738]
 layout_mode = 2
@@ -661,7 +666,7 @@ theme_override_font_sizes/font_size = 32
 
 [node name="Action2" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=592236452]
 layout_mode = 2
-theme_override_constants/separation = 256
+theme_override_constants/separation = 16
 
 [node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action2" unique_id=1531292054]
 layout_mode = 2
@@ -675,7 +680,7 @@ theme_override_font_sizes/font_size = 32
 
 [node name="Action3" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=937976673]
 layout_mode = 2
-theme_override_constants/separation = 256
+theme_override_constants/separation = 16
 
 [node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action3" unique_id=793484297]
 layout_mode = 2
@@ -689,7 +694,7 @@ theme_override_font_sizes/font_size = 32
 
 [node name="Action4" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=1675057901]
 layout_mode = 2
-theme_override_constants/separation = 256
+theme_override_constants/separation = 16
 
 [node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action4" unique_id=702429829]
 layout_mode = 2
@@ -703,7 +708,7 @@ theme_override_font_sizes/font_size = 32
 
 [node name="Action5" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=1766096409]
 layout_mode = 2
-theme_override_constants/separation = 256
+theme_override_constants/separation = 16
 
 [node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action5" unique_id=595833763]
 layout_mode = 2
