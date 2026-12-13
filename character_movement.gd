@@ -115,7 +115,7 @@ extends CharacterBody2D
 @onready var aim_arrow : Sprite2D = $AimPivot/AimArrow
 @onready var attack_detector = $AttackDetector
 @onready var style_hud = $HUD/StyleMeter
-@onready var rank_image = $HUD/StyleMeter/RankImage
+@onready var rank_image = $HUD/StyleMeter/RankLabel
 @onready var rank_name = $HUD/StyleMeter/RankName
 @onready var multiplier_label = $HUD/StyleMeter/Multiplier
 @onready var rank_progress = $HUD/StyleMeter/RankProgress

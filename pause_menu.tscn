@@ -67,7 +67,6 @@ bg_color = Color(0.6039216, 0.5529412, 0.84705883, 0)
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=481823705]
 script = ExtResource("1_hdmo1")
-main_menu_path = "uid://ck815kbi1jm5j"
 
 [node name="Background" type="ColorRect" parent="." unique_id=846015809]
 visibility_layer = 512
@@ -208,28 +207,6 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_7qvy3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_udgxo")
 text = "VIDEO"
 
-[node name="GameplayButton" type="Button" parent="Background/Menu/Panel/SettingsContent" unique_id=317865068]
-layout_mode = 2
-theme_override_colors/font_hover_color = Color(0.67058825, 0.64705884, 0.8784314, 1)
-theme_override_fonts/font = ExtResource("2_nwcfo")
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxEmpty_1meuf")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_fijrc")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_7qvy3")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_udgxo")
-text = "GAMEPLAY"
-
-[node name="ControlsButton" type="Button" parent="Background/Menu/Panel/SettingsContent" unique_id=1836942248]
-layout_mode = 2
-theme_override_colors/font_hover_color = Color(0.67058825, 0.64705884, 0.8784314, 1)
-theme_override_fonts/font = ExtResource("2_nwcfo")
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxEmpty_1meuf")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_fijrc")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_7qvy3")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_udgxo")
-text = "CONTROLS"
-
 [node name="BackButton" type="Button" parent="Background/Menu/Panel/SettingsContent" unique_id=356627715]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7196774, 0.7033978, 0.70747906, 1)
@@ -310,6 +287,9 @@ text = "DISPLAY                                   "
 
 [node name="DisplayOption" type="OptionButton" parent="Background/Menu/Panel/VideoContent/DisplayMode" unique_id=584975031]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.92047936, 0.8416974, 0.9623038, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
 
 [node name="Resolution" type="HBoxContainer" parent="Background/Menu/Panel/VideoContent" unique_id=910609613]
 layout_mode = 2
@@ -322,6 +302,8 @@ text = "RESOLUTION                           "
 
 [node name="ResolutionButton" type="OptionButton" parent="Background/Menu/Panel/VideoContent/Resolution" unique_id=979521955]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
 
 [node name="VSync" type="HBoxContainer" parent="Background/Menu/Panel/VideoContent" unique_id=1427216152]
 layout_mode = 2
@@ -334,6 +316,15 @@ text = "VSYNC                                      "
 
 [node name="VSyncToggle" type="CheckButton" parent="Background/Menu/Panel/VideoContent/VSync" unique_id=543046516]
 layout_mode = 2
+theme_override_colors/icon_normal_color = Color(0.94303936, 0.8905731, 0.98561186, 1)
+theme_override_colors/icon_focus_color = Color(0.9572622, 0.8447447, 0.9745707, 1)
+theme_override_colors/icon_pressed_color = Color(0.9693056, 0.8285489, 0.926222, 1)
+theme_override_colors/icon_hover_color = Color(0.7914179, 0.642878, 0.7955229, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.7243457, 0.48936284, 0.844145, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+theme_override_colors/button_checked_color = Color(0.60784316, 1, 1, 1)
+theme_override_colors/button_unchecked_color = Color(0.8830623, 0.63792586, 0.8634316, 1)
 
 [node name="FPSCoounter" type="HBoxContainer" parent="Background/Menu/Panel/VideoContent" unique_id=1547123043]
 layout_mode = 2
@@ -346,6 +337,15 @@ text = "FPS COUNTER                         "
 
 [node name="FPSToggle" type="CheckButton" parent="Background/Menu/Panel/VideoContent/FPSCoounter" unique_id=1631555107]
 layout_mode = 2
+theme_override_colors/icon_normal_color = Color(0.94303936, 0.8905731, 0.98561186, 1)
+theme_override_colors/icon_focus_color = Color(0.9572622, 0.8447447, 0.9745707, 1)
+theme_override_colors/icon_pressed_color = Color(0.9693056, 0.8285489, 0.926222, 1)
+theme_override_colors/icon_hover_color = Color(0.7914179, 0.642878, 0.7955229, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.7243457, 0.48936284, 0.844145, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+theme_override_colors/button_checked_color = Color(0.60784316, 1, 1, 1)
+theme_override_colors/button_unchecked_color = Color(0.8830623, 0.63792586, 0.8634316, 1)
 
 [node name="ScreenShake" type="HBoxContainer" parent="Background/Menu/Panel/VideoContent" unique_id=197275670]
 layout_mode = 2
@@ -358,6 +358,15 @@ text = "SCREENSHAKE                       "
 
 [node name="ShakeToggle" type="CheckButton" parent="Background/Menu/Panel/VideoContent/ScreenShake" unique_id=1389827052]
 layout_mode = 2
+theme_override_colors/icon_normal_color = Color(0.94303936, 0.8905731, 0.98561186, 1)
+theme_override_colors/icon_focus_color = Color(0.9572622, 0.8447447, 0.9745707, 1)
+theme_override_colors/icon_pressed_color = Color(0.9693056, 0.8285489, 0.926222, 1)
+theme_override_colors/icon_hover_color = Color(0.7914179, 0.642878, 0.7955229, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.7243457, 0.48936284, 0.844145, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 32
+theme_override_colors/button_checked_color = Color(0.60784316, 1, 1, 1)
+theme_override_colors/button_unchecked_color = Color(0.8830623, 0.63792586, 0.8634316, 1)
 
 [node name="BackButton" type="Button" parent="Background/Menu/Panel/VideoContent" unique_id=1672913794]
 layout_mode = 2

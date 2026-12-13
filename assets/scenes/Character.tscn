@@ -9,11 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://lu45k7ktp3d" path="res://assets/scenes/areas/okokok.png" id="5_g7f4q"]
 [ext_resource type="Texture2D" uid="uid://dv0rxyi5jpo2n" path="res://assets/Sprite-0005-export.png" id="5_p4axp"]
 [ext_resource type="FontFile" uid="uid://dhbhtfs6f45fn" path="res://assets/scenes/Daydream DEMO.otf" id="6_p4axp"]
-[ext_resource type="Texture2D" uid="uid://50nfcjb0q1ws" path="res://assets/score-export.png" id="7_cbjs6"]
-[ext_resource type="Texture2D" uid="uid://dy45wxadktwqk" path="res://assets/scoreboardpngs/DRANK.png" id="8_pwykn"]
 [ext_resource type="AudioStream" uid="uid://c2mpvlmt52o5c" path="res://assets/sounds/functionales/Untitled.wav" id="9_m2bhs"]
 [ext_resource type="AudioStream" uid="uid://w1knqrhvvebl" path="res://assets/sounds/functionales/jump.wav" id="9_m7bav"]
 [ext_resource type="AudioStream" uid="uid://bqdtnpdnb5yrh" path="res://assets/sounds/functionales/landing.wav" id="10_x73ik"]
+[ext_resource type="Texture2D" uid="uid://cdf3jy6pt20f8" path="res://realstyle.png" id="11_54ljm"]
+[ext_resource type="FontFile" uid="uid://b5fm3iymuwvua" path="res://assets/scenes/areas/VCR_OSD_MONO_1.001.ttf" id="12_54ljm"]
 [ext_resource type="AudioStream" uid="uid://bce5mnb6gkbow" path="res://assets/sounds/functionales/DASH.wav" id="12_x73ik"]
 [ext_resource type="AudioStream" uid="uid://edfhxd88oenh" path="res://assets/sounds/functionales/explosion.mp3" id="13_pc1lf"]
 [ext_resource type="Script" uid="uid://ywuspcssn01e" path="res://assets/scenes/sprite_2d.gd" id="14_n48yd"]
@@ -532,120 +532,10 @@ radius = 18.110771
 [node name="Character" type="CharacterBody2D" unique_id=1191364296 groups=["player"]]
 collision_mask = 9
 script = ExtResource("1_1uebw")
-acceleration = null
-air_acceleration = null
-friction = null
-air_friction = null
-max_speed = null
-jump_force = null
 gravity = 1200.0
-coyote_time = null
-void_death_y = null
-jump_buffer_time = null
-slope_gravity_scale = null
-slope_friction = null
-slope_launch_boost = null
-bhop_window = null
-bhop_min_speed = null
-perfect_bhop_window = null
-perfect_bhop_bonus = null
-good_bhop_bonus = null
-bhop_chain_bonus = null
-bhop_max_chain = null
-bhop_speed_cap = null
-wall_bounce_momentum_loss = null
-wall_bounce_vertical_loss = null
-rank_bar_fill_speed = null
-style_multiplier_gain = null
-style_multiplier_loss = null
-style_multiplier_max = null
-style_multiplier_min = null
-cannon_travel_speed = null
 landing_dust_scene = ExtResource("17_mh243")
 jump_dust_scene = ExtResource("3_wri7u")
 walk_dust_scene = ExtResource("4_xr4oi")
-walk_dust_interval_slow = null
-walk_dust_intervaL_fast = null
-dive_start_speed = null
-dive_max_speed = null
-dive_acceleration = null
-dive_down_acceleration = null
-dive_horizontal_acceleration = null
-dive_min_control = null
-dive_control_speed = null
-dive_horizontal_drag = null
-dive_bounce_base = null
-dive_bounce_speed_bonus = null
-dive_horizontal_nudge = null
-dive_bounce_duration = null
-dive_rocket_speed = null
-dive_rocket_cooldown = null
-dash_speed = null
-recovery_dash_speed = null
-dash_min_drag = null
-dash_max_drag = null
-dash_bonus = null
-dash_lock_time = null
-wall_bounce_detection_distance = null
-wall_bounce_force = null
-wall_bounce_horizontal_force = null
-landing_squash_amount = null
-landing_squash_recovery = null
-jump_stretch_amount = null
-jump_stretch_recovery = null
-rebound_min_speed = null
-rebound_perfect_window = null
-rebound_good_window = null
-rebound_perfect_force = null
-rebound_good_force = null
-rebound_perfect_momentum = null
-rebound_good_momentum = null
-trip_speed_keep = null
-trip_speed_3_time = null
-trip_speed_4_time = null
-trip_dash_speed = null
-trip_slide_speed = null
-trip_slide_duration = null
-recovery_window = null
-trip_speed_5_time = null
-trip_dash_boost_time = null
-boost_deceleration = null
-air_slide_gravity_multiplier = null
-slide_friction = null
-slide_acceleration = null
-jump_hold_force = null
-max_jump_hold_time = null
-speed_jump_bonus = null
-minimum_trip_fall = null
-minimum_trip_speed = null
-dash_aim_time_scale = null
-turn_acceleration = null
-air_turn_acceleration = null
-afterimage_min_speed = null
-afterimage_interval = null
-slide_particle_interval = null
-slide_particle_min_speed = null
-wall_jump_force = null
-wall_jump_horizontal_force = null
-wall_climb_force = null
-wall_climb_horizontal_force = null
-wall_momentum_bonus = null
-max_wall_climbs = null
-wall_dash_vertical_force = null
-wall_dash_horizontal_force = null
-footstep_interval_fast = null
-footstep_interval_slow = null
-dash_hit_damage = null
-fallslide_damage = null
-ram_stage_3_damage = null
-ram_stage_4_damage = null
-ram_stage_5_damage = null
-dash_hit_bounce = null
-fallslide_bounce_x = null
-fallslide_bounce_y = null
-ram_knockback = null
-dash_pull_animation = null
-dash_pull_stretch = null
 
 [node name="AimPivot" type="Node2D" parent="." unique_id=444036504]
 
@@ -696,112 +586,134 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="Base" type="TextureRect" parent="HUD/StyleMeter" unique_id=1112668456]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("11_54ljm")
+
+[node name="RankText" type="Label" parent="HUD/StyleMeter" unique_id=474344922]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 7.0
+offset_right = 63.0
+offset_bottom = 30.0
+theme_override_fonts/font = ExtResource("12_54ljm")
+
 [node name="RankProgress" type="ProgressBar" parent="HUD/StyleMeter" unique_id=602395529]
 z_index = 1
 layout_mode = 0
-offset_left = 8.0
-offset_top = 187.0
-offset_right = 386.0
-offset_bottom = 209.0
+offset_left = 196.0
+offset_top = 222.0
+offset_right = 926.0
+offset_bottom = 284.0
 scale = Vector2(0.5, 0.5)
-theme_override_colors/font_color = Color(0.9959597, 0.7311417, 0.77950925, 1)
-theme_override_colors/font_outline_color = Color(0.55933917, 0.4075964, 0.38936508, 1)
+theme_override_colors/font_color = Color(0.7413856, 0.13636652, 0.23088196, 1)
+theme_override_colors/font_outline_color = Color(0.9126751, 0.32094306, 0.45831037, 1)
 theme_override_styles/background = SubResource("StyleBoxFlat_pwykn")
 value = 75.0
 show_percentage = false
 
-[node name="Base" type="TextureRect" parent="HUD/StyleMeter" unique_id=701000020]
-layout_mode = 0
-offset_top = 79.0
-offset_right = 512.0
-offset_bottom = 739.0
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("7_cbjs6")
-
-[node name="RankImage" type="TextureRect" parent="HUD/StyleMeter" unique_id=2008147240]
-layout_mode = 0
-offset_top = 80.0
-offset_right = 256.0
-offset_bottom = 336.0
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("8_pwykn")
-
 [node name="RankName" type="Label" parent="HUD/StyleMeter" unique_id=986083309]
 layout_mode = 0
-offset_left = 90.0
-offset_top = 107.0
-offset_right = 174.0
-offset_bottom = 130.0
+offset_left = 387.0
+offset_top = 99.0
+offset_right = 655.0
+offset_bottom = 149.0
+theme_override_fonts/font = ExtResource("12_54ljm")
+theme_override_font_sizes/font_size = 32
 text = "DEPORTED"
 
 [node name="Multiplier" type="Label" parent="HUD/StyleMeter" unique_id=496115218]
 layout_mode = 0
-offset_left = 90.0
-offset_top = 135.0
-offset_right = 130.0
-offset_bottom = 184.0
+offset_left = 388.99997
+offset_top = 142.0
+offset_right = 531.49994
+offset_bottom = 203.0
 scale = Vector2(0.8, 0.8)
+theme_override_fonts/font = ExtResource("12_54ljm")
+theme_override_font_sizes/font_size = 32
 text = "X 2.0
 "
 
 [node name="ActionHistory" type="VBoxContainer" parent="HUD/StyleMeter" unique_id=1407324172]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 220.0
-offset_right = 60.0
-offset_bottom = 351.0
+offset_left = 207.00002
+offset_top = 353.0
+offset_right = 624.7778
+offset_bottom = 759.6666
 scale = Vector2(0.9, 0.9)
-theme_override_constants/separation = 1
+theme_override_constants/separation = 32
 
 [node name="Action1" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=571081201]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 256
 
 [node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action1" unique_id=2054408738]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("12_54ljm")
+theme_override_font_sizes/font_size = 32
 
 [node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action1" unique_id=627491823]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("12_54ljm")
+theme_override_font_sizes/font_size = 32
 
 [node name="Action2" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=592236452]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 256
 
 [node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action2" unique_id=1531292054]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("12_54ljm")
+theme_override_font_sizes/font_size = 32
 
 [node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action2" unique_id=50787620]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("12_54ljm")
+theme_override_font_sizes/font_size = 32
 
 [node name="Action3" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=937976673]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 256
 
 [node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action3" unique_id=793484297]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("12_54ljm")
+theme_override_font_sizes/font_size = 32
 
 [node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action3" unique_id=445379534]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("12_54ljm")
+theme_override_font_sizes/font_size = 32
 
 [node name="Action4" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=1675057901]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 256
 
 [node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action4" unique_id=702429829]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("12_54ljm")
+theme_override_font_sizes/font_size = 32
 
 [node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action4" unique_id=1355864548]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("12_54ljm")
+theme_override_font_sizes/font_size = 32
 
 [node name="Action5" type="HBoxContainer" parent="HUD/StyleMeter/ActionHistory" unique_id=1766096409]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 256
 
 [node name="ActionName" type="Label" parent="HUD/StyleMeter/ActionHistory/Action5" unique_id=595833763]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("12_54ljm")
+theme_override_font_sizes/font_size = 32
 
 [node name="ActionPoints" type="Label" parent="HUD/StyleMeter/ActionHistory/Action5" unique_id=1410255855]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("12_54ljm")
+theme_override_font_sizes/font_size = 32
 
 [node name="ActionPoints" type="Label" parent="." unique_id=632607558]
 custom_minimum_size = Vector2(-600, 0)
@@ -839,6 +751,7 @@ stream = ExtResource("13_pc1lf")
 script = ExtResource("14_n48yd")
 
 [node name="HitstopEffect" parent="." unique_id=992244989 instance=ExtResource("16_twxfg")]
+visible = false
 
 [node name="TripSlideSound" type="AudioStreamPlayer2D" parent="." unique_id=1881278926]
 

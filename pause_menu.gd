@@ -198,3 +198,5 @@ func change_screen_shake(enabled: bool) -> void:
 func _process(_delta: float) -> void:
 	if fps_enabled:
 		fps_display.text = "FPS: " + str(Engine.get_frames_per_second())
+		
+		
