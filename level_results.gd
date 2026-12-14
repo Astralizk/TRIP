@@ -175,16 +175,15 @@ func play_reveal(final_score: int) -> void:
 		"scale",
 		Vector2.ONE,
 		0.12
-	)
+	) 
 	rank_stomp.play()
 
 	await rank_tween.finished
 	await reveal_label(rank_name) 
 
-
 func reveal_label(label: Label) -> void:
 	var original_position := label.position
-
+	
 	label.modulate.a = 0.0
 	label.position = original_position + Vector2(0, 10)
 	label.scale = Vector2(0.9, 0.9)

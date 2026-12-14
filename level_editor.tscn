@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://t82a0rtk0wc8"]
+
+[ext_resource type="Script" uid="uid://8ulq5xnqsgr1" path="res://grid.gd" id="1_qnyfc"]
+[ext_resource type="Script" uid="uid://c0r6ur0pn73o5" path="res://editor_camera.gd" id="2_cjwyt"]
+
+[node name="LevelEditor" type="Node2D" unique_id=432223733]
+
+[node name="Grid" type="Node2D" parent="." unique_id=112361612]
+script = ExtResource("1_qnyfc")
+
+[node name="World" type="Node2D" parent="." unique_id=694020434]
+
+[node name="EditorCamera" type="Camera2D" parent="." unique_id=1139846880]
+script = ExtResource("2_cjwyt")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1548026694]
