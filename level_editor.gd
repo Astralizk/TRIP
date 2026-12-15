@@ -11,6 +11,10 @@ var current_tool := "paint"
 var is_selecting := false
 var selected_cells: Array[Vector2i] = []
 var selection_start := Vector2.ZERO
+var clipboard: Array = []
+var is_moving := false
+var move_start_cell := Vector2i.ZERO
+var moving_tiles: Array = []
 
 func _ready():
 	var tile_set = tile_map.tile_set
@@ -35,7 +39,14 @@ func _ready():
 
 				tile_selector.add_item(item_name)
 
-
+func begin_move():
+	moving_tiles.clear()
+	
+	for cell in selected_cells:
+		moving_tiles.append({"cell": cell, "source_id": tile_map.get_cell_source_id(0, cell), "atlas_coords": tile_map.get_cell_atlas_coords(0, cell), "alternative": tile_map.get_cell_alternative_tile(0, cell)})
+		
+	move_start_cell = tile_map.local_to_map(tile_map.to_local(get_global_mouse_position()))
+	is_moving = true
 func _on_tile_selector_item_selected(index: int) -> void:
 	var tile_set = tile_map.tile_set
 	var current_index := 0
@@ -58,20 +69,32 @@ func _unhandled_input(event):
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
 				if current_tool == "select":
-					start_selection()
+					var mouse_position = tile_map.to_local(get_global_mouse_position())
+					var cell = tile_map.local_to_map(mouse_position)
+					
+					if selected_cells.has(cell):
+						begin_move()
+					else:
+						start_selection()
 				else:
 					use_tool()
+					
 			else:
-				if is_selecting:
+				if is_moving:
+					finish_move()
+				elif is_selecting:
 					finish_selection()
 					
 	elif event is InputEventMouseMotion:
-			if is_selecting:
-				var mouse_position = tile_map.to_local(get_global_mouse_position())
-				selection_highlight.update_selection(mouse_position)
-				
-			elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-				use_tool()
+		if is_moving:
+			update_move()
+		
+		elif is_selecting:
+			var mouse_position = tile_map.to_local(get_global_mouse_position())
+			selection_highlight.update_selection(mouse_position)
+			
+		elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			use_tool()
 func use_tool():
 	match current_tool:
 		"paint":
@@ -137,10 +160,42 @@ func finish_selection():
 				selected_cells.append(cell)
 
 	selection_highlight.finish_selection()
+	selection_highlight.set_selected_cells(selected_cells)
 
 	print("SELECTED CELLS: ", selected_cells)
 	print("TOTAL SELECTED: ", selected_cells.size())
 
+func update_move():
+	var mouse_position = tile_map.to_local(get_global_mouse_position())
+	var current_cell = tile_map.local_to_map(mouse_position)
+	var offset = current_cell - move_start_cell
+	
+	var new_cells: Array[Vector2i] = []
+	for tile in moving_tiles:
+		new_cells.append(tile["cell"] + offset)
+		
+	selection_highlight.set_selected_cells(new_cells)
+	
+func finish_move():
+	var mouse_position = tile_map.to_local(get_global_mouse_position())
+	var current_cell = tile_map.local_to_map(mouse_position)
+	var offset = current_cell - move_start_cell
+	
+	for tile in moving_tiles:
+		tile_map.erase_cell(0, tile["cell"])
+		
+	selected_cells.clear()
+	
+	for tile in moving_tiles:
+		var new_cell = tile["cell"] + offset
+		
+		tile_map.set_cell(0, new_cell, tile["source_id"], tile["atlas_coords"], tile["alternative"])
+		selected_cells.append(new_cell)
+		
+	moving_tiles.clear()
+	is_moving = false
+	
+	selection_highlight.set_selected_cells(selected_cells)
 func _on_erase_button_pressed() -> void:
 	current_tool = "erase"
 	print("TOOL: ERASE")
@@ -154,3 +209,53 @@ func _on_paint_button_pressed() -> void:
 func _on_select_button_pressed() -> void:
 	current_tool = "select"
 	print("TOOL: SELECT")
+	
+func _input(event):
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_DELETE:
+			delete_selection()
+			
+		elif event.keycode == KEY_ESCAPE:
+			selected_cells.clear()
+			selection_highlight.clear_selection()
+			
+		elif event.ctrl_pressed and event.keycode == KEY_C:
+			copy_selection()
+			
+		elif event.ctrl_pressed and event.keycode == KEY_V:
+			paste_selection()
+
+func delete_selection():
+	for cell in selected_cells:
+		tile_map.erase_cell(0, cell)
+		
+	selected_cells.clear()
+	selection_highlight.clear_selection()
+	
+func copy_selection():
+	if selected_cells.is_empty():
+		return
+	clipboard.clear()
+	
+	for cell in selected_cells:
+		var source_id = tile_map.get_cell_source_id(0, cell)
+		var atlas_coords = tile_map.get_cell_atlas_coords(0, cell)
+		var alternative = tile_map.get_cell_alternative_tile(0, cell)
+		
+		clipboard.append({"offset": cell - selected_cells[0], "source_id": source_id, "atlas_coords": atlas_coords, "alternative": alternative})
+		
+func paste_selection():
+	if clipboard.is_empty():
+		return
+		
+	var mouse_position = tile_map.to_local(get_global_mouse_position())
+	var target_cell = tile_map.local_to_map(mouse_position)
+	
+	selected_cells.clear()
+	
+	for tile in clipboard:
+		var cell = target_cell + tile["offset"]
+		tile_map.set_cell(0, cell, tile["source_id"], tile["atlas_coords"], tile["alternative"])
+		selected_cells.append(cell)
+		
+	selection_highlight.set_selected_cells(selected_cells)
