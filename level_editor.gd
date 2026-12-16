@@ -259,3 +259,63 @@ func paste_selection():
 		selected_cells.append(cell)
 		
 	selection_highlight.set_selected_cells(selected_cells)
+
+func save_level():
+	var level_data = {"tiles": []}
+	
+	for cell in tile_map.get_used_cells(0): 
+		level_data["tiles"].append({
+			"x": cell.x,
+			"y": cell.y,
+			"source_id": tile_map.get_cell_source_id(0, cell),
+			"atlas_x": tile_map.get_cell_atlas_coords(0, cell).x,
+			"atlas_y": tile_map.get_cell_atlas_coords(0, cell).y,
+			"alternative": tile_map.get_cell_alternative_tile(0, cell)
+		})
+		
+	var file = FileAccess.open("user://level_1.json", FileAccess.WRITE)
+	if file == null:
+		print("save failed :<")
+		return
+		
+	file.store_string(JSON.stringify(level_data))
+	print("level saved :>")
+	
+func load_level():
+	if not FileAccess.file_exists("user://level_1.json"):
+		print("no save dlevel founddd :<")
+		return
+		
+	var file = FileAccess.open("user://level_1.json", FileAccess.READ)
+	var level_data = JSON.parse_string(file.get_as_text())
+	if typeof(level_data) != TYPE_DICTIONARY:
+		print("inavlidddd its invaliddd")
+		return
+		
+	if not level_data.has("tiles"):
+		print("invalid level DATA gng")
+		return
+		
+	for cell in tile_map.get_used_cells(0):
+		tile_map.erase_cell(0, cell)
+		
+	for tile in level_data["tiles"]:
+		var cell = Vector2i(tile['x'], tile["y"])
+		var atlas_coords = Vector2i(tile["atlas_x"], tile["atlas_y"])
+		
+		tile_map.set_cell(0, cell, tile["source_id"], atlas_coords, tile["alternative"])
+		
+	selected_cells.clear()
+	selection_highlight.clear_selection()
+	
+	print("level got loaded YTIPPIE YTIPAYAY AYAYYYYY")
+	
+	
+
+func _on_save_button_pressed():
+	save_level()
+
+
+func _on_load_button_pressed():
+	load_level()
+	
