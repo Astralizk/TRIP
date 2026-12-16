@@ -15,6 +15,9 @@ var clipboard: Array = []
 var is_moving := false
 var move_start_cell := Vector2i.ZERO
 var moving_tiles: Array = []
+var undo_stack: Array = []
+var redo_stack: Array = []
+var is_drawing := false
 
 func _ready():
 	var tile_set = tile_map.tile_set
@@ -77,9 +80,11 @@ func _unhandled_input(event):
 					else:
 						start_selection()
 				else:
-					use_tool()
-					
+						save_undo_state()
+						is_drawing = true
+						use_tool()
 			else:
+				is_drawing = false
 				if is_moving:
 					finish_move()
 				elif is_selecting:
@@ -93,8 +98,9 @@ func _unhandled_input(event):
 			var mouse_position = tile_map.to_local(get_global_mouse_position())
 			selection_highlight.update_selection(mouse_position)
 			
-		elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		elif is_drawing:
 			use_tool()
+			
 func use_tool():
 	match current_tool:
 		"paint":
@@ -121,7 +127,7 @@ func paint_tile():
 func erase_tile():
 	var mouse_position = tile_map.to_local(get_global_mouse_position())
 	var cell = tile_map.local_to_map(mouse_position)
-
+	
 	tile_map.erase_cell(0, cell)
 
 func start_selection():
@@ -181,9 +187,11 @@ func finish_move():
 	var current_cell = tile_map.local_to_map(mouse_position)
 	var offset = current_cell - move_start_cell
 	
+	save_undo_state()
+	
 	for tile in moving_tiles:
 		tile_map.erase_cell(0, tile["cell"])
-		
+	
 	selected_cells.clear()
 	
 	for tile in moving_tiles:
@@ -224,8 +232,14 @@ func _input(event):
 			
 		elif event.ctrl_pressed and event.keycode == KEY_V:
 			paste_selection()
-
+			
+		elif event.ctrl_pressed and event.keycode == KEY_Z:
+			undo()
+			
+		elif event.ctrl_pressed and event.keycode == KEY_Y:
+			redo()
 func delete_selection():
+	save_undo_state()
 	for cell in selected_cells:
 		tile_map.erase_cell(0, cell)
 		
@@ -248,6 +262,7 @@ func paste_selection():
 	if clipboard.is_empty():
 		return
 		
+	save_undo_state()
 	var mouse_position = tile_map.to_local(get_global_mouse_position())
 	var target_cell = tile_map.local_to_map(mouse_position)
 	
@@ -260,6 +275,56 @@ func paste_selection():
 		
 	selection_highlight.set_selected_cells(selected_cells)
 
+func save_undo_state():
+	var snapshot = {}
+	
+	for cell in tile_map.get_used_cells(0):
+		snapshot[cell] = {
+			"source_id": tile_map.get_cell_source_id(0, cell),
+			"atlas_coords": tile_map.get_cell_atlas_coords(0, cell),
+			"alternative": tile_map.get_cell_alternative_tile(0, cell)
+		}
+	undo_stack.append(snapshot)
+	redo_stack.clear()
+	
+func restore_state(snapshot: Dictionary):
+	for cell in tile_map.get_used_cells(0):
+		tile_map.erase_cell(0, cell)
+		
+	for cell in snapshot:
+		var tile = snapshot[cell]
+		tile_map.set_cell(0, cell, tile["source_id"], tile["atlas_coords"], tile["alternative"])
+	
+	selected_cells.clear()
+	selection_highlight.clear_selection() 
+func undo():
+	if undo_stack.is_empty():
+		return
+		
+	var current_state = {}
+	for cell in tile_map.get_used_cells(0):
+		current_state[cell] = {"source_id": tile_map.get_cell_source_id(0, cell), "atlas_coords": tile_map.get_cell_atlas_coords(0, cell), "alternative": tile_map.get_cell_alternative_tile(0, cell)}
+		
+	redo_stack.append(current_state)
+		
+	var previous_state = undo_stack.pop_back()
+	restore_state(previous_state)
+		
+func redo():
+	if redo_stack.is_empty():
+		return
+		
+	var current_state = {}
+	for cell in tile_map.get_used_cells(0):
+		current_state[cell] = {
+			"source_id": tile_map.get_cell_source_id(0, cell),
+			"atlas_coords": tile_map.get_cell_atlas_coords(0, cell),
+			"alternative": tile_map.get_cell_alternative_tile(0, cell)
+		}
+		
+	undo_stack.append(current_state)
+	var next_state = redo_stack.pop_back()
+	restore_state(next_state)
 func save_level():
 	var level_data = {"tiles": []}
 	
