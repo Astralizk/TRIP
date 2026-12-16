@@ -360,7 +360,8 @@ func load_level():
 	if not level_data.has("tiles"):
 		print("invalid level DATA gng")
 		return
-		
+	
+	save_undo_state()
 	for cell in tile_map.get_used_cells(0):
 		tile_map.erase_cell(0, cell)
 		
@@ -384,3 +385,8 @@ func _on_save_button_pressed():
 func _on_load_button_pressed():
 	load_level()
 	
+
+
+func _on_play_button_pressed():
+	save_level()
+	get_tree().change_scene_to_file("res://assets/scenes/areas/testing_area_for_testing_stuff.tscn")
