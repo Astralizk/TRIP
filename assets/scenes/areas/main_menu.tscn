@@ -1,7 +1,29 @@
 [gd_scene format=3 uid="uid://ck815kbi1jm5j"]
 
 [ext_resource type="Script" uid="uid://cxaij1b3eiyk4" path="res://assets/scenes/areas/main_menu.gd" id="1_ntxeb"]
-[ext_resource type="Texture2D" uid="uid://clvx54kqf4sg6" path="res://assets/scenes/areas/menu.png" id="1_vy81e"]
+[ext_resource type="Texture2D" uid="uid://dg51qk0jhufy1" path="res://actualmeu.png" id="2_ntxeb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2td16"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1b4qt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2qc1c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ha3oo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eotlu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w5vje"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3ojur"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_by2np"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6h2x4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t8urr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ongrl"]
 
 [node name="MainMenu" type="Control" unique_id=1302554408]
 layout_mode = 3
@@ -20,14 +42,9 @@ anchor_bottom = 1.0
 offset_right = -1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_vy81e")
+texture = ExtResource("2_ntxeb")
 expand_mode = 1
 stretch_mode = 5
-
-[node name="BackgroundDecoration" type="Control" parent="." unique_id=19569644]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
 
 [node name="MainContent" type="Control" parent="." unique_id=1462626090]
 anchors_preset = 0
@@ -36,9 +53,21 @@ offset_bottom = 40.0
 
 [node name="PlayButton" type="Button" parent="MainContent" unique_id=1528070885]
 layout_mode = 0
-offset_top = 450.0
-offset_right = 310.0
-offset_bottom = 567.0
+offset_left = 797.0
+offset_top = 317.0
+offset_right = 1182.0
+offset_bottom = 427.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2td16")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_1b4qt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2qc1c")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_ha3oo")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_eotlu")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_w5vje")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_3ojur")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_by2np")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_6h2x4")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_t8urr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ongrl")
 
 [node name="SettingsButton" type="Button" parent="MainContent" unique_id=381918489]
 layout_mode = 0
@@ -46,6 +75,17 @@ offset_left = -7.0
 offset_top = 602.0
 offset_right = 306.0
 offset_bottom = 702.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2td16")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_1b4qt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2qc1c")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_ha3oo")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_eotlu")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_w5vje")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_3ojur")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_by2np")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_6h2x4")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_t8urr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ongrl")
 
 [node name="WarningIcon" type="TextureRect" parent="." unique_id=829943283]
 layout_mode = 0
