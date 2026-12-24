@@ -7,6 +7,53 @@
 [ext_resource type="Script" uid="uid://bdpf4qaw8glgs" path="res://selection_highlight.gd" id="5_u007t"]
 [ext_resource type="Texture2D" uid="uid://bgrpk2mhvh12v" path="res://assets/scenes/areas/Sprite-0002.png" id="5_v0uwa"]
 [ext_resource type="FontFile" uid="uid://b5fm3iymuwvua" path="res://assets/scenes/areas/VCR_OSD_MONO_1.001.ttf" id="7_v0uwa"]
+[ext_resource type="Texture2D" uid="uid://cm42xstbf1knp" path="res://icons/savet.png" id="8_4fccr"]
+[ext_resource type="Texture2D" uid="uid://cu5ovx3asdgao" path="res://icons/loadet.png" id="9_ncwsw"]
+[ext_resource type="Texture2D" uid="uid://df4t3gl0ga5oh" path="res://icons/palyet.png" id="10_kquxn"]
+[ext_resource type="Texture2D" uid="uid://cm72rxn7lyb1d" path="res://icons/addit.png" id="11_5ai1l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v0uwa"]
+bg_color = Color(0.09803922, 0, 0.023529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.14117648, 0.3137255, 1)
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ch18"]
+bg_color = Color(0.09803922, 0, 0.023529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.14117648, 0.3137255, 1)
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfg5o"]
+bg_color = Color(0.09803922, 0, 0.023529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.14117648, 0.3137255, 1)
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hvfrq"]
+bg_color = Color(0.09803922, 0, 0.023529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.14117648, 0.3137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ncwsw"]
+bg_color = Color(0.09803922, 0, 0.023529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.14117648, 0.3137255, 1)
 
 [node name="LevelEditor" type="Node2D" unique_id=432223733]
 script = ExtResource("1_4farl")
@@ -68,31 +115,36 @@ text = "Select"
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_v0uwa")
 theme_override_font_sizes/font_size = 22
+theme_override_icons/icon = ExtResource("8_4fccr")
 text = "Save"
 
 [node name="LoadButton" type="Button" parent="UI/Toolbar/VBoxContainer" unique_id=1520056452]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_v0uwa")
 theme_override_font_sizes/font_size = 22
-text = "Save"
+theme_override_icons/icon = ExtResource("9_ncwsw")
+text = "Load"
 
 [node name="PlayButton" type="Button" parent="UI/Toolbar/VBoxContainer" unique_id=1614408294]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_v0uwa")
 theme_override_font_sizes/font_size = 22
+theme_override_icons/icon = ExtResource("10_kquxn")
 text = "PLAY"
 
 [node name="SpawnButton" type="Button" parent="UI/Toolbar/VBoxContainer" unique_id=726515955]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_v0uwa")
 theme_override_font_sizes/font_size = 22
+theme_override_icons/icon = ExtResource("11_5ai1l")
 text = "Spawn"
 
 [node name="ObjectBrowser" type="PanelContainer" parent="UI" unique_id=1627870947]
 offset_left = 1146.0
 offset_top = 1.0
-offset_right = 1278.0
+offset_right = 1282.0
 offset_bottom = 240.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_v0uwa")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/ObjectBrowser" unique_id=1587200374]
 layout_mode = 2
@@ -104,13 +156,16 @@ text = "Object Browser"
 
 [node name="SearchInput" type="LineEdit" parent="UI/ObjectBrowser/VBoxContainer" unique_id=942103510]
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_0ch18")
 
 [node name="CategoryFilter" type="OptionButton" parent="UI/ObjectBrowser/VBoxContainer" unique_id=1935044599]
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_tfg5o")
 
 [node name="ObjectResults" type="ItemList" parent="UI/ObjectBrowser/VBoxContainer" unique_id=1624143613]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hvfrq")
 
 [node name="HSeparator" type="HSeparator" parent="UI/ObjectBrowser/VBoxContainer" unique_id=441648635]
 layout_mode = 2
@@ -126,15 +181,17 @@ offset_bottom = 143.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ObjectPalette" type="ItemList" parent="UI/ObjectBrowser/VBoxContainer/HSeparator/VBoxContainer" unique_id=1427259039]
-custom_minimum_size = Vector2(0, 100)
-layout_mode = 2
-
 [node name="Label2" type="Label" parent="UI/ObjectBrowser/VBoxContainer/HSeparator/VBoxContainer" unique_id=1025033704]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_v0uwa")
 theme_override_font_sizes/font_size = 22
 text = "PALETTE"
+horizontal_alignment = 1
+
+[node name="ObjectPalette" type="ItemList" parent="UI/ObjectBrowser/VBoxContainer/HSeparator/VBoxContainer" unique_id=1427259039]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncwsw")
 
 [connection signal="pressed" from="UI/Toolbar/VBoxContainer/PaintButton" to="." method="_on_paint_button_pressed"]
 [connection signal="pressed" from="UI/Toolbar/VBoxContainer/EraseButton" to="." method="_on_erase_button_pressed"]
