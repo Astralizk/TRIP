@@ -8,7 +8,7 @@ extends Node2D
 @onready var object_search = $UI/ObjectBrowser/VBoxContainer/SearchInput
 @onready var category_filter = $UI/ObjectBrowser/VBoxContainer/CategoryFilter
 @onready var object_results = $UI/ObjectBrowser/VBoxContainer/ObjectResults
-@onready var object_palette = $UI/ObjectBrowser/VBoxContainer/HSeparator/ObjectPalette
+@onready var object_palette = $UI/ObjectBrowser/VBoxContainer/HSeparator/VBoxContainer/ObjectPalette
 
 var selected_source_id := -1
 var selected_atlas_cords := Vector2i(-1, -1)
@@ -17,6 +17,8 @@ var placing_spawn := false
 var is_selecting := false
 var selected_cells: Array[Vector2i] = []
 var selection_start := Vector2.ZERO
+var selected_objects: Array[Node2D] = []
+var moving_objects: Array = []
 var clipboard: Array = []
 var is_moving := false
 var move_start_cell := Vector2i.ZERO
@@ -81,10 +83,17 @@ func register_tiles():
 				})
 func begin_move():
 	moving_tiles.clear()
+	moving_objects.clear()
 	
 	for cell in selected_cells:
 		moving_tiles.append({"cell": cell, "source_id": tile_map.get_cell_source_id(0, cell), "atlas_coords": tile_map.get_cell_atlas_coords(0, cell), "alternative": tile_map.get_cell_alternative_tile(0, cell)})
-		
+	
+	for obj in selected_objects:
+		if is_instance_valid(obj):
+			moving_objects.append({
+				"object": obj,
+				"position": obj.global_position
+			})
 	move_start_cell = tile_map.local_to_map(tile_map.to_local(get_global_mouse_position()))
 	is_moving = true
 
@@ -241,18 +250,26 @@ func finish_selection():
 	var max_y = maxi(start_cell.y, end_cell.y)
 
 	selected_cells.clear()
-
+	selected_objects.clear()
+	
 	for x in range(min_x, max_x + 1):
 		for y in range(min_y, max_y + 1):
 			var cell = Vector2i(x, y)
 
 			if tile_map.get_cell_source_id(0, cell) != -1:
 				selected_cells.append(cell)
-
+	var top_left = tile_map.to_global(tile_map.map_to_local(Vector2i(min_x, min_y)))
+	var bottom_right = tile_map.to_global(tile_map.map_to_local(Vector2i(max_x + 1, max_y + 1)))
+	var rect = Rect2(top_left, bottom_right - top_left).abs()
+	for obj in placed_objects:
+		if is_instance_valid(obj) and rect.has_point(obj.global_position):
+			selected_objects.append(obj)
+			
 	selection_highlight.finish_selection()
 	selection_highlight.set_selected_cells(selected_cells)
 
 	print("SELECTED CELLS: ", selected_cells)
+	print("SELECTED OBJECTS: ", selected_objects.size())
 	print("TOTAL SELECTED: ", selected_cells.size())
 
 func update_move():
@@ -266,6 +283,12 @@ func update_move():
 		
 	selection_highlight.set_selected_cells(new_cells)
 	
+	var pixel_offset = tile_map.to_global(tile_map.map_to_local(offset)) - tile_map.to_global(tile_map.map_to_local(Vector2i.ZERO))
+	
+	for obj_data in moving_objects:
+		var obj = obj_data["object"]
+		if is_instance_valid(obj):
+			obj.global_position = obj_data["position"] + pixel_offset
 func finish_move():
 	var mouse_position = tile_map.to_local(get_global_mouse_position())
 	var current_cell = tile_map.local_to_map(mouse_position)
@@ -307,7 +330,6 @@ func _input(event):
 		if event.keycode == KEY_DELETE:
 			if is_instance_valid(selected_object_instance):
 				print("deleted object:", selected_object_instance.name)
-				
 				placed_objects.erase(selected_object_instance)
 				selected_object_instance.queue_free()
 				selected_object_instance = null
@@ -336,7 +358,13 @@ func delete_selection():
 	for cell in selected_cells:
 		tile_map.erase_cell(0, cell)
 		
+	for obj in selected_objects:
+		if is_instance_valid(obj):
+			placed_objects.erase(obj)
+			obj.queue_free()
+			
 	selected_cells.clear()
+	selected_objects.clear()
 	selection_highlight.clear_selection()
 	
 func copy_selection():
@@ -382,9 +410,12 @@ func select_object_at_mouse() -> bool:
 		
 		while current != null:
 			if current.is_in_group("editor_objects"):
-				selected_object_instance = current
-				object_move_offset = get_global_mouse_position() - current.global_position
-				is_moving_object = true
+				if selected_objects.has(current):
+					begin_move()
+				else:
+					selected_object_instance = current
+					object_move_offset = get_global_mouse_position() - current.global_position
+					is_moving_object = true
 				
 				selected_cells.clear()
 				selection_highlight.clear_selection()

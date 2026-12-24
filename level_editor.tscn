@@ -6,6 +6,7 @@
 [ext_resource type="TileSet" uid="uid://bd04x3b7do8di" path="res://tile_set_w.tres" id="3_4farl"]
 [ext_resource type="Script" uid="uid://bdpf4qaw8glgs" path="res://selection_highlight.gd" id="5_u007t"]
 [ext_resource type="Texture2D" uid="uid://bgrpk2mhvh12v" path="res://assets/scenes/areas/Sprite-0002.png" id="5_v0uwa"]
+[ext_resource type="FontFile" uid="uid://b5fm3iymuwvua" path="res://assets/scenes/areas/VCR_OSD_MONO_1.001.ttf" id="7_v0uwa"]
 
 [node name="LevelEditor" type="Node2D" unique_id=432223733]
 script = ExtResource("1_4farl")
@@ -38,71 +39,67 @@ anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/Toolbar" unique_id=824249303]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Toolbar" unique_id=355837240]
 layout_mode = 0
-offset_left = 240.0
-offset_top = 676.0
-offset_right = 402.0
-offset_bottom = 716.0
+offset_right = 60.0
+offset_bottom = 460.0
+theme_override_constants/separation = 16
 
-[node name="PaintButton" type="Button" parent="UI/Toolbar/HBoxContainer" unique_id=358479667]
+[node name="PaintButton" type="Button" parent="UI/Toolbar/VBoxContainer" unique_id=358479667]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("7_v0uwa")
+theme_override_font_sizes/font_size = 22
 text = "Paint
 "
 
-[node name="EraseButton" type="Button" parent="UI/Toolbar/HBoxContainer" unique_id=1619172163]
+[node name="EraseButton" type="Button" parent="UI/Toolbar/VBoxContainer" unique_id=1619172163]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("7_v0uwa")
+theme_override_font_sizes/font_size = 22
 text = "Erase"
 
-[node name="SelectButton" type="Button" parent="UI/Toolbar/HBoxContainer" unique_id=1047082506]
+[node name="SelectButton" type="Button" parent="UI/Toolbar/VBoxContainer" unique_id=1047082506]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("7_v0uwa")
+theme_override_font_sizes/font_size = 22
 text = "Select"
 
-[node name="SaveButton" type="Button" parent="UI/Toolbar/HBoxContainer" unique_id=1259527169]
+[node name="SaveButton" type="Button" parent="UI/Toolbar/VBoxContainer" unique_id=1259527169]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("7_v0uwa")
+theme_override_font_sizes/font_size = 22
+text = "Save"
 
-[node name="LoadButton" type="Button" parent="UI/Toolbar/HBoxContainer" unique_id=1520056452]
+[node name="LoadButton" type="Button" parent="UI/Toolbar/VBoxContainer" unique_id=1520056452]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("7_v0uwa")
+theme_override_font_sizes/font_size = 22
+text = "Save"
 
-[node name="PlayButton" type="Button" parent="UI/Toolbar/HBoxContainer" unique_id=1614408294]
+[node name="PlayButton" type="Button" parent="UI/Toolbar/VBoxContainer" unique_id=1614408294]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("7_v0uwa")
+theme_override_font_sizes/font_size = 22
 text = "PLAY"
 
-[node name="SpawnButton" type="Button" parent="UI/Toolbar/HBoxContainer" unique_id=726515955]
+[node name="SpawnButton" type="Button" parent="UI/Toolbar/VBoxContainer" unique_id=726515955]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("7_v0uwa")
+theme_override_font_sizes/font_size = 22
 text = "Spawn"
 
-[node name="TilePalette" type="PanelContainer" parent="UI" unique_id=158366319]
-custom_minimum_size = Vector2(240, 500)
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 1.0
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/TilePalette" unique_id=1441479257]
-layout_mode = 2
-
-[node name="TileSelector" type="ItemList" parent="UI/TilePalette/VBoxContainer" unique_id=490670869]
-custom_minimum_size = Vector2(200, 400)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Label" type="Label" parent="UI/TilePalette/VBoxContainer" unique_id=1533577874]
-layout_mode = 2
-text = "TITLE LIBRARY
-"
-
 [node name="ObjectBrowser" type="PanelContainer" parent="UI" unique_id=1627870947]
-offset_left = 1158.0
-offset_top = 4.0
-offset_right = 1277.0
-offset_bottom = 243.0
+offset_left = 1146.0
+offset_top = 1.0
+offset_right = 1278.0
+offset_bottom = 240.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/ObjectBrowser" unique_id=1587200374]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="UI/ObjectBrowser/VBoxContainer" unique_id=2019528145]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("7_v0uwa")
 text = "Object Browser"
 
 [node name="SearchInput" type="LineEdit" parent="UI/ObjectBrowser/VBoxContainer" unique_id=942103510]
@@ -118,26 +115,31 @@ size_flags_vertical = 3
 [node name="HSeparator" type="HSeparator" parent="UI/ObjectBrowser/VBoxContainer" unique_id=441648635]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="UI/ObjectBrowser/VBoxContainer/HSeparator" unique_id=1025033704]
-layout_mode = 0
-offset_top = 8.0
-offset_right = 119.0
-offset_bottom = 57.0
-text = "My Palette
-"
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/ObjectBrowser/VBoxContainer/HSeparator" unique_id=1611333410]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 23.0
+offset_right = 2.0
+offset_bottom = 143.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="ObjectPalette" type="ItemList" parent="UI/ObjectBrowser/VBoxContainer/HSeparator" unique_id=1427259039]
+[node name="ObjectPalette" type="ItemList" parent="UI/ObjectBrowser/VBoxContainer/HSeparator/VBoxContainer" unique_id=1427259039]
 custom_minimum_size = Vector2(0, 100)
-layout_mode = 0
-offset_top = -104.0
-offset_right = 119.0
-offset_bottom = -4.0
+layout_mode = 2
 
-[connection signal="pressed" from="UI/Toolbar/HBoxContainer/PaintButton" to="." method="_on_paint_button_pressed"]
-[connection signal="pressed" from="UI/Toolbar/HBoxContainer/EraseButton" to="." method="_on_erase_button_pressed"]
-[connection signal="pressed" from="UI/Toolbar/HBoxContainer/SelectButton" to="." method="_on_select_button_pressed"]
-[connection signal="pressed" from="UI/Toolbar/HBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
-[connection signal="pressed" from="UI/Toolbar/HBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
-[connection signal="pressed" from="UI/Toolbar/HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="UI/Toolbar/HBoxContainer/SpawnButton" to="." method="_on_spawn_button_pressed"]
-[connection signal="item_selected" from="UI/TilePalette/VBoxContainer/TileSelector" to="." method="_on_tile_selector_item_selected"]
+[node name="Label2" type="Label" parent="UI/ObjectBrowser/VBoxContainer/HSeparator/VBoxContainer" unique_id=1025033704]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_v0uwa")
+theme_override_font_sizes/font_size = 22
+text = "PALETTE"
+
+[connection signal="pressed" from="UI/Toolbar/VBoxContainer/PaintButton" to="." method="_on_paint_button_pressed"]
+[connection signal="pressed" from="UI/Toolbar/VBoxContainer/EraseButton" to="." method="_on_erase_button_pressed"]
+[connection signal="pressed" from="UI/Toolbar/VBoxContainer/SelectButton" to="." method="_on_select_button_pressed"]
+[connection signal="pressed" from="UI/Toolbar/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="UI/Toolbar/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="pressed" from="UI/Toolbar/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="UI/Toolbar/VBoxContainer/SpawnButton" to="." method="_on_spawn_button_pressed"]
