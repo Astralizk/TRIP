@@ -31,3 +31,6 @@ func load_editor_level():
 		
 		$TileMap.set_cell(0, cell, source_id, atlas_cords, alternative)
 		print("TILES LOADED: ", $TileMap.get_used_cells(0).size())
+		
+	if data.has("spawn"):
+		$Character.position = Vector2(data["spawn"]["x"], data["spawn"]["y"])

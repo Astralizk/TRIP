@@ -3,8 +3,6 @@
 [ext_resource type="Script" uid="uid://dpw4ar4bevnur" path="res://assets/scenes/areas/testing_area_for_testing_stuff.gd" id="1_ju28i"]
 [ext_resource type="PackedScene" uid="uid://bm57d4wkljf7e" path="res://assets/scenes/Character.tscn" id="2_menyt"]
 [ext_resource type="TileSet" uid="uid://bd04x3b7do8di" path="res://tile_set_w.tres" id="7_4ywhu"]
-[ext_resource type="Texture2D" uid="uid://jgyaqy0ip3xa" path="res://Clouds Background.png" id="9_7b2ul"]
-[ext_resource type="Texture2D" uid="uid://k6qm33vknqlg" path="res://Trees Background.png" id="9_ju28i"]
 [ext_resource type="Script" uid="uid://dpocy2l24sm7e" path="res://assets/scenes/areas/timer_manager.gd" id="10_7b2ul"]
 [ext_resource type="Script" uid="uid://b8qj4qmli3clc" path="res://assets/scenes/areas/death_transition.gd" id="13_xegsj"]
 
@@ -31,37 +29,6 @@ metadata/_edit_use_anchors_ = true
 script = ExtResource("13_xegsj")
 
 [node name="Wipe" type="Polygon2D" parent="DeathTransition" unique_id=59810099]
-
-[node name="Far" type="Parallax2D" parent="." unique_id=806157105]
-scroll_scale = Vector2(0.5, 0.5)
-autoscroll = Vector2(12, 0)
-
-[node name="Sprite2D" type="Sprite2D" parent="Far" unique_id=999741642]
-z_index = -2
-scale = Vector2(2.6520834, 2.8214283)
-texture = ExtResource("9_7b2ul")
-centered = false
-
-[node name="Close" type="Parallax2D" parent="." unique_id=43472415]
-scroll_scale = Vector2(0.5, 0.5)
-autoscroll = Vector2(12, 0)
-
-[node name="Sprite2D" type="Sprite2D" parent="Close" unique_id=1159989568]
-z_index = -2
-scale = Vector2(2.6520834, 2.8214283)
-texture = ExtResource("9_ju28i")
-centered = false
-
-[node name="Farthest" type="Parallax2D" parent="." unique_id=968652418]
-z_index = -3
-scroll_scale = Vector2(0.5, 0.5)
-autoscroll = Vector2(12, 0)
-
-[node name="ColorRect" type="ColorRect" parent="Farthest" unique_id=1121572523]
-offset_right = 40.0
-offset_bottom = 40.0
-scale = Vector2(15.831163, 8.834029)
-color = Color(0.7929803, 0.9626035, 0.9863047, 1)
 
 [node name="TileMap" type="TileMap" parent="." unique_id=677997872]
 tile_set = ExtResource("7_4ywhu")

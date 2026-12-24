@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c0r6ur0pn73o5" path="res://editor_camera.gd" id="2_cjwyt"]
 [ext_resource type="TileSet" uid="uid://bd04x3b7do8di" path="res://tile_set_w.tres" id="3_4farl"]
 [ext_resource type="Script" uid="uid://bdpf4qaw8glgs" path="res://selection_highlight.gd" id="5_u007t"]
+[ext_resource type="Texture2D" uid="uid://bgrpk2mhvh12v" path="res://assets/scenes/areas/Sprite-0002.png" id="5_v0uwa"]
 
 [node name="LevelEditor" type="Node2D" unique_id=432223733]
 script = ExtResource("1_4farl")
@@ -21,6 +22,11 @@ layer_0/tile_data = PackedInt32Array(6619461, 196611, 3, 6619462, 196611, 3, 661
 
 [node name="SelectionHighlight" type="Node2D" parent="World" unique_id=954686913]
 script = ExtResource("5_u007t")
+
+[node name="SpawnPoint" type="Node2D" parent="World" unique_id=1191888753]
+
+[node name="Sprite2D" type="Sprite2D" parent="World/SpawnPoint" unique_id=1133758525]
+texture = ExtResource("5_v0uwa")
 
 [node name="EditorCamera" type="Camera2D" parent="." unique_id=1139846880]
 script = ExtResource("2_cjwyt")
@@ -62,6 +68,10 @@ layout_mode = 2
 layout_mode = 2
 text = "PLAY"
 
+[node name="SpawnButton" type="Button" parent="UI/Toolbar/HBoxContainer" unique_id=726515955]
+layout_mode = 2
+text = "Spawn"
+
 [node name="TilePalette" type="PanelContainer" parent="UI" unique_id=158366319]
 custom_minimum_size = Vector2(240, 500)
 anchors_preset = 9
@@ -88,4 +98,5 @@ text = "TITLE LIBRARY
 [connection signal="pressed" from="UI/Toolbar/HBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="UI/Toolbar/HBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
 [connection signal="pressed" from="UI/Toolbar/HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="UI/Toolbar/HBoxContainer/SpawnButton" to="." method="_on_spawn_button_pressed"]
 [connection signal="item_selected" from="UI/TilePalette/VBoxContainer/TileSelector" to="." method="_on_tile_selector_item_selected"]

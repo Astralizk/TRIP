@@ -4,10 +4,12 @@ extends Node2D
 @onready var tile_selector = $UI/TilePalette/VBoxContainer/TileSelector
 @onready var tile_map = $World/TileMap
 @onready var selection_highlight = $World/SelectionHighlight
+@onready var spawn_point = $World/SpawnPoint
 
 var selected_source_id := -1
 var selected_atlas_cords := Vector2i(-1, -1)
 var current_tool := "paint"
+var placing_spawn := false
 var is_selecting := false
 var selected_cells: Array[Vector2i] = []
 var selection_start := Vector2.ZERO
@@ -71,7 +73,10 @@ func _unhandled_input(event):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
-				if current_tool == "select":
+				if placing_spawn:
+					placing_spawn = false
+					update_spawn_position()
+				elif current_tool == "select":
 					var mouse_position = tile_map.to_local(get_global_mouse_position())
 					var cell = tile_map.local_to_map(mouse_position)
 					
@@ -91,6 +96,9 @@ func _unhandled_input(event):
 					finish_selection()
 					
 	elif event is InputEventMouseMotion:
+		
+		if placing_spawn:
+			update_spawn_position()
 		if is_moving:
 			update_move()
 		
@@ -326,7 +334,7 @@ func redo():
 	var next_state = redo_stack.pop_back()
 	restore_state(next_state)
 func save_level():
-	var level_data = {"tiles": []}
+	var level_data = {"tiles": [], "spawn": {"x": spawn_point.position.x, "y": spawn_point.position.y}}
 	
 	for cell in tile_map.get_used_cells(0): 
 		level_data["tiles"].append({
@@ -371,11 +379,18 @@ func load_level():
 		
 		tile_map.set_cell(0, cell, tile["source_id"], atlas_coords, tile["alternative"])
 		
+	if level_data.has("spawn"):
+		spawn_point.position = Vector2(level_data["spawn"]["x"], level_data["spawn"]["y"])
+		
 	selected_cells.clear()
 	selection_highlight.clear_selection()
 	
 	print("level got loaded YTIPPIE YTIPAYAY AYAYYYYY")
 	
+func update_spawn_position():
+	var mouse_position = tile_map.to_local(get_global_mouse_position())
+	var cell = tile_map.local_to_map(mouse_position)
+	spawn_point.position = tile_map.map_to_local(cell)
 	
 
 func _on_save_button_pressed():
@@ -390,3 +405,9 @@ func _on_load_button_pressed():
 func _on_play_button_pressed():
 	save_level()
 	get_tree().change_scene_to_file("res://assets/scenes/areas/testing_area_for_testing_stuff.tscn")
+
+
+func _on_spawn_button_pressed():
+	placing_spawn = true
+	current_tool = "spawn"
+	print("tool is spawn")
