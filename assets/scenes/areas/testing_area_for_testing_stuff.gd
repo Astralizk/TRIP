@@ -34,3 +34,19 @@ func load_editor_level():
 		
 	if data.has("spawn"):
 		$Character.position = Vector2(data["spawn"]["x"], data["spawn"]["y"])
+		
+	if data.has("objects"):
+		load_saved_objects(data["objects"])
+func load_saved_objects(objects: Array):
+	for obj_data in objects:
+		var scene = load(obj_data["path"])
+		if scene == null:
+			continue
+			
+		var instance = scene.instantiate()
+		if not instance is Node2D:
+			instance.queue_free()
+			continue
+			
+		add_child(instance)
+		instance.global_position = Vector2(obj_data["x"], obj_data["y"])
