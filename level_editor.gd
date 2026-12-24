@@ -6,6 +6,11 @@ extends Node2D
 @onready var selection_highlight = $World/SelectionHighlight
 @onready var spawn_point = $World/SpawnPoint
 
+@onready var object_search = $UI/ObjectBrowser/VBoxContainer/SearchInput
+@onready var category_filter = $UI/ObjectBrowser/VBoxContainer/CategoryFilter
+@onready var object_results = $UI/ObjectBrowser/VBoxContainer/ObjectResults
+@onready var object_palette = $UI/ObjectBrowser/VBoxContainer/HSeparator/ObjectPalette
+
 var selected_source_id := -1
 var selected_atlas_cords := Vector2i(-1, -1)
 var current_tool := "paint"
@@ -21,7 +26,26 @@ var undo_stack: Array = []
 var redo_stack: Array = []
 var is_drawing := false
 
+var object_registry = [
+	{"name": "Testing Dummy", "category": "Enemies", "path": "res://assets/enemies/TestingDummy.tscn"},
+	{"name": "Enemy", "category": "Enemies", "path": "res://assets/scenes/areas/enemy.tscn"},
+	{"name": "Breakable Wall", "category": "Objects", "path": "res://assets/scenes/areas/breakable_wall.tscn"},
+	{"name": "Dash Refill", "category": "Objects", "path": "res://assets/scenes/areas/dash_refill.tscn"}
+]
+
+var filter_objects = []
+var added_objects = []
 func _ready():
+	category_filter.add_item("All")
+	category_filter.add_item("Enemies")
+	category_filter.add_item("Objects")
+	
+	category_filter.select(0)
+	object_search.text_changed.connect(_on_object_search_changed)
+	category_filter.item_selected.connect(_on_category_selected)
+	object_results.item_selected.connect(_on_object_selected)
+	
+	refresh_object_browser()
 	var tile_set = tile_map.tile_set
 
 	if tile_set == null:
@@ -392,6 +416,47 @@ func update_spawn_position():
 	var cell = tile_map.local_to_map(mouse_position)
 	spawn_point.position = tile_map.map_to_local(cell)
 	
+func refresh_object_browser():
+	print("REFRESH called")
+	print("registry size:", object_registry.size())
+	print("category: ", category_filter.selected)
+	object_results.clear()
+	filter_objects.clear()
+	
+	var search = object_search.text.to_lower()
+	var category = category_filter.get_item_text(category_filter.selected)
+	print("CATEGORY NAME: ", category)
+	
+	for obj in object_registry:
+		if category != "All" and obj["category"] != category:
+			continue
+			
+		if not obj["name"].to_lower().contains(search):
+			continue
+			
+		filter_objects.append(obj)
+		object_results.add_item(obj["name"])
+		
+		print("results:", filter_objects.size())
+		
+		print("result count: ", filter_objects.size())
+func _on_object_search_changed(_text: String):
+	refresh_object_browser()
+	
+func _on_category_selected(_index: int):
+	refresh_object_browser()
+	
+func _on_object_selected(index: int):
+	var obj = filter_objects[index]
+	
+	for existing in added_objects:
+		if existing["name"] == obj["name"]:
+			return
+			
+	added_objects.append(obj)
+	object_palette.add_item(obj["name"])
+	
+	print("added to palete: ", obj["name"])
 
 func _on_save_button_pressed():
 	save_level()

@@ -92,6 +92,47 @@ layout_mode = 2
 text = "TITLE LIBRARY
 "
 
+[node name="ObjectBrowser" type="PanelContainer" parent="UI" unique_id=1627870947]
+offset_left = 1158.0
+offset_top = 4.0
+offset_right = 1277.0
+offset_bottom = 243.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/ObjectBrowser" unique_id=1587200374]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/ObjectBrowser/VBoxContainer" unique_id=2019528145]
+layout_mode = 2
+text = "Object Browser"
+
+[node name="SearchInput" type="LineEdit" parent="UI/ObjectBrowser/VBoxContainer" unique_id=942103510]
+layout_mode = 2
+
+[node name="CategoryFilter" type="OptionButton" parent="UI/ObjectBrowser/VBoxContainer" unique_id=1935044599]
+layout_mode = 2
+
+[node name="ObjectResults" type="ItemList" parent="UI/ObjectBrowser/VBoxContainer" unique_id=1624143613]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HSeparator" type="HSeparator" parent="UI/ObjectBrowser/VBoxContainer" unique_id=441648635]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="UI/ObjectBrowser/VBoxContainer/HSeparator" unique_id=1025033704]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 119.0
+offset_bottom = 57.0
+text = "My Palette
+"
+
+[node name="ObjectPalette" type="ItemList" parent="UI/ObjectBrowser/VBoxContainer/HSeparator" unique_id=1427259039]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 0
+offset_top = -104.0
+offset_right = 119.0
+offset_bottom = -4.0
+
 [connection signal="pressed" from="UI/Toolbar/HBoxContainer/PaintButton" to="." method="_on_paint_button_pressed"]
 [connection signal="pressed" from="UI/Toolbar/HBoxContainer/EraseButton" to="." method="_on_erase_button_pressed"]
 [connection signal="pressed" from="UI/Toolbar/HBoxContainer/SelectButton" to="." method="_on_select_button_pressed"]
