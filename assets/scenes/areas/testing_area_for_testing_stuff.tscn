@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dpw4ar4bevnur" path="res://assets/scenes/areas/testing_area_for_testing_stuff.gd" id="1_ju28i"]
 [ext_resource type="PackedScene" uid="uid://bm57d4wkljf7e" path="res://assets/scenes/Character.tscn" id="2_menyt"]
-[ext_resource type="PackedScene" uid="uid://cxcme6cpcf1a7" path="res://stage_end.tscn" id="6_p31ef"]
 [ext_resource type="TileSet" uid="uid://bd04x3b7do8di" path="res://tile_set_w.tres" id="7_4ywhu"]
 [ext_resource type="Script" uid="uid://dpocy2l24sm7e" path="res://assets/scenes/areas/timer_manager.gd" id="10_7b2ul"]
 [ext_resource type="Script" uid="uid://b8qj4qmli3clc" path="res://assets/scenes/areas/death_transition.gd" id="13_xegsj"]
@@ -34,7 +33,5 @@ script = ExtResource("13_xegsj")
 [node name="TileMap" type="TileMap" parent="." unique_id=677997872]
 tile_set = ExtResource("7_4ywhu")
 format = 2
-
-[node name="StageEnd" parent="." unique_id=330264923 instance=ExtResource("6_p31ef")]
 
 [connection signal="timer_expired" from="TimerManager" to="Character" method="_on_timer_manager_timer_expired"]

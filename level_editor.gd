@@ -18,7 +18,6 @@ var is_selecting := false
 var selected_cells: Array[Vector2i] = []
 var selection_start := Vector2.ZERO
 var selected_objects: Array[Node2D] = []
-var moving_objects: Array = []
 var clipboard: Array = []
 var is_moving := false
 var move_start_cell := Vector2i.ZERO
