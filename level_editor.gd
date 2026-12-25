@@ -40,6 +40,7 @@ var placed_objects: Array[Node2D] = []
 var selected_object_instance: Node2D = null
 var is_moving_object := false
 var object_move_offset := Vector2.ZERO
+var moving_objects: Array = []
 
 func _ready():
 	category_filter.clear()

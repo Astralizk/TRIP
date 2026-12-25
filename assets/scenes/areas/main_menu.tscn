@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://ck815kbi1jm5j"]
 
 [ext_resource type="Script" uid="uid://cxaij1b3eiyk4" path="res://assets/scenes/areas/main_menu.gd" id="1_ntxeb"]
-[ext_resource type="Texture2D" uid="uid://dg51qk0jhufy1" path="res://actualmeu.png" id="2_ntxeb"]
+[ext_resource type="Texture2D" uid="uid://bkh6luwa0bl1l" path="res://assets/scenes/areas/actualmeu-export.png" id="2_23u2u"]
+[ext_resource type="Texture2D" uid="uid://c7hfo08m5kuod" path="res://assets/buttonmenu/menubutton2.png" id="3_ird78"]
+[ext_resource type="Texture2D" uid="uid://b01axlyicp3eb" path="res://assets/buttonmenu/actualmeu.png" id="4_te5bk"]
+[ext_resource type="Texture2D" uid="uid://cqqxiey1wrvk7" path="res://assets/buttonmenu/Sprite-0003.png" id="5_jmndm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p1os7"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2td16"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1b4qt"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2qc1c"]
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ha3oo"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eotlu"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1b4qt"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w5vje"]
 
@@ -19,11 +20,11 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_by2np"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6h2x4"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2qc1c"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t8urr"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ongrl"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_23u2u"]
 
 [node name="MainMenu" type="Control" unique_id=1302554408]
 layout_mode = 3
@@ -42,7 +43,7 @@ anchor_bottom = 1.0
 offset_right = -1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_ntxeb")
+texture = ExtResource("2_23u2u")
 expand_mode = 1
 stretch_mode = 5
 
@@ -51,41 +52,76 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="PlayButton" type="Button" parent="MainContent" unique_id=1528070885]
+[node name="TextureRect" type="TextureRect" parent="MainContent" unique_id=2057866101]
 layout_mode = 0
-offset_left = 797.0
-offset_top = 317.0
-offset_right = 1182.0
-offset_bottom = 427.0
-theme_override_styles/normal = SubResource("StyleBoxEmpty_2td16")
-theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_1b4qt")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_2qc1c")
-theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_ha3oo")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_eotlu")
-theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_w5vje")
-theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_3ojur")
-theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_by2np")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_6h2x4")
-theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_t8urr")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_ongrl")
+offset_left = 785.0
+offset_top = 412.0
+offset_right = 1224.0
+offset_bottom = 583.0
+texture = ExtResource("3_ird78")
 
-[node name="SettingsButton" type="Button" parent="MainContent" unique_id=381918489]
+[node name="TextureRect2" type="TextureRect" parent="MainContent" unique_id=978986829]
 layout_mode = 0
-offset_left = -7.0
-offset_top = 602.0
-offset_right = 306.0
-offset_bottom = 702.0
-theme_override_styles/normal = SubResource("StyleBoxEmpty_2td16")
-theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_1b4qt")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_2qc1c")
+offset_left = 785.0
+offset_top = 286.0
+offset_right = 1224.0
+offset_bottom = 457.0
+texture = ExtResource("4_te5bk")
+
+[node name="TextureRect3" type="TextureRect" parent="MainContent" unique_id=1371781029]
+layout_mode = 0
+offset_left = 754.0
+offset_top = 520.0
+offset_right = 1193.0
+offset_bottom = 691.0
+texture = ExtResource("5_jmndm")
+
+[node name="PlayButton" type="Button" parent="MainContent" unique_id=1528070885]
+z_as_relative = false
+layout_mode = 0
+offset_left = 798.0
+offset_top = 321.0
+offset_right = 1183.0
+offset_bottom = 431.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_p1os7")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2td16")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_ha3oo")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_eotlu")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1b4qt")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_w5vje")
 theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_3ojur")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_by2np")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_6h2x4")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_2qc1c")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_t8urr")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_ongrl")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_23u2u")
+
+[node name="EditorButton" type="Button" parent="MainContent" unique_id=381918489]
+layout_mode = 0
+offset_left = 799.0
+offset_top = 452.0
+offset_right = 1164.0
+offset_bottom = 524.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_p1os7")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2td16")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_ha3oo")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1b4qt")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_w5vje")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_3ojur")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_by2np")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_2qc1c")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_t8urr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_23u2u")
+
+[node name="QuitButton" type="Button" parent="MainContent" unique_id=848143712]
+layout_mode = 0
+offset_left = 817.0
+offset_top = 544.0
+offset_right = 1154.0
+offset_bottom = 652.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_p1os7")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2td16")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1b4qt")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_2qc1c")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_23u2u")
 
 [node name="WarningIcon" type="TextureRect" parent="." unique_id=829943283]
 layout_mode = 0
@@ -95,3 +131,5 @@ offset_bottom = 40.0
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=666154205]
 
 [connection signal="pressed" from="MainContent/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MainContent/EditorButton" to="." method="_on_editor_button_pressed"]
+[connection signal="pressed" from="MainContent/QuitButton" to="." method="_on_quit_button_pressed"]
