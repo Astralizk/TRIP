@@ -52,30 +52,6 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="TextureRect" type="TextureRect" parent="MainContent" unique_id=2057866101]
-layout_mode = 0
-offset_left = 785.0
-offset_top = 412.0
-offset_right = 1224.0
-offset_bottom = 583.0
-texture = ExtResource("3_ird78")
-
-[node name="TextureRect2" type="TextureRect" parent="MainContent" unique_id=978986829]
-layout_mode = 0
-offset_left = 785.0
-offset_top = 286.0
-offset_right = 1224.0
-offset_bottom = 457.0
-texture = ExtResource("4_te5bk")
-
-[node name="TextureRect3" type="TextureRect" parent="MainContent" unique_id=1371781029]
-layout_mode = 0
-offset_left = 754.0
-offset_top = 520.0
-offset_right = 1193.0
-offset_bottom = 691.0
-texture = ExtResource("5_jmndm")
-
 [node name="PlayButton" type="Button" parent="MainContent" unique_id=1528070885]
 z_as_relative = false
 layout_mode = 0
@@ -94,6 +70,14 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_2qc1c")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_t8urr")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_23u2u")
 
+[node name="TextureRect2" type="TextureRect" parent="MainContent/PlayButton" unique_id=978986829]
+layout_mode = 0
+offset_left = -13.0
+offset_top = -35.0
+offset_right = 426.0
+offset_bottom = 136.0
+texture = ExtResource("4_te5bk")
+
 [node name="EditorButton" type="Button" parent="MainContent" unique_id=381918489]
 layout_mode = 0
 offset_left = 799.0
@@ -111,6 +95,14 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_2qc1c")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_t8urr")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_23u2u")
 
+[node name="TextureRect" type="TextureRect" parent="MainContent/EditorButton" unique_id=2057866101]
+layout_mode = 0
+offset_left = -14.0
+offset_top = -40.0
+offset_right = 425.0
+offset_bottom = 131.0
+texture = ExtResource("3_ird78")
+
 [node name="QuitButton" type="Button" parent="MainContent" unique_id=848143712]
 layout_mode = 0
 offset_left = 817.0
@@ -122,6 +114,14 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_2td16")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_1b4qt")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_2qc1c")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_23u2u")
+
+[node name="TextureRect3" type="TextureRect" parent="MainContent/QuitButton" unique_id=1371781029]
+layout_mode = 0
+offset_left = -63.0
+offset_top = -24.0
+offset_right = 376.0
+offset_bottom = 147.0
+texture = ExtResource("5_jmndm")
 
 [node name="WarningIcon" type="TextureRect" parent="." unique_id=829943283]
 layout_mode = 0
