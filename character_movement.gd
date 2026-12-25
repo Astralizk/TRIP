@@ -97,8 +97,8 @@ extends CharacterBody2D
 @export var jump_hold_force := 1500.0
 @export var max_jump_hold_time := 0.25
 @export var speed_jump_bonus := 0.15
-@export var minimum_trip_fall := 120.0
-@export var minimum_trip_speed := 400.0
+@export var minimum_trip_fall := 25.0
+@export var minimum_trip_speed := 250.0
 @export var dash_aim_time_scale := 0.4
 @export var turn_acceleration := 2600.0
 @export var air_turn_acceleration := 1100.0
@@ -1103,8 +1103,13 @@ func start_trip():
 	trip_stage = speed_stage
 	
 	velocity.y = 0
-	
-	if trip_stage == 3:
+	if trip_stage == 1:
+		trip_timer = 0.2
+		
+	if trip_stage == 2:
+		trip_timer = 0.3
+		
+	if trip_stage == 3: 
 		velocity.x *= trip_speed_keep
 		trip_timer = trip_speed_3_time
 	
