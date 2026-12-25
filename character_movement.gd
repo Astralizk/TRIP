@@ -733,7 +733,7 @@ func normal_movement(delta):
 
 			# FASTER DIRECTION REVERSAL
 			var reversing := signf(velocity.x) != direction and absf(velocity.x) > 10.0
-			if reversing and not was_reversing:
+			if reversing:
 				velocity.x = move_toward(
 					velocity.x,
 					direction * max_speed,
@@ -1331,6 +1331,7 @@ func handle_enemy_hits(delta):
 		# maced
 		elif Input.is_action_pressed("Slide") and not is_on_floor() and velocity.y > 0:
 			add_style("MACE ATTACK", 150)
+			
 		if not hit and velocity.length() >= 1600.0:
 			add_style("TOTEM POPPER", 125)
 			damage = fallslide_damage
@@ -1398,11 +1399,15 @@ func dive_enemy_bounce() -> void:
 	if not is_diving:
 		return
 		
-		
 	var bounce_strength := dive_bounce_base + (maxf(dive_vertical_speed, 0.0) * dive_bounce_speed_bonus)
 	dive_bounce_timer = dive_bounce_duration
+	
+	is_diving = false
+	dive_bouncing = true
+	dive_bounce_timer = dive_bounce_duration
+	
 	dive_vertical_speed = -bounce_strength
-	velocity.y = dive_vertical_speed
+	velocity.y = -bounce_strength
 	
 	var nudge_direction := signf(velocity.x)
 	if nudge_direction == 0.0:
@@ -1498,6 +1503,10 @@ func update_visuals(delta):
 	if dead:
 		return
 
+	if dive_bouncing:
+		dive_bounce_timer = maxf(dive_bounce_timer - delta, 0.0)
+		if dive_bounce_timer <= 0.0:
+			dive_bouncing = false
 	# dashlunch
 	if dash_anim_state == "launch" or dash_anim_state == "settle":
 		visual.animation = dash_pull_animation
@@ -1713,7 +1722,7 @@ func spawn_landing_dust():
 	dust.scale = Vector2(0.1, 0.1)
 	
 	var size := remap(landing_impact, 150.0, 1000.0, 0.65, 1.5)
-	size = clampf(size, 0.1, 0.6)
+	size = clampf(size, 0.65, 1.5)
 	
 	dust.scale = Vector2.ONE * size
 #jump dust
@@ -1959,7 +1968,7 @@ func update_style_display():
 		lower_threshold = 500
 		upper_threshold = 2000
 	
-	match current_rank:
+	match rank:
 		"D":
 			rank_image.add_theme_color_override("font_color", Color("#999999"))
 		"C":
@@ -1976,10 +1985,8 @@ func update_style_display():
 			rank_image.add_theme_color_override("font_color", Color("#FF386B"))
 	rank_name.text = rank_title
 	multiplier_label.text = "x" + str(snappedf(style_multiplier, 0.1))
-
-	if current_rank != rank:
-		current_rank = rank
-		rank_image.text = rank
+	current_rank = rank
+	rank_image.text = rank
 
 	rank_progress.value = (style_combo_timer / style_combo_duration) * 100.0
 #death of dying
