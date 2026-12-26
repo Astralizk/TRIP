@@ -421,6 +421,15 @@ func _physics_process(delta):
 		
 	if Input.is_action_just_pressed("DiveRocket"):
 		dive_rocket()
+		
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		var collider = collision.get_collider()
+
+		var spikes = get_tree().current_scene.get_node("Spikes")
+		if collider == spikes:
+			die()
+			break
 	#STATES OF MOVEMENT
 	
 	if is_diving and dash_timer > 0.0:
