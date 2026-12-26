@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bh044l0hcikky" path="res://assets/scenes/areas/stage_1.gd" id="1_fnun8"]
 [ext_resource type="Script" uid="uid://dpocy2l24sm7e" path="res://assets/scenes/areas/timer_manager.gd" id="2_fnun8"]
 [ext_resource type="Script" uid="uid://b8qj4qmli3clc" path="res://assets/scenes/areas/death_transition.gd" id="3_7ctgq"]
+[ext_resource type="Script" uid="uid://c2pshcfroyk2m" path="res://assets/scenes/areas/canvas_layer.gd" id="3_54y5l"]
 [ext_resource type="Texture2D" uid="uid://dweshsoh661h1" path="res://tileset.png" id="4_1j5fd"]
 [ext_resource type="PackedScene" uid="uid://cxcme6cpcf1a7" path="res://stage_end.tscn" id="6_7ctgq"]
 [ext_resource type="FontFile" uid="uid://b5fm3iymuwvua" path="res://assets/scenes/areas/VCR_OSD_MONO_1.001.ttf" id="7_1j5fd"]
@@ -408,61 +409,46 @@ text = "slide or dash while tripping to get out of tripping
 
 (ur dead if u dont)"
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1053275585]
-position = Vector2(288.23532, 161.7647)
-scale = Vector2(1.0000001, 1.0000001)
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=402499138]
+layer = -2
+script = ExtResource("3_54y5l")
 
-[node name="top" type="Parallax2D" parent="Node2D" unique_id=1062509938]
-scroll_scale = Vector2(0.2, 0)
-repeat_size = Vector2(576, 0)
-repeat_times = 20
-
-[node name="Sprite2D" type="Sprite2D" parent="Node2D/top" unique_id=1449396067]
+[node name="Sky1" type="TextureRect" parent="CanvasLayer" unique_id=529717398]
+z_index = -2
 texture_repeat = 2
-position = Vector2(14.447269, 238.51767)
-scale = Vector2(1.2, 1.2)
+offset_right = 576.0
+offset_bottom = 324.0
+scale = Vector2(2.2247243, 2.2084436)
 texture = ExtResource("8_867fs")
-region_enabled = true
-region_rect = Rect2(0, 0, 1728, 324)
+expand_mode = 1
+stretch_mode = 1
 
-[node name="mid1" type="Parallax2D" parent="Node2D" unique_id=697907655]
-scroll_scale = Vector2(0.3, 0)
-repeat_size = Vector2(576, 0)
-repeat_times = 20
-
-[node name="Sprite2D" type="Sprite2D" parent="Node2D/mid1" unique_id=247861596]
+[node name="Sky2" type="TextureRect" parent="CanvasLayer" unique_id=857304014]
 texture_repeat = 2
-position = Vector2(14.447269, 238.51767)
-scale = Vector2(1.2, 1.2)
+offset_right = 576.0
+offset_bottom = 324.0
+scale = Vector2(2.2247243, 2.2084436)
 texture = ExtResource("9_54y5l")
-region_enabled = true
-region_rect = Rect2(0, 0, 1728, 324)
+expand_mode = 1
+stretch_mode = 1
 
-[node name="mid2" type="Parallax2D" parent="Node2D" unique_id=1395563826]
-scroll_scale = Vector2(0.4, 0)
-repeat_size = Vector2(576, 0)
-repeat_times = 20
-
-[node name="Sprite2D" type="Sprite2D" parent="Node2D/mid2" unique_id=781631545]
+[node name="Cloud1" type="TextureRect" parent="CanvasLayer" unique_id=1760575904]
 texture_repeat = 2
-position = Vector2(14.447269, 238.51767)
-scale = Vector2(1.2, 1.2)
+offset_right = 576.0
+offset_bottom = 324.0
+scale = Vector2(2.2247243, 2.2084436)
 texture = ExtResource("10_8yuc1")
-region_enabled = true
-region_rect = Rect2(0, 0, 1728, 324)
+expand_mode = 1
+stretch_mode = 1
 
-[node name="close" type="Parallax2D" parent="Node2D" unique_id=550389089]
-scroll_scale = Vector2(0.5, 0)
-repeat_size = Vector2(576, 0)
-repeat_times = 20
-
-[node name="Sprite2D" type="Sprite2D" parent="Node2D/close" unique_id=999417608]
+[node name="Cloud2" type="TextureRect" parent="CanvasLayer" unique_id=1106202763]
 texture_repeat = 2
-position = Vector2(14.447269, 238.51767)
-scale = Vector2(1.2, 1.2)
+offset_right = 576.0
+offset_bottom = 324.0
+scale = Vector2(2.2247243, 2.2084436)
 texture = ExtResource("11_vqe74")
-region_enabled = true
-region_rect = Rect2(0, 0, 1728, 324)
+expand_mode = 1
+stretch_mode = 1
 
 [node name="Character" parent="." unique_id=1191364296 instance=ExtResource("1_c284d")]
 
