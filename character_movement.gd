@@ -255,6 +255,7 @@ var held_object: Area2D = null
 
 var cannon_captured := false
 
+
 #STYLE SYSTEM
 var style_score := 0
 var style_multiplier := 1.0
