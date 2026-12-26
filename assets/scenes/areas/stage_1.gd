@@ -21,4 +21,4 @@ func finish_first_trip_tutorial():
 		return
 
 	trip_tutorial_active = false
-	Engine.time_scale = 1.0
+	Engine.time_scale = 1.0 
