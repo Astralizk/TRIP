@@ -1934,7 +1934,7 @@ func update_style_meter(delta):
 		
 func update_style_display():
 	var rank = "D"
-	var rank_title = "DEPORTED"
+	var rank_title = "DESTRUCTIVE"
 	var lower_threshold = 0
 	var upper_threshold = 500
 

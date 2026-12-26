@@ -59,7 +59,7 @@ func finish_stage(player: Node2D) -> void:
 	var time_bonus: int = calculate_time_bonus(completion_time)
 	var death_penalty: int = deaths * penalty_per_death
 	var final_score: int = max(0, style_bonus + time_bonus - death_penalty)
-	var final_rank_data := calculate_final_rank(final_score)
+	var final_rank_data := calculate_final_rank(style_bonus, completion_time, deaths)
 	
 	RunStats.final_score = final_score
 	RunStats.final_time = completion_time
@@ -71,21 +71,62 @@ func finish_stage(player: Node2D) -> void:
 	RunStats.final_rank_title = final_rank_data[1]
 	
 	get_tree().change_scene_to_file(results_scene_path)
-func calculate_final_rank(score: int) -> Array:
-	if score >= t_rank_score:
-		return ["T", "TRIPWIRE"]
-	elif score >= ss_rank_score:
-		return ["SS", "SUPREME"]
-	elif score >= s_rank_score:
-		return ["S", "SICK"]
-	elif score >= a_rank_score:
-		return ["A", "ADMIRAL"]
-	elif score >= b_rank_score:
-		return ["B", "BEGINNER"]
-	elif score >= c_rank_score:
-		return ["C", "CUCUMBER"]
+func calculate_final_rank(style_score: int, time: float, deaths: int) -> Array:
+	var style_rank := 0
+	var time_rank := calculate_time_rank(time)
+
+	#final rank calc
+	if style_score >= t_rank_score:
+		style_rank = 6
+	elif style_score >= ss_rank_score:
+		style_rank = 5
+	elif style_score >= s_rank_score:
+		style_rank = 4
+	elif style_score >= a_rank_score:
+		style_rank = 3
+	elif style_score >= b_rank_score:
+		style_rank = 2
+	elif style_score >= c_rank_score:
+		style_rank = 1
+
+	# more shit idk
+	var final_rank := mini(style_rank, time_rank)
+
+	# Edeahts lower rank
+	final_rank = maxi(0, final_rank - deaths)
+
+	match final_rank:
+		6:
+			return ["T", "TRIPWIRE"]
+		5:
+			return ["SS", "SUPREME"]
+		4:
+			return ["S", "SICK"]
+		3:
+			return ["A", "ADMIRAL"]
+		2:
+			return ["B", "BEGINNER"]
+		1:
+			return ["C", "CUCUMBER"]
 
 	return ["D", "DESTRUCTIVE"]
+
+
+func calculate_time_rank(time: float) -> int:
+	if time <= t_time:
+		return 6
+	elif time <= ss_time:
+		return 5
+	elif time <= s_time:
+		return 4
+	elif time <= a_time:
+		return 3
+	elif time <= b_time:
+		return 2
+	elif time <= c_time:
+		return 1
+
+	return 0
 func calculate_time_bonus(time: float) -> int:
 	if time <= t_time:
 		return t_bonus
@@ -94,9 +135,9 @@ func calculate_time_bonus(time: float) -> int:
 	elif time <= s_time:
 		return s_bonus
 	elif time <= a_time:
-		return a_time
+		return a_bonus
 	elif time <= b_time:
-		return b_time
+		return b_bonus
 	elif time <= c_time:
 		return c_bonus
 		
