@@ -1,6 +1,6 @@
 extends Node2D
 
-
+@onready var gate: StaticBody2D = get_tree().current_scene.find_child("Gate", true, false)
 @onready var player = $Character
 
 var first_trip_done := false
@@ -22,3 +22,10 @@ func finish_first_trip_tutorial():
 
 	trip_tutorial_active = false
 	Engine.time_scale = 1.0 
+
+
+func _on_throw_switch_area_entered(area: Area2D):
+	if gate:
+		gate.queue_free()
+	else:
+		print("gate ate found")

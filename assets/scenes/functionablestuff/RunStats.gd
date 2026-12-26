@@ -4,6 +4,7 @@ extends Node
 var run_time: float = 0.0
 var timer_started: bool = false
 var deaths: int = 0
+var next_level_path := ""
 
 var final_score: int = 0
 var final_time: float = 0.0

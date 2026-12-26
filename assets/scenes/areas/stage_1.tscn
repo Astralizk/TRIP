@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://civd7nwi8rf6f" path="res://assets/scenes/areas/2.png" id="9_54y5l"]
 [ext_resource type="Texture2D" uid="uid://x658trruqvn6" path="res://assets/scenes/areas/3.png" id="10_8yuc1"]
 [ext_resource type="Texture2D" uid="uid://dpvklyuippn24" path="res://assets/scenes/areas/4.png" id="11_vqe74"]
+[ext_resource type="Texture2D" uid="uid://bfuostfvbo5vl" path="res://assets/scenes/grass spikes.png" id="13_8yuc1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c284d"]
 texture = ExtResource("4_1j5fd")
@@ -343,6 +344,30 @@ texture_region_size = Vector2i(8, 8)
 11:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
 12:7/0 = 0
 12:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+13:4/0 = 0
+12:4/0 = 0
+6:9/0 = 0
+5:9/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+7:9/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+10:10/0 = 0
+9:10/0 = 0
+10:9/0 = 0
+1:9/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+3:10/0 = 0
+4:10/0 = 0
+4:9/0 = 0
+0:9/0 = 0
+0:10/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_3a550"]
 tile_size = Vector2i(8, 8)
@@ -351,6 +376,17 @@ terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_c284d")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vqe74"]
+texture = ExtResource("13_8yuc1")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_haing"]
+tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_vqe74")
 
 [node name="stage1" type="Node2D" unique_id=996229471]
 scale = Vector2(1.7, 1.7)
@@ -561,3 +597,8 @@ s_time = 15.0
 a_time = 20.0
 b_time = 40.0
 c_time = 60.0
+next_level_path = "uid://bxyik2a1uqjyd"
+
+[node name="Spikes" type="TileMapLayer" parent="." unique_id=787754605]
+tile_map_data = PackedByteArray("AABdAZn/AAAAAAAAAABeAZn/AAAAAAAAAABfAZn/AAAAAAAAAABgAZn/AAAAAAAAAABhAZn/AAAAAAAAAABiAZn/AAAAAAAAAABjAZn/AAAAAAAAAABkAZn/AAAAAAAAAABlAZn/AAAAAAAAAABYAY//AAAAAAAAADBZAY//AAAAAAAAADBaAY//AAAAAAAAADBbAY//AAAAAAAAADBcAY//AAAAAAAAADBdAY//AAAAAAAAADBeAY//AAAAAAAAADBfAY//AAAAAAAAADBgAY//AAAAAAAAADBhAY//AAAAAAAAADBiAY//AAAAAAAAADBjAY//AAAAAAAAADBkAY//AAAAAAAAADBlAY//AAAAAAAAADBmAY//AAAAAAAAADBnAY//AAAAAAAAADBoAY//AAAAAAAAADBpAY//AAAAAAAAADBqAY//AAAAAAAAADA=")
+tile_set = SubResource("TileSet_haing")

@@ -210,7 +210,7 @@ var shake_strength := 0.0
 var dive_bouncing := false
 
 var normal_height := 36.0
-var slide_height := 22.0
+var slide_height := 16.0
 var jump_hold_timer := 0.0
 var jumping := false
 var downward_dash_active := false
@@ -1286,7 +1286,7 @@ func update_collision():
 	if sliding:
 
 		capsule.height = slide_height
-		collision.position.y = 19.0
+		collision.position.y = 22.0
 		visual.position.y = 7
 
 	else:

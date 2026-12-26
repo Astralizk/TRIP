@@ -1,6 +1,5 @@
 extends Area2D
 
-
 var finished := false
 
 @export_group("final rank thresholds")
@@ -12,7 +11,7 @@ var finished := false
 @export var b_rank_score := 2000
 @export var c_rank_score := 500
 
-@export_group("time bonus setitngs")
+@export_group("time bonus settings")
 
 @export var t_time := 45.0
 @export var ss_time := 60.0
@@ -35,24 +34,32 @@ var finished := false
 @export var penalty_per_death := 250
 
 @export_group("results scene")
+
 @export_file("*.tscn") var results_scene_path := "res://level_results.tscn"
+
+@export_group("level progression")
+
+@export_file("*.tscn") var next_level_path := ""
+
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
-	
+
+
 func _on_body_entered(body: Node2D) -> void:
 	if finished:
 		return
-		
+
 	if not body.is_in_group("player"):
 		return
-		
+
 	finished = true
 	finish_stage(body)
-	
+
+
 func finish_stage(player: Node2D) -> void:
 	RunStats.timer_started = false
-	
+
 	var style_bonus: int = player.style_score
 	var completion_time: float = RunStats.run_time
 	var deaths: int = RunStats.deaths
@@ -60,7 +67,7 @@ func finish_stage(player: Node2D) -> void:
 	var death_penalty: int = deaths * penalty_per_death
 	var final_score: int = max(0, style_bonus + time_bonus - death_penalty)
 	var final_rank_data := calculate_final_rank(style_bonus, completion_time, deaths)
-	
+
 	RunStats.final_score = final_score
 	RunStats.final_time = completion_time
 	RunStats.final_deaths = deaths
@@ -69,13 +76,16 @@ func finish_stage(player: Node2D) -> void:
 	RunStats.final_death_penalty = death_penalty
 	RunStats.final_rank = final_rank_data[0]
 	RunStats.final_rank_title = final_rank_data[1]
-	
+
+	RunStats.next_level_path = next_level_path
+
 	get_tree().change_scene_to_file(results_scene_path)
+
+
 func calculate_final_rank(style_score: int, time: float, deaths: int) -> Array:
 	var style_rank := 0
 	var time_rank := calculate_time_rank(time)
 
-	#final rank calc
 	if style_score >= t_rank_score:
 		style_rank = 6
 	elif style_score >= ss_rank_score:
@@ -89,10 +99,8 @@ func calculate_final_rank(style_score: int, time: float, deaths: int) -> Array:
 	elif style_score >= c_rank_score:
 		style_rank = 1
 
-	# more shit idk
 	var final_rank := mini(style_rank, time_rank)
 
-	# Edeahts lower rank
 	final_rank = maxi(0, final_rank - deaths)
 
 	match final_rank:
@@ -127,6 +135,8 @@ func calculate_time_rank(time: float) -> int:
 		return 1
 
 	return 0
+
+
 func calculate_time_bonus(time: float) -> int:
 	if time <= t_time:
 		return t_bonus
@@ -140,5 +150,5 @@ func calculate_time_bonus(time: float) -> int:
 		return b_bonus
 	elif time <= c_time:
 		return c_bonus
-		
+
 	return 0
