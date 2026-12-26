@@ -30,7 +30,7 @@ func _animate_hover(visual: TextureRect, hovered: bool):
 	
 	tween.tween_property(visual, "scale", target_scale, 0.1)
 func _on_play_button_pressed():
-	get_tree().change_scene_to_file("res://assets/scenes/areas/testing_area_for_testing_stuff.tscn") 
+	get_tree().change_scene_to_file("res://assets/scenes/areas/stage_1.tscn") 
 
 
 
