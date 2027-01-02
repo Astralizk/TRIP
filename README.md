@@ -1,4 +1,3 @@
-
 # TRIP!
 
 TRIP is a fast-paced momentum-based 2D platformer!
@@ -20,7 +19,7 @@ Some movement mechanics are:-
 - Variable-height jumping
 - Slingshot-like dashing
 - Rebounding
-- B-hopping 
+- B-hopping
 - Sliding
 - Tripping
 
@@ -49,6 +48,48 @@ the game has a custom level editor which has features like:-
 | Slide | C / Ctrl |
 | Pick up objects | E |
 | Throw objects | F |
+
+## Setup and running
+
+You can play the game in a browser and download it on windows (through its [itch.io page](https://evizz.itch.io/trip)) or run it directly from the source code if u want.
+
+### 1. Play in browser (html)
+
+1. Visit the [itch.io page](https://evizz.itch.io/trip)
+2. Click on the run button
+3. Wait for the game to load
+4. play it in your browser!!
+
+### 2. Download it on windows (EXE)
+
+1. Visit the [itch.io page](https://evizz.itch.io/trip)
+2. Scroll down till you see the downloads section
+3. Download and extract the ZIP file
+4. Run TRIP.exe to launch the game!! (keep the pck and exe file in the same folder though)
+
+### 3. Run from the source!!
+
+**REQUIREMENTS**
+
+- Godot Engine (4.7 or above)
+- Git
+
+1. Clone the repository by running this command in a terminal:
+
+   ```bash
+   git clone https://github.com/Astralizk/TRIP
+
+2. Open Godot Engine
+
+3. Select Import
+
+4. Go to the cloned trip! folder
+
+5. Select the "project.godot" file in it
+
+6. Open the project
+
+7. Press F5 to run the main project! (and F6 to run the current scene)
 
 ## Screenshots!!!
 
